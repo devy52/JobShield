@@ -3,8 +3,8 @@
 # Tasks & Handoff — JobShield
 
 ## Current state / Next step
-- **Current state:** Verified live against `https://huggingface.co/api/repos/create` that Hugging Face Docker Spaces on `cpu-basic` now return `HTTP 402` (*"hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription"*). Added `render.yaml` Blueprint for **Render Free Docker Web Service** (`$0`, no credit card required), added `*.tsbuildinfo` to `.gitignore` and `.dockerignore`, and untracked `frontend/tsconfig.tsbuildinfo`.
-- **Next step:** Deploy on Render via Blueprint (`https://render.com/deploy?repo=https://github.com/devy52/JobShield`) with `NVIDIA_API_KEY` (or provide a Render API key after connecting GitHub to Render), or test locally with `docker build -t jobshield:latest .`.
+- **Current state:** Deployed live and verified end-to-end on Render Free Docker Web Service (`https://jobshield-nbd8.onrender.com/`, service `srv-dcao6t2vcj2c73al3on0`, deploy `dep-dcao6t2vcj2c73al3pfg`) powered by `NVIDIA_API_KEY` (`LLM_PROVIDER=nvidia`, `nvidia/nemotron-3-ultra-550b-a55b`). Verified live `/api/health` (`200 OK`, `llm_configured: true`), `/api/demos` (`200 OK`, `6` demos), `POST /api/analyze` (`200 OK`, `analysis_mode: full_llm`, `0/100 low`, `actively_hiring: true`, `open_roles_count: 32`, `role_match_found: true`), and browser UI check (`0` console errors, `0` failed requests, Dark/Light toggle and optional Company Links verified). Consolidated session keys in gitignored/dockerignored `.env` (`FIREWORKS_API_KEY`, `NVIDIA_API_KEY`, `RENDER_API_KEY`, `HF_TOKEN`).
+- **Next step:** Rotate any tokens pasted in chat (`RENDER_API_KEY`, `HF_TOKEN`, `FIREWORKS_API_KEY`) when convenient; optionally run the 60-row eval (`tests/eval_real_world.csv`) locally.
 
 ## Checklist
 - [x] Real-world 60-row eval dataset collected via browser (`tests/eval_real_world.csv`)
@@ -16,5 +16,5 @@
 - [x] Explicit `requests` dependency added (`requirements.txt`, `pyproject.toml`)
 - [x] Repository synced to `devy52/JobShield` `main` without pushing local `.env`
 - [x] `render.yaml` free Docker Blueprint + `*.tsbuildinfo` ignore added
-- [ ] Cloud/local Docker build verification (HF Docker Space returned HTTP 402 PRO required; Render Blueprint ready)
+- [x] Cloud Docker build & live deployment verified on Render (`https://jobshield-nbd8.onrender.com/`)
 - [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`, `README.md`)

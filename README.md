@@ -9,6 +9,9 @@ Works on any pasted text, not just listings on one platform -- covering the
 off-platform pivot (WhatsApp/Telegram/personal email) that platform-native
 moderation can't reach.
 
+## Live Deployment
+- **Production URL:** https://jobshield-nbd8.onrender.com/ (Render Free Docker Web Service via `render.yaml`, running `LLM_PROVIDER=nvidia` / `nvidia/nemotron-3-ultra-550b-a55b`; cold start takes ~30–50s after 15 minutes of inactivity).
+
 ## Status: Day 2 complete (pending your live verification)
 
 **Day 1 -- tools layer**
