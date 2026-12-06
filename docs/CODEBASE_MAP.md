@@ -29,7 +29,7 @@
   - `frontend/src/components/EvidenceCard.tsx` — Grounded evidence list & verbatim flagged phrase chips
   - `frontend/src/components/AgentWorkbench.tsx` — Structured cards for User-Confirmed Profiles, WHOIS, domain similarity, red-flag scan, web reviews, LinkedIn presence, cleaned Agent Summary, and Raw JSON toggle
 - `tools/` — Verification & scanning tools
-  - `tools/redflag_tool.py`, `tools/whois_tool.py`, `tools/search_tool.py`, `tools/similarity_tool.py`, `tools/hiring_tool.py`
+  - `tools/redflag_tool.py`, `tools/whois_tool.py`, `tools/search_tool.py` (fixed-backend DDGS search, canonical ranking, 1h discovery TTL cache), `tools/similarity_tool.py`, `tools/hiring_tool.py`
 - `tests/` — Offline mock tests, API tests, live smoke tests, and evaluation datasets
   - `tests/test_backend_api.py`, `tests/test_extraction_mock.py`, `tests/test_orchestrator_mock.py`, `tests/test_synthesis_mock.py`, `tests/test_offline.py`, `tests/test_live.py`, `tests/test_pipeline_live.py`
   - `tests/sample_postings.py`, `tests/eval_sample_benchmark.csv`, `tests/eval_modern_validation.csv`, `tests/eval_real_world.csv`

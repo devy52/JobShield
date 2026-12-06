@@ -3,8 +3,8 @@
 # Tasks & Handoff — JobShield
 
 ## Current state / Next step
-- **Current state:** Redesigned UI deployed live on Render (`https://jobshield-nbd8.onrender.com/`, deploy `dep-dcapc5s0916s73dud9j0`, `f5f71dc`) and verified end-to-end on both mobile (`390x844`: `0` overflowing elements across `Details & Trace` + all 4 tabs, live Discord `0/100 LOW RISK` + `32 open roles`, collapsed bar + `Edit Posting` / `New Check`) and desktop (`1280x800`: Dark/Light placeholder contrast, `Obvious scam · Amazon` `100/100 HIGH RISK` + Quick-Check Strip tab switching + animated Score Breakdown bars) with `0` JS console errors and `0` HTTP 4xx/5xx responses.
-- **Next step:** Configure an external 5-minute UptimeRobot HTTP(s) monitor on `https://jobshield-nbd8.onrender.com/api/health` (alongside `.github/workflows/keep_awake.yml`), and rotate tokens pasted in chat (`RENDER_API_KEY`, `HF_TOKEN`, `FIREWORKS_API_KEY`) when convenient.
+- **Current state:** Updated `tools/search_tool.py` to eliminate discovery variance across repeat runs: fixed DDGS backend ordering (`duckduckgo,brave,startpage,yahoo`) with fixed region `wt-wt`, `max_workers=2` + retry to reduce IP rate-limits, URL canonicalization (`twitter.com` -> `x.com`, non-profile subpath filtering), deterministic brand-match ranking, and a thread-safe 1-hour in-memory TTL cache (`clear_discovery_cache()`). Verified all 4 offline unit test suites including new consistency/ranking tests in `tests/test_backend_api.py`.
+- **Next step:** Push to `devy52/JobShield`, wait for Render auto-deploy on `https://jobshield-nbd8.onrender.com/`, and verify two back-to-back `/api/discover` calls return identical results.
 
 ## Checklist
 - [x] Real-world 60-row eval dataset collected via browser (`tests/eval_real_world.csv`)
@@ -21,4 +21,5 @@
 - [x] 60-row real-world eval run (`eval_results_real_world.json`) & public `README.md` updated
 - [x] Mobile 3-case + cached demo E2E verification on `https://jobshield-nbd8.onrender.com/`
 - [x] Guided 3-step UI redesign, Hero, 4-tab workspace & mobile/desktop E2E verification
+- [x] Deterministic website/social discovery, canonical ranking & 1h TTL cache
 - [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`, `UI-SPEC.md`, `README.md`)

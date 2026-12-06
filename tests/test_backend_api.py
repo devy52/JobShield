@@ -45,6 +45,7 @@ def test_explain_base_score_parity() -> None:
 
 
 def test_discover_company_footprint_filters_aggregators() -> None:
+    search_tool_module.clear_discovery_cache()
     user_ctx = UserContext(
         known_domain="stripe.com",
         known_instagram="@stripehq",
@@ -281,6 +282,62 @@ def test_multi_provider_client_resolution() -> None:
     print("[PASS] multi-provider client resolution & JSON parser pass for OpenRouter, NVIDIA, and Fireworks")
 
 
+def test_discover_company_footprint_consistency_and_ranking() -> None:
+    search_tool_module.clear_discovery_cache()
+
+    call_counts = {"site": 0, "social": 0}
+
+    def fake_ddgs(query: str, max_results: int):
+        if "official website careers" in query:
+            call_counts["site"] += 1
+            # Reversed order with unrelated domain first to ensure deterministic brand ranking
+            return [
+                {"href": "https://otherblog.org/stripe-review", "title": "Blog", "body": ""},
+                {"href": "https://www.stripe.jobs/teams", "title": "Stripe Jobs", "body": ""},
+                {"href": "https://stripe.com/careers", "title": "Stripe Careers", "body": ""},
+            ]
+        call_counts["social"] += 1
+        if "linkedin" in query:
+            return [
+                {"href": "https://www.linkedin.com/in/john-doe-stripe", "title": "Person", "body": ""},
+                {"href": "https://www.linkedin.com/company/stripe/jobs/", "title": "Stripe Jobs", "body": ""},
+                {"href": "https://www.linkedin.com/company/stripe_press?trk=abc", "title": "Stripe Press", "body": ""},
+                {"href": "https://www.linkedin.com/company/stripe/", "title": "Stripe", "body": ""},
+            ]
+        if "instagram" in query:
+            return [
+                {"href": "https://www.instagram.com/p/XYZ123/", "title": "Post", "body": ""},
+                {"href": "https://m.instagram.com/stripehq/?hl=en", "title": "Stripe IG", "body": ""},
+            ]
+        return [
+            {"href": "https://twitter.com/stripe/status/12345", "title": "Tweet", "body": ""},
+            {"href": "https://twitter.com/stripe/", "title": "Stripe Twitter", "body": ""},
+            {"href": "https://x.com/stripe?lang=en", "title": "Stripe X", "body": ""},
+        ]
+
+    with patch.object(search_tool_module, "_ddgs_text", side_effect=fake_ddgs):
+        first = search_tool_module.discover_company_footprint("Stripe Inc")
+        second = search_tool_module.discover_company_footprint("stripe inc", UserContext(known_domain="custom.stripe.com"))
+
+    # Canonical sorting places exact brand domain/profiles first and strips /status/, /p/, /in/, /jobs/
+    assert first["official_sites"][0]["domain"] == "stripe.com"
+    assert first["linkedin"][0]["url"] == "https://www.linkedin.com/company/stripe"
+    assert all("/in/" not in i["url"] and "/jobs" not in i["url"] for i in first["linkedin"])
+    assert [i["url"] for i in first["instagram"]] == ["https://www.instagram.com/stripehq"]
+    assert [i["url"] for i in first["twitter"]] == ["https://x.com/stripe"]
+
+    # Second call hit TTL cache (no new DDGS queries fired) while keeping user-provided link isolated
+    assert call_counts == {"site": 1, "social": 3}
+    assert second["official_sites"][0]["domain"] == "custom.stripe.com"
+    assert second["official_sites"][0]["pre_confirmed"] is True
+    assert second["official_sites"][1:] == first["official_sites"]
+    assert second["linkedin"] == first["linkedin"]
+    assert second["instagram"] == first["instagram"]
+    assert second["twitter"] == first["twitter"]
+    search_tool_module.clear_discovery_cache()
+    print("[PASS] discover_company_footprint deterministic ranking, canonicalization, and TTL cache pass")
+
+
 def run() -> None:
     test_explain_base_score_parity()
     test_discover_company_footprint_filters_aggregators()
@@ -289,6 +346,7 @@ def run() -> None:
     test_analyze_stream_full_and_fallback()
     test_hiring_snapshot_and_salary_annualizer()
     test_multi_provider_client_resolution()
+    test_discover_company_footprint_consistency_and_ranking()
     print("\nAll backend API tests passed.")
 
 
