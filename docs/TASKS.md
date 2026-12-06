@@ -3,8 +3,8 @@
 # Tasks & Handoff — JobShield
 
 ## Current state / Next step
-- **Current state:** Added explicit `requests` dependency (`requirements.txt`, `pyproject.toml`), synced local workspace onto `devy52/JobShield` `main` (untracking previously committed `.env`, `pyvenv.cfg`, `etc/`, `share/`, and `__pycache__/` files from `HEAD` while preserving local `.env` outside git), and updated `docs/TASKS.md` and `docs/CODEBASE_MAP.md`. Local `docker build -t jobshield:latest .` was attempted inside the agent shell and failed during `FROM` base-image metadata fetch due to the sandbox HTTPS proxy TLS CA (`x509: certificate signed by unknown authority` on `https://auth.docker.io/token`), so container build verification remains pending on an unproxied local terminal or Hugging Face Spaces' cloud builder.
-- **Next step:** Run `docker build -t jobshield:latest .` in an unproxied terminal if verifying locally, or push/configure a Hugging Face Docker Space (`sdk: docker`, `app_port: 7860`) with `NVIDIA_API_KEY` or `OPENROUTER_API_KEY` in Space Secrets.
+- **Current state:** Verified live against `https://huggingface.co/api/repos/create` that Hugging Face Docker Spaces on `cpu-basic` now return `HTTP 402` (*"hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription"*). Added `render.yaml` Blueprint for **Render Free Docker Web Service** (`$0`, no credit card required), added `*.tsbuildinfo` to `.gitignore` and `.dockerignore`, and untracked `frontend/tsconfig.tsbuildinfo`.
+- **Next step:** Deploy on Render via Blueprint (`https://render.com/deploy?repo=https://github.com/devy52/JobShield`) with `NVIDIA_API_KEY` (or provide a Render API key after connecting GitHub to Render), or test locally with `docker build -t jobshield:latest .`.
 
 ## Checklist
 - [x] Real-world 60-row eval dataset collected via browser (`tests/eval_real_world.csv`)
@@ -15,5 +15,6 @@
 - [x] Live full-LLM verification on both Fireworks (`deepseek-v4p1-flash`) and NVIDIA Build (`nvidia/nemotron-3-ultra-550b-a55b`)
 - [x] Explicit `requests` dependency added (`requirements.txt`, `pyproject.toml`)
 - [x] Repository synced to `devy52/JobShield` `main` without pushing local `.env`
-- [ ] Local/cloud Docker build verification (`docker build` blocked by sandbox proxy TLS CA)
-- [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`)
+- [x] `render.yaml` free Docker Blueprint + `*.tsbuildinfo` ignore added
+- [ ] Cloud/local Docker build verification (HF Docker Space returned HTTP 402 PRO required; Render Blueprint ready)
+- [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`, `README.md`)

@@ -11,3 +11,4 @@ share/
 pyvenv.cfg
 frontend/node_modules/
 frontend/dist/
+*.tsbuildinfo

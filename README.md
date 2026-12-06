@@ -211,20 +211,13 @@ docker run -p 7860:7860 --env-file .env jobshield:latest
 ```
 *(Note: `.env` is excluded via `.dockerignore` — always pass secrets at runtime via `--env-file` or platform Secrets.)*
 
-**Free Hosting Option A — Hugging Face Spaces (Docker, Recommended for Single Container):**
-1. Create a new Space on `huggingface.co/spaces` and select **Docker** (Blank) as the SDK.
-2. Push this repository (`Dockerfile`, `backend/`, `agent/`, `tools/`, `frontend/`, `requirements.txt`, `demo_cache.json`, `config.yaml`) to the Space's Git remote.
-3. Under **Settings → Variables and secrets**, set one free public LLM provider (auto-detected by `agent/client.py`; both require a free API key — keyless public endpoints like Pollinations Classic throttle to 1 request per 45s per IP and break multi-step tool calls):
-   - **OpenRouter Free:** `OPENROUTER_API_KEY` (defaults to `LLM_PROVIDER=openrouter` and `openrouter/free`; `nvidia/nemotron-3-ultra-550b-a55b:free` also verified), OR
-   - **NVIDIA Build (NIM):** `NVIDIA_API_KEY` (defaults to `LLM_PROVIDER=nvidia` and `nvidia/nemotron-3-ultra-550b-a55b`, since `meta/llama-3.3-70b-instruct` reached EOL in Aug 2026), OR
-   - **Fireworks AI:** `FIREWORKS_API_KEY` (defaults to `accounts/fireworks/models/deepseek-v4p1-flash`).
-4. Hugging Face Spaces automatically builds `Dockerfile` and routes traffic to port `7860` (`appuser` UID 1000).
+**Free Hosting Option — Render Docker Web Service (`render.yaml`, Recommended for `$0` Docker Hosting):**
+1. Open the Render Blueprint link: `https://render.com/deploy?repo=https://github.com/devy52/JobShield` (no credit card required for the Free plan).
+2. Sign in with GitHub and confirm `render.yaml` (`runtime: docker`, `plan: free`, `healthCheckPath: /api/health`).
+3. Paste one free public LLM key when prompted for `NVIDIA_API_KEY` (`nvidia/nemotron-3-ultra-550b-a55b`) — or switch `LLM_PROVIDER=openrouter` with `OPENROUTER_API_KEY` (`openrouter/free`) under Environment Variables (both providers require a free API key; keyless public endpoints like Pollinations Classic throttle to 1 request per 45s per IP and break multi-step tool calls).
+4. Note: Render's free tier allocates 512 MB RAM and spins down after 15 minutes of inactivity (~30–50s cold start on first request).
 
-**Free Hosting Option B — Render (Docker Web Service):**
-1. Push this repository to GitHub.
-2. On Render, choose **New → Web Service**, connect the repo, and select **Docker** runtime (Free tier).
-3. Add `OPENROUTER_API_KEY` or `NVIDIA_API_KEY` in Environment Variables (Render automatically injects `$PORT`, which `Dockerfile` respects via `${PORT:-7860}`).
-4. Note: Render's free tier spins down after 15 minutes of inactivity (~30–50s cold start on first request).
+*(Note: Hugging Face Docker Spaces on `cpu-basic` now require an HF PRO subscription — `HTTP 402` verified against `huggingface.co/api/repos/create`.)*
 
 ### Legacy Streamlit UI & Live Scripts
 ```bash
