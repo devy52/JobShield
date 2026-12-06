@@ -3,8 +3,8 @@
 # Tasks & Handoff — JobShield
 
 ## Current state / Next step
-- **Current state:** Redesigned React UI into an icon-driven 3-step guided scam-check flow (`JourneySteps`), collapsible compact `PostingInput`, human-readable & mobile-safe `PipelineStepper` (fixing the 5–7px mobile pill overflow), action-first `VerdictSection` hero with 4-Signal Quick Strip, and 4-tab `ResultTabs` (`Why This Verdict`, `Company & Role`, `Score Breakdown`, `Details & Trace`), plus dark-mode placeholder contrast fix.
-- **Next step:** Build frontend + run offline tests, push to `devy52/JobShield`, wait for Render auto-deploy on `https://jobshield-nbd8.onrender.com/`, and verify live on desktop & mobile (`390x844`).
+- **Current state:** Redesigned UI deployed live on Render (`https://jobshield-nbd8.onrender.com/`, deploy `dep-dcapc5s0916s73dud9j0`, `f5f71dc`) and verified end-to-end on both mobile (`390x844`: `0` overflowing elements across `Details & Trace` + all 4 tabs, live Discord `0/100 LOW RISK` + `32 open roles`, collapsed bar + `Edit Posting` / `New Check`) and desktop (`1280x800`: Dark/Light placeholder contrast, `Obvious scam · Amazon` `100/100 HIGH RISK` + Quick-Check Strip tab switching + animated Score Breakdown bars) with `0` JS console errors and `0` HTTP 4xx/5xx responses.
+- **Next step:** Configure an external 5-minute UptimeRobot HTTP(s) monitor on `https://jobshield-nbd8.onrender.com/api/health` (alongside `.github/workflows/keep_awake.yml`), and rotate tokens pasted in chat (`RENDER_API_KEY`, `HF_TOKEN`, `FIREWORKS_API_KEY`) when convenient.
 
 ## Checklist
 - [x] Real-world 60-row eval dataset collected via browser (`tests/eval_real_world.csv`)
@@ -20,4 +20,5 @@
 - [x] Cold-start wake banner + cached demo fallback + Render `/api/health` keep-warm workflow
 - [x] 60-row real-world eval run (`eval_results_real_world.json`) & public `README.md` updated
 - [x] Mobile 3-case + cached demo E2E verification on `https://jobshield-nbd8.onrender.com/`
-- [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`, `README.md`)
+- [x] Guided 3-step UI redesign, Hero, 4-tab workspace & mobile/desktop E2E verification
+- [x] Living docs synced (`TASKS.md`, `CODEBASE_MAP.md`, `UI-SPEC.md`, `README.md`)
