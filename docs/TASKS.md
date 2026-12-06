@@ -3,8 +3,8 @@
 # Tasks & Handoff — JobShield
 
 ## Current state / Next step
-- **Current state:** Live Render deployment (`https://jobshield-nbd8.onrender.com/`, deploy `dep-dcap063bc2fs73ep6oe0`, `NVIDIA_API_KEY` / `nvidia/nemotron-3-ultra-550b-a55b`) passed mobile (`390x844`) E2E verification across 3 live cases + 1 cached demo (`0` JS console errors, `0` HTTP `>=400` requests, zero offline-LLM fallbacks): obvious scam (`100/100 HIGH RISK`, 6 evidence items), legit (`0/100 LOW RISK`, `Actively Hiring · 32 open roles`, 5 evidence items), edge case (`47/100 MEDIUM RISK`, 5 evidence items), and cached `"Legit · Stripe"` (`0/100 LOW RISK`, 6 evidence items). Minor CSS polish item noted: long `company_hiring_snapshot` tool pill overflowed the mobile trace card by 5–7px.
-- **Next step:** Configure an external 5-minute UptimeRobot HTTP(s) monitor on `https://jobshield-nbd8.onrender.com/api/health` (alongside `.github/workflows/keep_awake.yml`) to eliminate Render free-tier cold starts, and rotate any tokens pasted in chat (`RENDER_API_KEY`, `HF_TOKEN`, `FIREWORKS_API_KEY`) when convenient.
+- **Current state:** Redesigned React UI into an icon-driven 3-step guided scam-check flow (`JourneySteps`), collapsible compact `PostingInput`, human-readable & mobile-safe `PipelineStepper` (fixing the 5–7px mobile pill overflow), action-first `VerdictSection` hero with 4-Signal Quick Strip, and 4-tab `ResultTabs` (`Why This Verdict`, `Company & Role`, `Score Breakdown`, `Details & Trace`), plus dark-mode placeholder contrast fix.
+- **Next step:** Build frontend + run offline tests, push to `devy52/JobShield`, wait for Render auto-deploy on `https://jobshield-nbd8.onrender.com/`, and verify live on desktop & mobile (`390x844`).
 
 ## Checklist
 - [x] Real-world 60-row eval dataset collected via browser (`tests/eval_real_world.csv`)

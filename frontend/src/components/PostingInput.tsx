@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { Search, Globe, RotateCcw, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Search,
+  Globe,
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+  Mail,
+  MessageCircle,
+  Briefcase,
+  FileBadge2,
+  Pencil,
+  PlusCircle,
+} from "lucide-react";
 import type { UserKnownInputs } from "../types";
 
 interface PostingInputProps {
@@ -7,17 +19,30 @@ interface PostingInputProps {
   known: UserKnownInputs;
   isBusy: boolean;
   busyLabel: string;
+  collapsed?: boolean;
+  summaryTitle?: string;
+  onExpand?: () => void;
   onChangeText: (text: string) => void;
   onChangeKnown: (updated: UserKnownInputs) => void;
   onAnalyze: () => void;
   onClear: () => void;
 }
 
+const SOURCE_CHIPS = [
+  { icon: Briefcase, label: "Job Listing" },
+  { icon: Mail, label: "Email" },
+  { icon: MessageCircle, label: "WhatsApp / Telegram" },
+  { icon: FileBadge2, label: "Offer Letter" },
+] as const;
+
 export function PostingInput({
   postingText,
   known,
   isBusy,
   busyLabel,
+  collapsed = false,
+  summaryTitle,
+  onExpand,
   onChangeText,
   onChangeKnown,
   onAnalyze,
@@ -32,24 +57,80 @@ export function PostingInput({
       known.known_twitter.trim()
   );
 
+  if (collapsed) {
+    return (
+      <section className="card-surface rounded-2xl px-4 py-3 mb-4 animate-enter" aria-label="Analyzed posting summary">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              Analyzed Posting
+            </div>
+            <div className="text-sm font-semibold truncate mt-0.5" title={summaryTitle || postingText.trim()}>
+              {summaryTitle || postingText.trim().slice(0, 80) || "Submitted job posting"}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {onExpand && (
+              <button
+                type="button"
+                onClick={onExpand}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium cursor-pointer transition-opacity hover:opacity-80"
+                style={{
+                  backgroundColor: "var(--surface-subtle)",
+                  color: "var(--text)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                Edit Posting
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClear}
+              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white cursor-pointer transition-opacity hover:opacity-90"
+              style={{ backgroundColor: "var(--accent)" }}
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              New Check
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="card-surface rounded-2xl p-5 mb-5">
-      <div className="flex items-center justify-between mb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <label htmlFor="posting-textarea" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
-          Job Posting or Recruiter Message
+          Paste Job Posting or Recruiter Message
         </label>
-        <span className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-          Paste email, WhatsApp, Telegram, or job listing text
-        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {SOURCE_CHIPS.map(({ icon: Icon, label }) => (
+            <span
+              key={label}
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
+              style={{
+                backgroundColor: "var(--surface-subtle)",
+                color: "var(--text-muted)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <Icon className="h-2.5 w-2.5" />
+              {label}
+            </span>
+          ))}
+        </div>
       </div>
 
       <textarea
         id="posting-textarea"
         value={postingText}
         onChange={(e) => onChangeText(e.target.value)}
-        rows={6}
-        placeholder="Paste the full job posting or recruiter message here..."
-        className="w-full rounded-xl p-3.5 text-sm leading-relaxed outline-none resize-y font-mono-code transition-colors"
+        rows={5}
+        placeholder="Paste the full job posting, offer letter, or recruiter WhatsApp / email message here..."
+        className="w-full rounded-xl p-3.5 text-sm leading-relaxed outline-none resize-y font-mono-code transition-colors focus:ring-2 focus:ring-[var(--accent)]"
         style={{
           backgroundColor: "var(--surface-subtle)",
           color: "var(--text)",

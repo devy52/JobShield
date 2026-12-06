@@ -31,25 +31,26 @@ JobShield serves anxious job seekers and technical reviewers. The interface MUST
 
 ## 3. Layout & Progressive Disclosure
 1. **Top Bar:** Shield mark, JobShield title, `"How it works"` toggle, and Light/Dark theme switcher (no demo badges or clutter).
-2. **Focused Input Card:** Single clean textarea, collapsible `"Know their official website or social pages? (optional)"` drawer (`Official Website`, `LinkedIn`, `Instagram`, `X / Twitter`), and `"Analyze Posting"` primary button.
-3. **Interactive Company Confirmation Card (Phase A → Phase B Gate):** Appears when web discovery surfaces candidate profiles for the extracted company. Groups candidates into **Official Website**, **LinkedIn**, **Instagram**, and **X / Twitter** with web-discovered items unchecked by default, user-provided items pre-checked, inline custom addition, `"Confirm Selected & Continue Verification"`, and `"None of these match — Skip & Continue"`.
-4. **Animated Pipeline Stepper:** 4 calm stages (`1. Extract Claims` → `2. Pattern Scan` → `3. Live Verification Tools` → `4. Deterministic Score`) with pulsing active indicator, elapsed ms badges, and live tool status chips.
-5. **Partial Deterministic Mode Banner:** Calm amber notice shown when `analysis_mode === "partial_deterministic"`, clearly stating that LLM inference was offline and results come from deterministic heuristic extraction, live WHOIS, confirmed-domain similarity, and keyword rules.
-6. **Verdict + Deterministic Score Ledger:**
-   - Smooth animated semicircular gauge (`0–100`) with exact tick marks at `30` and `60`.
-   - Adjacent **Deterministic Score Ledger** listing every rule that added points + `"Code-scored"` badge.
-   - Plain-English explanation + `"Copy Report"` action + honest disclaimer.
-7. **Company & Role Snapshot Card (`RoleCompanySnapshot.tsx`):** Placed directly beneath the Verdict card, giving a LinkedIn-style peek into:
-   - Verified Company status badge (`Verified Company`, `Domain Mismatch`, `Confirmed Profile`, or `Unverified Company`) + WHOIS domain age + confirmed social icon links.
-   - Live `"Actively Hiring · N open roles"` emerald pill (or `"Hiring footprint unverified"`) + official board role-match indicator.
-   - 4-tile Role Overview strip (`Role`, `Location & Mode`, `Type & Level`, `Stated Compensation` + annualized estimate).
-   - Two-column peek cards: **Live Open Roles** (clickable ATS/official openings) and **Public Salary & Market References**.
-8. **Extracted Claims Strip & Grounded Evidence:** Scannable badges for Company, Domain/Email, Salary, Work Mode, Contact Channel, and RiskFlags, followed by quoted evidence bullets.
-9. **"Inspect the Agent's Work" Workbench:** Structured visual cards for **Confirmed Company Profiles** (Official Site, LinkedIn, Instagram, X), WHOIS Records, Domain Similarity comparison, Red-Flag Pattern Scan, Web Reviews/Complaints, Cleaned Agent Summary (Markdown stripped), and an optional `"Raw JSON"` drawer.
-10. **Hidden Footer Demo Drawer:** Low-profile `"Developer sample snapshots"` toggle in the footer, collapsed by default, revealing the 6 cached demo buttons only when clicked.
+2. **Guided 3-Step Journey (`JourneySteps.tsx`):** Icon-driven horizontal progress bar (`1. Paste Posting` → `2. Confirm Company` → `3. Scam Verdict`) showing the user's current phase. Clicking Step 1 re-opens the posting editor.
+3. **Collapsible Input Card (`PostingInput.tsx`):** Clean textarea with channel hint badges (`Job Listing`, `Email`, `WhatsApp / Telegram`, `Offer Letter`), collapsible `"Know their official website or social pages? (optional)"` drawer (`Official Website`, `LinkedIn`, `Instagram`, `X / Twitter`), and `"Analyze Posting"` primary button. Automatically collapses into a compact `"Analyzed Posting · Edit Posting · New Check"` bar once discovery/analysis starts so results stay above the fold.
+4. **Cold-Start Resilience Banner:** If `/api/health` takes > 1.5s on initial load, shows `"Waking up server (~30s on free tier)..."` with an instant `"Load a cached demo"` button.
+5. **Interactive Company Confirmation Card (Phase A → Phase B Gate):** Appears when web discovery surfaces candidate profiles for the extracted company. Groups candidates into **Official Website**, **LinkedIn**, **Instagram**, and **X / Twitter** with web-discovered items unchecked by default, user-provided items pre-checked, inline custom addition, `"Confirm Selected & Continue Verification"`, and `"None of these match — Skip & Continue"`.
+6. **Live Verification Progress (`PipelineStepper.tsx`):** Displays friendly human-readable checks (`Extract Claims`, `Check Red Flags`, `Verify Company`, `Score & Ground`) and truncated mobile-safe tool badges (`Domain Age Check`, `Official Site Lookup`, `Scam Reports Check`, `Social Profiles Check`, `Live Job Board Check`) while scanning, then moves inside the `Details & Trace` tab once finished.
+7. **Action-First Verdict Hero (`VerdictSection.tsx`):**
+   - Risk badge (`LOW RISK` / `MEDIUM RISK` / `HIGH RISK`) + `"Copy report"` button.
+   - Animated semicircular gauge (`0–100`, exact `30/60` ticks) paired with a plain-English **Recommended action** callout and summary explanation.
+   - **4-Signal Quick-Check Strip:** `Domain Trust`, `Scam Signals`, `Contact Channel`, and `Hiring Activity` — clicking any card jumps directly to the matching detail tab.
+8. **4-Tab Result Workspace (`ResultTabs.tsx`):** Replaces long vertical scrolling with 4 icon-labeled animated tabs (`2×2` grid on mobile, 4 columns on desktop):
+   - **Why This Verdict:** Grounded evidence bullets + verbatim red-flag phrases (`EvidenceCard.tsx`).
+   - **Company & Role:** LinkedIn-style verified badge, WHOIS age, live `Actively Hiring · N open roles`, official role match, Role Overview strip, and salary benchmarks (`RoleCompanySnapshot.tsx`).
+   - **Score Breakdown:** Animated visual rule-by-rule point bars (`100% Code-Scored`) explaining every deterministic deduction/penalty.
+   - **Details & Trace:** `ExtractedClaims.tsx`, compact `PipelineStepper.tsx`, and `AgentWorkbench.tsx` (confirmed profiles, WHOIS, similarity, keyword scan, complaints, cleaned summary, Raw JSON toggle).
+9. **Partial Deterministic Mode Banner:** Calm amber notice shown when `analysis_mode === "partial_deterministic"`.
+10. **Hidden Footer Demo Drawer:** Low-profile `"Developer sample snapshots"` toggle in the footer, collapsed by default, revealing the 6 cached demo buttons only when clicked (also linked from cold-start and error fallback actions).
 
 ## 4. Motion Spec
 - Card entrance: `fadeSlideUp` `260ms cubic-bezier(0.22, 1, 0.36, 1)`.
-- Gauge arc & progress bars: `700ms cubic-bezier(0.22, 1, 0.36, 1)`.
+- Tab panel transition: `tabPanelEnter` `200ms cubic-bezier(0.22, 1, 0.36, 1)`.
+- Gauge arc & score breakdown bars: `barGrow` (`420ms`) and stroke sweep (`700ms cubic-bezier(0.22, 1, 0.36, 1)`).
 - Active pipeline node: gentle `2s` opacity/ring pulse (no frantic spinners).
 - MUST honor `@media (prefers-reduced-motion: reduce)`.

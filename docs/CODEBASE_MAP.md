@@ -18,10 +18,12 @@
   - `frontend/index.html`, `frontend/package.json`, `frontend/tsconfig.json`, `frontend/vite.config.ts`
   - `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/index.css`, `frontend/src/types.ts`, `frontend/src/api.ts`
   - `frontend/src/components/Header.tsx` — Title, `"How it works"`, Light/Dark toggle (demos hidden from header)
-  - `frontend/src/components/PostingInput.tsx` — Focused detector textarea + collapsible voluntary Website/LinkedIn/Instagram/X inputs
+  - `frontend/src/components/JourneySteps.tsx` — Guided 3-step workflow bar (`Paste Posting` → `Confirm Company` → `Scam Verdict`)
+  - `frontend/src/components/PostingInput.tsx` — Channel hint badges, collapsible compact summary bar (`Edit Posting` / `New Check`), and voluntary Website/Socials inputs
   - `frontend/src/components/CompanyConfirmation.tsx` — Interactive Phase A → B checkbox gate for confirming discovered company website and social pages
-  - `frontend/src/components/PipelineStepper.tsx` — Animated 4-stage pipeline stepper & live tool execution chips
-  - `frontend/src/components/VerdictSection.tsx` — SVG risk gauge (`30/60` aligned), copyable Markdown report, and Deterministic Score Ledger
+  - `frontend/src/components/PipelineStepper.tsx` — Friendly human-readable pipeline stepper & mobile-safe tool execution badges
+  - `frontend/src/components/VerdictSection.tsx` — Action-first Verdict Hero (`Recommended action`, animated SVG gauge with `30/60` ticks, 4-Signal Quick Strip, copyable Markdown report)
+  - `frontend/src/components/ResultTabs.tsx` — 4-tab animated workspace (`Why This Verdict`, `Company & Role`, `Score Breakdown`, `Details & Trace`) with visual deterministic rule bars
   - `frontend/src/components/RoleCompanySnapshot.tsx` — LinkedIn-style Verified Company badge, live Actively Hiring open-roles count, official role match, Role Overview strip, and public salary benchmarks
   - `frontend/src/components/ExtractedClaims.tsx` — Extracted claims grid & `RiskFlags` badges
   - `frontend/src/components/EvidenceCard.tsx` — Grounded evidence list & verbatim flagged phrase chips

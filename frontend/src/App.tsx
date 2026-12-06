@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ChevronDown, ChevronUp, Info, Loader2 } from "lucide-react";
 import { checkHealth, discoverCompany, fetchDemos, streamAnalysis } from "./api";
 import { Header } from "./components/Header";
+import { JourneySteps, type JourneyPhase } from "./components/JourneySteps";
 import { PostingInput } from "./components/PostingInput";
 import { CompanyConfirmation } from "./components/CompanyConfirmation";
 import { PipelineStepper } from "./components/PipelineStepper";
 import { VerdictSection } from "./components/VerdictSection";
-import { RoleCompanySnapshot } from "./components/RoleCompanySnapshot";
-import { ExtractedClaims } from "./components/ExtractedClaims";
-import { EvidenceCard } from "./components/EvidenceCard";
-import { AgentWorkbench } from "./components/AgentWorkbench";
+import { ResultTabs, type ResultTabKey } from "./components/ResultTabs";
 import type {
   AnalysisResult,
   DemoCase,
@@ -72,6 +70,10 @@ export default function App() {
   // Free-tier cold-start banner state (appears if /api/health takes > 1.5s or fails transiently)
   const [serverWaking, setServerWaking] = useState(false);
   const [serverReady, setServerReady] = useState(false);
+
+  // Guided flow UI state
+  const [activeTab, setActiveTab] = useState<ResultTabKey>("why");
+  const [inputExpanded, setInputExpanded] = useState(true);
 
   const timersRef = useRef<number[]>([]);
   const abortRef = useRef<AbortController | null>(null);
@@ -186,6 +188,8 @@ export default function App() {
     setIsAnalyzing(true);
     setPartialError(null);
     setResult(null);
+    setActiveTab("why");
+    setInputExpanded(false);
     setTools([]);
     setSourceMode("live");
     setAnalyzedText(trimmedText);
@@ -221,6 +225,8 @@ export default function App() {
           },
           onResult: (finalResult) => {
             setResult(finalResult);
+            setActiveTab("why");
+            setInputExpanded(false);
             setIsAnalyzing(false);
           },
           onError: (errInfo) => {
@@ -257,6 +263,8 @@ export default function App() {
     setDiscovery(null);
     setPartialError(null);
     setResult(null);
+    setActiveTab("why");
+    setInputExpanded(false);
     setTools([]);
     setSourceMode("live");
     setAnalyzedText(trimmed);
@@ -318,6 +326,8 @@ export default function App() {
     setAnalyzedText(demo.posting_text.trim());
     setSourceMode("cached");
     setResult(null);
+    setActiveTab("why");
+    setInputExpanded(false);
     setTools([]);
 
     const toolList: LiveToolItem[] = demo.result.agent_findings.map((f) => ({
@@ -370,6 +380,8 @@ export default function App() {
     setPostingText("");
     setKnown(EMPTY_KNOWN);
     setResult(null);
+    setActiveTab("why");
+    setInputExpanded(true);
     setAnalyzedText("");
     setPartialError(null);
     setTools([]);
@@ -378,12 +390,30 @@ export default function App() {
   };
 
   const isBusy = isDiscovering || isAnalyzing;
-  const busyLabel = isDiscovering ? "Finding company profiles..." : "Verifying...";
+  const busyLabel = isDiscovering ? "Finding company profiles..." : "Checking posting...";
+
+  const journeyPhase: JourneyPhase = result
+    ? "verdict"
+    : discovery
+    ? "confirm"
+    : isBusy
+    ? "scanning"
+    : "paste";
+
+  const summaryTitle = result
+    ? [result.extracted.company_name, result.extracted.job_title].filter(Boolean).join(" · ") ||
+      analyzedText.slice(0, 72)
+    : analyzedText.slice(0, 72);
 
   return (
     <div className="min-h-screen px-4 py-6 sm:px-6 lg:px-8 flex flex-col">
       <main className="mx-auto max-w-5xl w-full flex-1">
         <Header dark={dark} onToggleTheme={() => setDark((d) => !d)} />
+
+        <JourneySteps
+          phase={journeyPhase}
+          onSelectPaste={() => setInputExpanded(true)}
+        />
 
         {serverWaking && !serverReady && (
           <div
@@ -414,13 +444,16 @@ export default function App() {
           known={known}
           isBusy={isBusy}
           busyLabel={busyLabel}
+          collapsed={Boolean((result || discovery || isBusy || partialError) && !inputExpanded)}
+          summaryTitle={summaryTitle}
+          onExpand={() => setInputExpanded(true)}
           onChangeText={setPostingText}
           onChangeKnown={setKnown}
           onAnalyze={handleAnalyzeStart}
           onClear={handleClear}
         />
 
-        <PipelineStepper stages={stages} tools={tools} sourceMode={sourceMode} />
+        {!result && <PipelineStepper stages={stages} tools={tools} sourceMode={sourceMode} />}
 
         {discovery && (
           <CompanyConfirmation
@@ -451,7 +484,7 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-opacity hover:opacity-80"
                     style={{
                       backgroundColor: "var(--surface-subtle)",
-                      color: "var(--text-primary)",
+                      color: "var(--text)",
                       border: "1px solid var(--border-strong)",
                     }}
                   >
@@ -466,7 +499,7 @@ export default function App() {
         {result && (
           <>
             {result.analysis_mode === "partial_deterministic" && (
-              <section className="card-surface rounded-2xl p-4 mb-5 animate-enter flex items-start gap-3">
+              <section className="card-surface rounded-2xl p-4 mb-4 animate-enter flex items-start gap-3">
                 <Info className="h-4 w-4 shrink-0 mt-0.5" style={{ color: "var(--risk-medium)" }} />
                 <div className="text-xs leading-relaxed">
                   <span className="font-semibold">Partial deterministic analysis (LLM offline): </span>
@@ -477,11 +510,16 @@ export default function App() {
               </section>
             )}
 
-            <VerdictSection result={result} />
-            <RoleCompanySnapshot result={result} />
-            <ExtractedClaims extracted={result.extracted} />
-            <EvidenceCard evidence={result.verdict.evidence} redFlagPhrases={result.extracted.red_flag_phrases} />
-            <AgentWorkbench result={result} postingText={analyzedText} />
+            <VerdictSection result={result} onSelectTab={setActiveTab} />
+            <ResultTabs
+              result={result}
+              postingText={analyzedText}
+              activeTab={activeTab}
+              onChangeTab={setActiveTab}
+              stages={stages}
+              tools={tools}
+              sourceMode={sourceMode}
+            />
           </>
         )}
       </main>
