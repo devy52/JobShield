@@ -1,0 +1,26 @@
+[project]
+name = "jobshield"
+version = "0.2.0"
+description = "Job posting scam verification agent with deterministic risk scoring and transparent tool traces"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.0.0",
+  "pydantic>=2.0.0",
+  "python-dotenv",
+  "python-whois",
+  "ddgs",
+  "tldextract",
+  "fastapi",
+  "uvicorn[standard]",
+  "streamlit",
+  "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

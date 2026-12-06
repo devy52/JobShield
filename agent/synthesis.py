@@ -1,20 +1,44 @@
+"""
+Module: agent.synthesis
+Purpose: Compute deterministic risk scores and rule-level score breakdowns from
+extracted posting facts and verification tool results, and synthesize grounded
+evidence bullets and plain-English explanations via the configured LLM.
+Inputs: ExtractedPosting, red-flag scan dict, and agent verification result dict.
+Outputs: RiskVerdict and structured score breakdown items.
+Architecture fit: Final stage of agent.pipeline; keeps numeric scoring 100%
+code-controlled (ADR-001) while allowing the LLM to write narrative text only.
+"""
+
 import json
 import os
-from typing import Optional
+from typing import Dict, List, Optional, Tuple
 
-from agent.client import get_fireworks_client
+from agent.client import get_fireworks_client, get_model_name, parse_json_object
 from agent.schema import ExtractedPosting, RiskVerdict
 
 
 from dotenv import load_dotenv
 load_dotenv()
 
-# Default is a strong serverless model, NOT Gemma -- as of the last console
-# check, no Gemma variant is on Fireworks' serverless tier (only reachable via
-# on-demand deployment, ~$28-40 min). Swap in a Gemma slug here only if you
-# find one serverless, or decide to eat the on-demand cost for the "Best Use
-# of Gemma" bonus track. See .env.example / README for the full tradeoff.
-SYNTHESIS_MODEL = os.environ.get("FIREWORKS_SYNTHESIS_MODEL", "accounts/fireworks/models/deepseek-v4-pro-0813")
+SYNTHESIS_MODEL = get_model_name("synthesis")
+
+LOW_MAX_SCORE = 29
+MEDIUM_MAX_SCORE = 60
+
+WHOIS_NOT_REGISTERED_POINTS = 40
+WHOIS_NEWLY_REGISTERED_POINTS = 30
+TYPOSQUAT_POINTS = 25
+NO_OFFICIAL_DOMAIN_POINTS = 20
+FAKE_CHECK_POINTS = 30
+UPFRONT_PAYMENT_POINTS = 22
+NO_INTERVIEW_POINTS = 15
+UNREALISTIC_PAY_POINTS = 10
+RED_FLAG_PHRASE_STEP = 4
+RED_FLAG_PHRASE_CAP = 12
+DETERMINISTIC_HIT_STEP = 3
+DETERMINISTIC_HIT_CAP = 10
+OFF_PLATFORM_NO_DOMAIN_POINTS = 15
+OFF_PLATFORM_CHANNELS = ("whatsapp", "telegram", "text")
 
 # risk_score/risk_label are computed entirely in code from compute_base_score,
 # not asked of or accepted from the model. A prompted "adjust by at most 10
@@ -51,6 +75,172 @@ Rules:
 """
 
 
+def explain_base_score(
+    extracted: ExtractedPosting,
+    redflag_result: dict,
+    similarity_result: Optional[dict],
+    whois_result: Optional[dict],
+) -> Tuple[int, List[Dict]]:
+    """
+    Compute the deterministic risk score and a structured rule-by-rule ledger
+    explaining every point added. Both compute_base_score() and the UI score
+    ledger derive from this single source of truth so scores and explanations
+    can never drift.
+    """
+    score = 0
+    breakdown: List[Dict] = []
+
+    if whois_result:
+        domain_label = whois_result.get("domain") or "claimed domain"
+        if whois_result.get("domain_not_registered"):
+            score += WHOIS_NOT_REGISTERED_POINTS  # claimed domain doesn't exist at all -- stronger than "new"
+            breakdown.append(
+                {
+                    "id": "whois_not_registered",
+                    "label": "Unregistered claimed domain",
+                    "category": "domain",
+                    "points": WHOIS_NOT_REGISTERED_POINTS,
+                    "detail": f"WHOIS returned no registration record for {domain_label}.",
+                }
+            )
+        elif whois_result.get("newly_registered"):
+            age_days = whois_result.get("age_days")
+            score += WHOIS_NEWLY_REGISTERED_POINTS
+            breakdown.append(
+                {
+                    "id": "whois_newly_registered",
+                    "label": "Newly registered domain (< 180 days)",
+                    "category": "domain",
+                    "points": WHOIS_NEWLY_REGISTERED_POINTS,
+                    "detail": (
+                        f"{domain_label} was registered {age_days} days ago."
+                        if age_days is not None
+                        else f"{domain_label} was recently registered."
+                    ),
+                }
+            )
+
+    if similarity_result:
+        claimed_dom = similarity_result.get("claimed_domain") or "claimed domain"
+        best_match = similarity_result.get("best_match")
+        if similarity_result.get("typosquat_suspected"):
+            score += TYPOSQUAT_POINTS
+            breakdown.append(
+                {
+                    "id": "typosquat_suspected",
+                    "label": "Lookalike / typosquat domain",
+                    "category": "domain",
+                    "points": TYPOSQUAT_POINTS,
+                    "detail": f"{claimed_dom} closely resembles {best_match or 'an official domain'}.",
+                }
+            )
+        elif similarity_result.get("no_official_domain_found"):
+            score += NO_OFFICIAL_DOMAIN_POINTS
+            breakdown.append(
+                {
+                    "id": "no_official_domain_found",
+                    "label": "No matching official domain found",
+                    "category": "domain",
+                    "points": NO_OFFICIAL_DOMAIN_POINTS,
+                    "detail": f"Could not verify {claimed_dom} against live official company search results.",
+                }
+            )
+
+    flags = extracted.risk_flags
+    if flags.has_fake_check_or_reshipping:
+        score += FAKE_CHECK_POINTS  # specific, high-confidence scam mechanic
+        breakdown.append(
+            {
+                "id": "flag_fake_check_or_reshipping",
+                "label": "Fake check or package reshipping mechanic",
+                "category": "pattern",
+                "points": FAKE_CHECK_POINTS,
+                "detail": "Posting describes sending a check/funds to buy gear or reshipping packages.",
+            }
+        )
+    if flags.has_upfront_payment:
+        score += UPFRONT_PAYMENT_POINTS
+        breakdown.append(
+            {
+                "id": "flag_upfront_payment",
+                "label": "Upfront fee or payment requested",
+                "category": "pattern",
+                "points": UPFRONT_PAYMENT_POINTS,
+                "detail": "Applicant is asked to pay for registration, training, certification, or equipment.",
+            }
+        )
+    if flags.has_no_interview_pressure:
+        score += NO_INTERVIEW_POINTS
+        breakdown.append(
+            {
+                "id": "flag_no_interview_pressure",
+                "label": "No-interview / instant-hire pressure",
+                "category": "pattern",
+                "points": NO_INTERVIEW_POINTS,
+                "detail": "Posting promises immediate hire or skips standard screening.",
+            }
+        )
+    if flags.has_unrealistic_pay:
+        score += UNREALISTIC_PAY_POINTS
+        breakdown.append(
+            {
+                "id": "flag_unrealistic_pay",
+                "label": "Unrealistic compensation for effort",
+                "category": "pattern",
+                "points": UNREALISTIC_PAY_POINTS,
+                "detail": f"Stated compensation ({extracted.salary_range or 'high pay'}) is disproportionate to stated requirements.",
+            }
+        )
+
+    # Backup signals, deliberately capped low now that risk_flags is primary
+    phrase_pts = min(len(extracted.red_flag_phrases) * RED_FLAG_PHRASE_STEP, RED_FLAG_PHRASE_CAP)
+    if phrase_pts > 0:
+        score += phrase_pts
+        breakdown.append(
+            {
+                "id": "verbatim_red_flag_phrases",
+                "label": "Suspicious verbatim phrases quoted",
+                "category": "pattern",
+                "points": phrase_pts,
+                "detail": f"{len(extracted.red_flag_phrases)} suspicious phrase(s) extracted ({RED_FLAG_PHRASE_STEP} pts each, cap {RED_FLAG_PHRASE_CAP}).",
+            }
+        )
+
+    total_hits = redflag_result.get("total_hits", 0)
+    hit_pts = min(total_hits * DETERMINISTIC_HIT_STEP, DETERMINISTIC_HIT_CAP)
+    if hit_pts > 0:
+        score += hit_pts
+        cats = ", ".join(redflag_result.get("categories_triggered", [])) or "known phrases"
+        breakdown.append(
+            {
+                "id": "deterministic_redflag_hits",
+                "label": "Deterministic keyword scanner matches",
+                "category": "pattern",
+                "points": hit_pts,
+                "detail": f"{total_hits} exact phrase hit(s) across: {cats} ({DETERMINISTIC_HIT_STEP} pts each, cap {DETERMINISTIC_HIT_CAP}).",
+            }
+        )
+
+    domain_claimed = extracted.claimed_domain or extracted.claimed_email_domain
+    off_platform = any(
+        x in (extracted.contact_channel or "").lower() for x in OFF_PLATFORM_CHANNELS
+    )
+    if not domain_claimed and off_platform:
+        score += OFF_PLATFORM_NO_DOMAIN_POINTS
+        breakdown.append(
+            {
+                "id": "off_platform_no_domain",
+                "label": "Off-platform contact without corporate domain",
+                "category": "channel",
+                "points": OFF_PLATFORM_NO_DOMAIN_POINTS,
+                "detail": f"Directs candidates to {extracted.contact_channel} with no verifiable company domain.",
+            }
+        )
+
+    clamped = max(0, min(100, score))
+    return clamped, breakdown
+
+
 def compute_base_score(
     extracted: ExtractedPosting,
     redflag_result: dict,
@@ -61,55 +251,16 @@ def compute_base_score(
     Deterministic scoring rubric -- this is the ONLY thing that determines
     risk_score. Kept in code, not left to the LLM even partially, after prompted
     bounds on LLM score adjustment proved unreliable in practice.
-
-    risk_flags (LLM-classified booleans) are the primary pattern signal, not
-    scan_red_flags (exact-keyword regex, misses paraphrased scam language) or
-    raw red_flag_phrases count (treats one devastating phrase the same as one
-    minor one). Both of those still contribute, but capped low -- backup
-    signals, not the main driver, to avoid triple-counting the same evidence.
     """
-    score = 0
-
-    if whois_result:
-        if whois_result.get("domain_not_registered"):
-            score += 40  # claimed domain doesn't exist at all -- stronger than "new"
-        elif whois_result.get("newly_registered"):
-            score += 30
-
-    if similarity_result:
-        if similarity_result.get("typosquat_suspected"):
-            score += 25
-        elif similarity_result.get("no_official_domain_found"):
-            score += 20
-
-    flags = extracted.risk_flags
-    if flags.has_fake_check_or_reshipping:
-        score += 30  # specific, high-confidence scam mechanic
-    if flags.has_upfront_payment:
-        score += 22
-    if flags.has_no_interview_pressure:
-        score += 15
-    if flags.has_unrealistic_pay:
-        score += 10
-
-    # Backup signals, deliberately capped low now that risk_flags is primary
-    score += min(len(extracted.red_flag_phrases) * 4, 12)
-    score += min(redflag_result.get("total_hits", 0) * 3, 10)
-
-    domain_claimed = extracted.claimed_domain or extracted.claimed_email_domain
-    off_platform = any(
-        x in (extracted.contact_channel or "").lower() for x in ("whatsapp", "telegram", "text")
-    )
-    if not domain_claimed and off_platform:
-        score += 15
-
-    return max(0, min(100, score))
+    score, _ = explain_base_score(extracted, redflag_result, similarity_result, whois_result)
+    return score
 
 
 def derive_risk_label(score: int) -> str:
-    if score < 35:
+    """Map deterministic 0-100 risk score into low/medium/high band."""
+    if score <= LOW_MAX_SCORE:
         return "low"
-    if score <= 65:
+    if score <= MEDIUM_MAX_SCORE:
         return "medium"
     return "high"
 
@@ -135,21 +286,14 @@ def synthesize_risk(extracted: ExtractedPosting, redflag_result: dict, agent_res
 
     client = get_fireworks_client()
     response = client.chat.completions.create(
-        model=SYNTHESIS_MODEL,
+        model=get_model_name("synthesis"),
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(context, indent=2)},
         ],
         temperature=0,
     )
-    content = response.choices[0].message.content.strip()
-
-    if content.startswith("```"):
-        content = content.strip("`")
-        if "\n" in content:
-            content = content.split("\n", 1)[1]
-
-    data = json.loads(content)
+    data = parse_json_object(response.choices[0].message.content)
 
     # risk_score/risk_label are NEVER taken from the model's output, even if it
     # includes them anyway -- always overwritten with the deterministic values.

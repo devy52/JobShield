@@ -1,22 +1,22 @@
 import json
 import os
 
-from agent.client import get_fireworks_client
+from agent.client import get_fireworks_client, get_model_name, parse_json_object
 from agent.schema import ExtractedPosting
 
 from dotenv import load_dotenv
 load_dotenv()
 
-# Fast/cheap model for extraction -- verify the exact slug in your Fireworks
-# console (Models tab) and set it in .env. This default is a placeholder.
-EXTRACTION_MODEL = os.environ.get(
-    "FIREWORKS_EXTRACTION_MODEL", "accounts/fireworks/models/deepseek-v4-flash-0731"
-)
+EXTRACTION_MODEL = get_model_name("extraction")
 
 SYSTEM_PROMPT = """You extract structured facts from a pasted job posting or recruiter message.
 Return ONLY valid JSON matching this schema, no prose, no markdown code fences:
 {
   "company_name": string or null,
+  "job_title": string or null,
+  "location": string or null,
+  "employment_type": string or null,
+  "experience_level": string or null,
   "claimed_domain": string or null,
   "claimed_email": string or null,
   "claimed_email_domain": string or null,
@@ -69,21 +69,14 @@ STRICT RULES -- follow these exactly, they matter more than sounding complete:
 
 def extract_posting(raw_text: str) -> ExtractedPosting:
     client = get_fireworks_client()
+    model = get_model_name("extraction")
     response = client.chat.completions.create(
-        model=EXTRACTION_MODEL,
+        model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": raw_text},
         ],
         temperature=0,
     )
-    content = response.choices[0].message.content.strip()
-
-    # defensive cleanup in case the model wraps output in code fences anyway
-    if content.startswith("```"):
-        content = content.strip("`")
-        if "\n" in content:
-            content = content.split("\n", 1)[1]
-
-    data = json.loads(content)
+    data = parse_json_object(response.choices[0].message.content)
     return ExtractedPosting(**data)

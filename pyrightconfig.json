@@ -1,0 +1,17 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "include": ["agent", "backend", "tools", "tests", "script"],
+  "exclude": [
+    ".venv",
+    "venv",
+    "Scripts",
+    "Lib",
+    "Include",
+    "etc",
+    "share",
+    "frontend/node_modules",
+    "frontend/dist"
+  ]
+}

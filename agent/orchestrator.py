@@ -1,22 +1,28 @@
+"""
+Module: agent.orchestrator
+Purpose: Run the LLM tool-calling verification loop (WHOIS, domain search,
+reviews search, LinkedIn presence) and chain deterministic domain_similarity.
+Inputs: ExtractedPosting and optional UserContext + tool_callback.
+Outputs: Dict containing tool findings, domain_similarity, and agent_notes.
+Architecture fit: Stage 3 of agent.pipeline; emits optional per-tool events
+for real-time UI streaming without altering tool-calling semantics.
+"""
+
 import json
 import os
+import time
 from typing import Callable, Dict, List, Optional
 
 from dotenv import load_dotenv
 load_dotenv()
 
-from agent.client import get_fireworks_client
+from agent.client import get_fireworks_client, get_model_name
 from agent.schema import ExtractedPosting, ToolFinding, UserContext
 from tools.search_tool import search_official_domain, search_company_reviews, search_social_presence
 from tools.similarity_tool import domain_similarity, merge_domain_candidates
 from tools.whois_tool import whois_lookup
 
-# Cheap/fast model for orchestration -- verify this slug in your Fireworks console.
-ORCHESTRATOR_MODEL = os.environ.get(
-    "FIREWORKS_ORCHESTRATOR_MODEL",
-    os.environ.get("FIREWORKS_EXTRACTION_MODEL", "accounts/fireworks/models/deepseek-v4-flash-0731"),
-)
-
+ORCHESTRATOR_MODEL = get_model_name("orchestrator")
 
 MAX_TOOL_ITERATIONS = 4
 
@@ -96,7 +102,11 @@ final risk score.
 """
 
 
-def run_agent_loop(extracted: ExtractedPosting, user_context: Optional[UserContext] = None) -> dict:
+def run_agent_loop(
+    extracted: ExtractedPosting,
+    user_context: Optional[UserContext] = None,
+    tool_callback: Optional[Callable[[dict], None]] = None,
+) -> dict:
     """
     Runs a tool-calling loop where the orchestrator model decides which verification
     tools to call based on the extracted posting. domain_similarity is then run
@@ -113,13 +123,37 @@ def run_agent_loop(extracted: ExtractedPosting, user_context: Optional[UserConte
     ]
 
     findings: List[ToolFinding] = []
+    if user_context.identity_confirmation_used:
+        confirmed_payload = {
+            "confirmed_domains": merge_domain_candidates(user_context.known_domain or "", user_context.confirmed_domains),
+            "confirmed_social_profiles": user_context.confirmed_social_profiles,
+        }
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    "User-confirmed official company profiles (consider ONLY these as confirmed; "
+                    "do NOT call search_official_domain or search_social_presence for unconfirmed "
+                    "profiles -- focus on whois_lookup for any claimed domain and search_company_reviews):\n"
+                    f"{json.dumps(confirmed_payload, indent=2)}"
+                ),
+            }
+        )
+        findings.append(
+            ToolFinding(
+                tool="confirmed_company_profiles",
+                summary=json.dumps({"domains": len(confirmed_payload["confirmed_domains"])}),
+                raw=confirmed_payload,
+            )
+        )
+
     search_candidates: List[str] = []
     called_signatures = set()
     final_notes = ""
 
     for _ in range(MAX_TOOL_ITERATIONS):
         response = client.chat.completions.create(
-            model=ORCHESTRATOR_MODEL,
+            model=get_model_name("orchestrator"),
             messages=messages,
             tools=TOOL_SCHEMAS,
             tool_choice="auto",
@@ -144,6 +178,8 @@ def run_agent_loop(extracted: ExtractedPosting, user_context: Optional[UserConte
             name = tool_call.function.name
             try:
                 args = json.loads(tool_call.function.arguments or "{}")
+                if not isinstance(args, dict):
+                    args = {}
             except json.JSONDecodeError:
                 args = {}
 
@@ -154,10 +190,24 @@ def run_agent_loop(extracted: ExtractedPosting, user_context: Optional[UserConte
                 result = {"skipped": True, "reason": "already called with these arguments"}
             else:
                 called_signatures.add(signature)
-                result = TOOL_REGISTRY[name](**args)
+                t0 = time.perf_counter()
+                try:
+                    result = TOOL_REGISTRY[name](**args)
+                except TypeError as exc:
+                    result = {"error": f"invalid arguments for {name}: {exc}"}
+                elapsed_ms = int((time.perf_counter() - t0) * 1000)
                 if name == "search_official_domain":
                     search_candidates.extend(result.get("candidate_domains", []))
                 findings.append(ToolFinding(tool=name, summary=json.dumps(args), raw=result))
+                if tool_callback:
+                    tool_callback(
+                        {
+                            "tool": name,
+                            "args": args,
+                            "elapsed_ms": elapsed_ms,
+                            "raw": result,
+                        }
+                    )
 
             messages.append(
                 {
@@ -173,8 +223,25 @@ def run_agent_loop(extracted: ExtractedPosting, user_context: Optional[UserConte
     domain_to_check = extracted.claimed_email_domain or extracted.claimed_domain
     similarity_result = None
     if domain_to_check:
-        candidates = merge_domain_candidates(user_context.known_domain, search_candidates)
+        t0 = time.perf_counter()
+        if user_context.identity_confirmation_used:
+            # Strict confirmation boundary: consider ONLY user-supplied/confirmed domains
+            candidates = merge_domain_candidates(
+                user_context.known_domain or "", user_context.confirmed_domains
+            )
+        else:
+            candidates = merge_domain_candidates(user_context.known_domain, search_candidates)
         similarity_result = domain_similarity(domain_to_check, candidates)
+        elapsed_ms = int((time.perf_counter() - t0) * 1000)
+        if tool_callback:
+            tool_callback(
+                {
+                    "tool": "domain_similarity",
+                    "args": {"claimed": domain_to_check, "candidates_count": len(candidates)},
+                    "elapsed_ms": elapsed_ms,
+                    "raw": similarity_result,
+                }
+            )
 
     return {
         "findings": [f.model_dump() for f in findings],

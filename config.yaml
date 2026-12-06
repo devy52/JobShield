@@ -1,0 +1,24 @@
+server:
+  host: "0.0.0.0"
+  default_port: 7860
+
+scoring:
+  low_max: 29
+  medium_max: 60
+
+paths:
+  demo_cache: "demo_cache.json"
+  frontend_dist: "frontend/dist"
+
+llm:
+  public_default_provider: "openrouter"
+  providers:
+    openrouter:
+      base_url: "https://openrouter.ai/api/v1"
+      default_model: "openrouter/free"
+    nvidia:
+      base_url: "https://integrate.api.nvidia.com/v1"
+      default_model: "nvidia/nemotron-3-ultra-550b-a55b"
+    fireworks:
+      base_url: "https://api.fireworks.ai/inference/v1"
+      default_model: "accounts/fireworks/models/deepseek-v4p1-flash"

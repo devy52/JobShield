@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -34,6 +34,10 @@ class ExtractedPosting(BaseModel):
     """Structured facts pulled from a raw pasted job posting / recruiter message."""
 
     company_name: Optional[str] = Field(None, description="Company name as stated in the posting")
+    job_title: Optional[str] = Field(None, description="Job title or role name stated in the posting")
+    location: Optional[str] = Field(None, description="Stated job location(s), e.g. Bengaluru, India or Remote (US)")
+    employment_type: Optional[str] = Field(None, description="Full-time, Part-time, Contract, Internship, etc.")
+    experience_level: Optional[str] = Field(None, description="Stated seniority or years of experience required")
     claimed_domain: Optional[str] = Field(None, description="Company website domain mentioned in the posting, if any")
     claimed_email: Optional[str] = Field(None, description="Contact email address mentioned in the posting, if any")
     claimed_email_domain: Optional[str] = Field(None, description="Domain portion of the contact email")
@@ -51,13 +55,27 @@ class ExtractedPosting(BaseModel):
 
 class UserContext(BaseModel):
     """
-    Optional info the user already knows and supplies directly, rather than
-    something extracted from the posting text. Feeds into domain_similarity
-    as a trusted candidate alongside whatever live search turns up.
+    Optional info the user supplies directly or confirms during the Phase A -> B
+    company identity gate. Feeds into domain_similarity and social/company
+    verification so unconfirmed web matches are never trusted automatically.
     """
 
     known_domain: Optional[str] = Field(
         None, description="Company website the user believes is real, from their own prior knowledge"
+    )
+    known_linkedin: Optional[str] = Field(None, description="User-supplied official LinkedIn company URL")
+    known_instagram: Optional[str] = Field(None, description="User-supplied official Instagram URL or handle")
+    known_twitter: Optional[str] = Field(None, description="User-supplied official X/Twitter URL or handle")
+    confirmed_domains: List[str] = Field(
+        default_factory=list, description="Official domains explicitly confirmed by the user"
+    )
+    confirmed_social_profiles: Dict[str, List[str]] = Field(
+        default_factory=dict,
+        description="Social profile URLs explicitly confirmed by the user, keyed by platform (linkedin, instagram, twitter)",
+    )
+    identity_confirmation_used: bool = Field(
+        False,
+        description="True when the discovery/confirmation gate ran; restricts verification strictly to confirmed profiles",
     )
 
 

@@ -4,4 +4,7 @@ python-dotenv
 python-whois
 ddgs
 tldextract
+fastapi
+uvicorn[standard]
 streamlit
+requests

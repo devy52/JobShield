@@ -1,0 +1,2081 @@
+source_id,fraudulent,telecommuting,region,subcategory,source_url,collected_date,text
+REAL_LEGIT_01,0,1,US,enterprise_legit,https://stripe.com/careers/listing/ai-solutions-program-manager-finance/8404118,2026-12-06,"AI Solutions Program Manager, Finance
+Who we are
+About Stripe
+Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.
+About the team
+You'll be joining the Finance Operational Excellence team, reporting to the Head of Finance Operational Excellence. We are finance transformation and AI experts working side-by-side with Finance, Product, and Engineering teams to redefine processes and build the finance organization of the future. This is an opportunity for someone who enjoys working across disciplines: part solution developer, part data architect, part workflow designer, and part coach. You’ll have room to shape how applied AI is built and scaled both from a technical and end-user perspective.
+What you’ll do
+You'll work side-by-side with Finance subject matter experts to understand how work gets done, identify the highest impact opportunities, and partner with domain teams to chart a transformation plan which balances future ambitions with rapid impact. You'll work independently to automate manual processes, design and build agents and required data solutions using internal platforms, and enable Finance teams to maintain these solutions long-term.
+You’ll build with your partner teams, not simply deliver solutions to them. You’ll help colleagues move from a manual workflow, to a first AI-enabled win, to a reliable solution they can confidently operate and improve themselves. Success means the workflow stays transformed after the initial build, the team trusts the output, and the people closest to the process can own what comes next.
+You’ll favor learning through building. When possible, you’ll put a useful prototype in front of a Finance user, test it against a real deliverable, and improve it quickly rather than spend weeks describing a theoretical future state. When you encounter platform limitations—which you will—you’ll find creative, supportable approaches, collaborate with Engineering to scope and test custom tools, and escalate strategically when needed.
+This role requires a blend of process automation, data operations, technical problem-solving, and stakeholder enablement. You'll spend your time building agents, optimizing data pipelines that feed them, creating knowledge layers that make them more accurate, and training Finance teams to use and maintain them. Success means Finance teams can independently run agents you've built while you provide light support and focus on the next automation opportunity.
+Responsibilities
+Embed with Finance teams to diagnose workflows, identify high-leverage opportunities, and translate business, data, and control requirements into practical AI and automation solutions.
+Build and operationalize AI agents for Finance use cases, delivering end-to-end solutions from prototype through validation, monitoring, documentation, and handoff.
+Write and optimize SQL for data extraction, transformation, calculation, and validation, ensuring Finance-facing outputs are accurate, explainable, and reliable.
+Design reusable knowledge layers, evaluation methods, validation patterns, data-quality frameworks, and components that improve agent accuracy and accelerate future use cases.
+Identify agentic limitations and new possibilities; determine when to use existing capabilities, develop an alternative approach, or partner with Engineering to scope and test custom tools and integrations, including tools using Model Context Protocol where appropriate.
+Build alongside users, gather feedback through real deliverables, and iterate until the solution fits the workflow and earns user trust.
+Enable long-term ownership through clear SOPs, runbooks, training, and self-service tooling; coach Finance teams to operate, maintain, and evolve what has been built.
+Establish monitoring and observability for deployed agents, including metrics, alerting, and incident-response processes that support reliable operation.
+Diagnose technical and data issues, resolve problems independently where possible, and collaborate with Engineering when solutions require deeper platform changes.
+Measure adoption and impact, share lessons and wins, and turn successful implementations into standards, components, and playbooks for the broader Finance AI portfolio.
+Who you are
+We're looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.
+Minimum requirements
+5+ years of experience in data analytics, technical operations, business intelligence, automation, solutions delivery, or a related field.
+Of which, 2+ years of experience in program management, working directly alongside business leaders to develop and execute process transformation programs
+Hands-on experience building AI-enabled tools, agents, automations, or workflows that changed a real business process—not solely using AI as a conversational tool,
+Strong SQL proficiency, including experience writing complex queries using CTEs, window functions, and joins for data analysis, transformation, or pipeline logic.
+A track record of independently scoping and delivering technical solutions for process improvement, demonstrating ownership from problem definition through adoption.
+Strong analytical and investigative skills, including the ability to identify root causes, debug complex data problems, and resolve inconsistencies.
+Strong written and verbal communication skills, with the ability to explain technical concepts to non-technical audiences and work effectively with domain experts and Engineering partners.
+Experience teaching, coaching, enabling users, or transferring ownership of a solution through documentation, training, or self-service tools.
+Working knowledge of development practices such as version control, testing, code review, and iterative delivery.
+Experience using low-code tools, scripting, workflow automation, AI-assisted development, or custom integrations, paired with curiosity and the ability to learn evolving technologies.
+You will also likely have (not required):
+Domain experience in Finance Operations, Financial Planning & Analysis (FP&A), Accounting, Treasury, Tax, Payments, or other areas.
+Familiarity with modern data tools and practices, such as Python, Databricks, ETL/ELT processes, data pipelines, and data-quality controls.
+Experience with Model Context Protocol or another extensibility or integration framework.
+Experience navigating financial systems and understanding how data flows through accounting, reporting, reconciliation, forecasting, or payments processes.
+Experience with change management, organizational transformation, or large-scale enablement programs.
+Experience building internal tools, templates, components, or playbooks that were adopted beyond the original team or use case.
+Experience working in a high-growth technology company with rapidly evolving processes and tools.
+Note on technical depth: This role involves working at the intersection of no-code AI tools and custom development. While software engineering expertise is not required, you should be comfortable applying technical concepts, collaborating closely with Engineering teams, and using AI-assisted development tools to extend platform capabilities when needed.
+Hybrid work at Stripe
+This role is available either in an office or a remote location (35+ miles or 56+ km from a Stripe office).
+In-office expectations
+Office-assigned Stripes spend at least 50% of the time in a given month in their local office or with users. This hits a balance between bringing people together for in-person collaboration and learning from each other, while supporting flexibility about how to do this in a way that makes sense for individuals and their teams.
+Working remotely at Stripe
+A remote location is defined as being 35 miles (56 kilometers) or more from one of our offices. While you would be welcome to come into the office for team/business meetings, on-sites, meet-ups, and events, our expectation is you would regularly work from home rather than a Stripe office. Stripe does not cover the cost of relocating to a remote location. We encourage you to apply for roles that match the location where you currently live or plan to live.
+Pay and benefits
+The annual US base salary range for this role is $147,200 - $220,800. For sales roles, the range provided is the role’s On Target Earnings (""OTE"") range, meaning that the range includes both the sales commissions/sales bonuses target and annual base salary for the role. This salary range may be inclusive of several career levels at Stripe and will be narrowed during the interview process based on a number of factors, including the candidate’s experience, qualifications, and location. Applicants interested in this role and who are not located in the US may request the annual salary range for their location during the interview process.
+Additional benefits for this role may include: equity, company bonus or sales commissions/bonuses; 401(k) plan; medical, dental, and vision benefits; and wellness stipends.
+We look forward to hearing from you.
+At Stripe, we're looking for people with passion, grit, and integrity. You're encouraged to apply even if your experience doesn't precisely match the job description. Your skills and passion will stand out—and set you apart—especially if your career has taken some extraordinary twists and turns. At Stripe, we welcome diverse perspectives and people who think rigorously and aren't afraid to challenge assumptions. Join us.
+Apply now
+Please find our California applicant personal information notice here.
+The application window will remain open for 100 days after the Job Post is published. However, this opportunity will remain open based on the needs of the business, which may cause the application window to close before or after the 100-day mark.
+Company
+Stripe
+Team
+Controllership
+Office locations
+New York, Seattle, South San Francisco HQ
+Remote location
+Remote in United States
+Employment type
+Full time
+Apply for this role"
+REAL_SCAM_01,1,1,US,campus_job_scam,https://www.it.unlv.edu/cybersecurity/alerts/phishing-alert-work-home-job-application,2026-12-06,"Subject: Work from home job APPLICATION
+
+Greetings, chosen applicant
+
+A job offer has been approved for you through the school's recruiting unit. You will receive payment in a timely manner for individualised secretarial and administrative tasks.
+
+Working as a Personal Assistant (REMOTELY)
+
+Note that there is no prerequisite training or experience.
+
+This job just requires 3 hours per day, 2-3 times per week, and won't interfere with your daily activities or academics.
+
+You can work from home or school from anywhere.
+
+To apply, check your eligibility by visiting the Application Portal [LINK REMOVED]."
+REAL_LEGIT_02,0,1,US,enterprise_legit,https://job-boards.greenhouse.io/discord/jobs/8299493002,2026-12-06,"Senior Data Engineer, Ads
+Remote (U.S.)
+Apply
+Discord has a highly engaged community of millions of daily active users who use the platform for many different reasons, but there’s one thing that nearly everyone does: play video games. Discord plays a uniquely important role in the future of gaming, and we are focused on making it easier and more fun for people to hang out before, during, and after playing games.
+Discord seeks a seasoned Data Engineer, focusing on our advertising product data. In this role, you will drive technical vision and strategy for ads data engineering in support of our ML initiatives while building and maintaining sophisticated data pipelines, datasets, and analytical tools. You will lead cross-functional initiatives to transform our advertising products through data-driven insights and mentor fellow engineers to deliver exceptional results.
+
+This role works heavily with Data Science, Machine Learning, and product. If leading technical innovation, architecting scalable solutions, and empowering teams through data excites you, we encourage you to make a move!
+
+What You'll Be Doing
+
+Design and own core ads data models: fact/dim tables, canonical datasets, and aggregation layers that power delivery, measurement, targeting, attribution, and ML use cases.
+Build and maintain the ML data that enables ads ranking, delivery, and targeting - including feature development, label generation workflows, intra-day training, and ML input observability to catch data quality issues before they degrade model performance.
+Build conversion measurement pipelines and integrate third-party attribution data - including Conversion Attribution and Mobile Measurement Partner (MMP) integrations (Adjust, AppsFlyer, Singular) - ensuring attribution accuracy and data parity across measurement surfaces.
+Build batch and near real-time pipeline infrastructure across the ads ecosystem - pushing toward lower-latency data for ML and reporting use cases on our BigQuery + dbt + Dagster stack. Partnering with Data Platform on launch and success of new data processing engines to support low latency requirements..
+Develop data quality frameworks, monitoring systems, automated anomaly detection, and SLA infrastructure for critical ads pipelines at massive scale.
+Proactively identify foundational data infrastructure gaps - including those with broad implications across ML, measurement, and reporting - and design scalable, canonical solutions that multiple teams can depend on.
+Build systems from scratch in a rapidly evolving, greenfield advertising data environment - making sound architectural decisions with incomplete information and balancing short-term delivery with long-term infrastructure investment.
+Drive alignment across Data Science, ML Engineering, Ads Product, and GTM teams through clear narratives that connect data infrastructure decisions to business outcomes and revenue impact.
+Mentor engineers through technical challenges, code and design reviews, and ownership of complex projects - contributing to the culture and engineering standards of the Data Engineering team team.
+
+What you should have
+
+5+ years of hands-on experience writing production code and architecting data pipelines with high-volume consumer data in advertising technology domains (ad delivery, ranking, targeting, identity, conversion measurement).
+Deep expertise in digital advertising data engineering - specifically in ads delivery, conversion measurement, attribution pipelines, or ML feature data infrastructure. Experience with Conversion Data and APIs, MMP integrations, or identity graph infrastructure is strongly valued.
+Demonstrated experience building data models in a greenfield or 0-to-1 environment where requirements change frequently, documentation is sparse, and architectural decisions are made with incomplete information.
+Expert-level SQL and Python. Strong ability to design performant, maintainable data models and write production-quality pipeline code.
+Proven hands-on experience with data quality audits, monitoring systems, and automated anomaly detection for massive-scale datasets (billions+ rows) - including quality frameworks designed for ML inputs.
+Strong technical communication skills with the ability to drive alignment, influence prioritization, and earn adoption from technical stakeholders.
+Collaborative mindset and strong cross-functional instincts with experience building trusted working relationships with Data Science, ML Engineering, and Product teams.
+
+Bonus Points
+
+Passion for Discord or gaming communities
+Experience with data visualization and dashboarding technologies (Looker, Tableau, or similar)
+Experience with designing data architecture to power a variety of use cases, including reporting (internal and external), adhoc analysis, experimentation.
+Working with Data AI tools to establish greater self service utility for your customers.
+Experience building near real-time or streaming pipeline infrastructure (e.g., Kafka, Spark Streaming, or equivalent) in addition to batch processing is preferred.
+
+The base salary range for this full-time position is listed below. This position will also be eligible for equity and benefits. Benefits include medical, dental, and vision insurance; a 401(k) plan; life and disability insurance; paid time off; and paid parental leave. Our salary ranges are determined by role and level. Within the range, individual pay is determined by additional factors, including job-related skills, experience, and relevant education or training. Please note that the compensation details listed in role postings reflect the base salary only, and do not include equity, or benefits. Applications for this role are accepted on an ongoing basis.
+Base Salary
+$196,000 - $245,000 USD
+Why Discord?
+
+Discord plays a uniquely important role in the future of gaming. We're a multiplatform, multigenerational and multiplayer platform that helps people deepen their friendships around games and shared interests, and helps developers build and grow their businesses. We believe games give us a way to have fun with our favorite people, whether listening to music together or grinding in competitive matches for diamond rank. Join us in our mission! Your future is just a click away!
+
+Discord is committed to inclusion and providing reasonable accommodations during the interview process. We want you to feel set up for success, so if you are in need of reasonable accommodations, please let your recruiter know.
+
+Please see our Applicant and Candidate Privacy Policy for details regarding Discord’s collection and usage of personal information relating to the application and recruitment process by clicking HERE."
+REAL_SCAM_02,1,1,US,campus_job_scam,https://www.it.unlv.edu/cybersecurity/alerts/phishing-alert-unlv-employment-services,2026-12-06,"Subject: UNLV EMPLOYMENT SERVICES
+
+The school's financial aid program is offering a part-time employment opportunity to unlv.nevada.edu mail recipients and any interested individuals. This exceptional opportunity allows you to work from home, ensuring it won't conflict with your existing job or academic commitments.
+2-3 hours daily.
+
+APPLY NOW [LINK REMOVED]
+
+NOTICE: The information contained in this e-mail may be confidential and is intended solely for the use of the named addressee. Access, copying or re-use of the e-mail or any information contained herein by any other person is not authorized. If you are not the intended recipient please notify us immediately by returning the e-mail to the originator."
+REAL_LEGIT_03,0,1,US,enterprise_legit,https://job-boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004,2026-12-06,"Manager, Distribution Partnerships
+San Francisco, CA • New York, NY • United States
+Apply
+Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you're brainstorming, creating a prototype, translating designs into code, or iterating with AI. From idea to product, Figma empowers teams to streamline workflows, move faster, and work together in real time from anywhere in the world. If you're excited to shape the future of design and collaboration, join us!
+Figma's distribution partnerships team is passionate about unlocking new sources of revenue and hyper-scaling growth through the power of strategic alliances. We are looking for an experienced senior partnerships leader to manage and develop our AMER distribution partnerships team while personally owning Figma's most strategically complex global alliances - including our relationships with global system integrators and high-priority service partners.
+
+This is a player/coach role: you will both lead and develop a team of Distribution Partner Managers and personally own the execution of Figma's most important and complex GTM partner relationships. You will build partner program playbooks, establish engagement frameworks, and help define the future of the distribution partnerships function as Figma continues to scale globally.
+
+This is a full time role that can be held from one of our US hubs or remotely in the United States.
+
+What you'll do at Figma:
+
+Lead, develop, and manage a team of 2 to 3 Distribution Partner Managers across North America (this may grow over time based on results and quantifiable impact); provide consistent coaching, clear goal-setting, and formal performance management
+Personally own and manage complex partner relationships with large services organizations (such as global SIs, major agencies, and consulting firms); includes executive-level engagement, mutual success planning, and driving positive post-sale outcomes / partner-influenced revenue
+Build program playbooks, partner engagement frameworks, and onboarding models from scratch - creating scalable tools that the global distribution partner team can adopt and execute
+Develop new partner strategies for emerging, high-growth opportunities at Figma; includes identifying new types of distribution partners and leading early-stage partner recruitment
+Represent the distribution partnerships function with VP+ stakeholders across Sales, Marketing, Customer Success, GTM Operations, and Product; serve as a senior voice for the partner program in cross-functional forums
+
+We'd love to hear from you if you have:
+
+12+ years of professional experience in partnerships, business development, strategic alliances, or related GTM roles
+3+ years of direct people management experience, including full performance cycles (goal-setting, coaching, performance management) for ICs at a high-growth SaaS company
+Proven track record of personally managing executive-level relationships with global SIs or Tier-1 consulting firms while driving measurable commercial outcomes
+Experience building partner programs or engagement frameworks from scratch - not just inheriting and refining mature, established programs
+Demonstrated player / coach mentality - comfortable being both a manager and a hands-on individual contributor at the same time
+Strong cross-functional influence skills - represent the partner function credibly with VP-level stakeholders to successfully gain buy-in for partner investments
+
+While it's not required, it's an added plus if you also have:
+
+Knowledge of US Federal or public sector partner motions and procurement processes
+Experience developing partner programs in Latin America, including Spanish and / or Portuguese language skills
+Previous time inside a global SI or professional services firm in a client-delivery or alliance management capacity
+Familiarity with UX/UI design principles, collaboration tools, and AI-supported digital product development workflows
+
+At Figma, one of our values is Grow as you go. We believe in hiring smart, curious people who are excited to learn and develop their skills. If you’re excited to apply anyways. You may be just the right candidate for this or other roles.
+
+Pay Transparency Disclosure
+
+Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prior relevant experience, potential impact, and scope of role), market demands, and specific work location.
+
+Figma offers equity to employees, as well as a competitive package of additional benefits, including health, dental, and vision coverage; retirement benefits with company contributions; parental leave and reproductive or family planning support; mental health and wellness benefits; and paid time off. Figma provides paid sick leave, holidays, and other leave benefits in compliance with applicable federal, state, and local laws, including the requirements of the Washington Minimum Wage Act and related regulations. Exempt employees are eligible for employer‑provided paid flexible PTO in addition to flexible paid sick leave. PTO is subject to manager approval. Additional benefits may include company recharge days, cell phone and home internet reimbursements, and a number of lifestyle spending accounts. Figma also offers sales incentive compensation for most sales roles and an annual bonus plan for eligible non-sales roles. All compensation and benefits are subject to applicable plan terms and may be modified by Figma at any time, consistent with applicable law.
+Annual Base Salary Range:
+$185,000 - $317,000 USD
+At Figma we celebrate and support our differences. We know employing a team rich in diverse thoughts, experiences, and opinions allows our employees, our product and our community to flourish. Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity/expression, veteran status, or any other characteristic protected by law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements.
+
+We will work to ensure individuals with disabilities are provided reasonable accommodation to apply for a role, participate in the interview process, perform essential job functions, and receive other benefits and privileges of employment. If you require accommodation, please reach out to accommodations-ext@figma.com. These modifications enable an individual with a disability to have an equal opportunity not only to get a job, but successfully perform their job tasks to the same extent as people without disabilities.
+
+Examples of accommodations include but are not limited to:
+
+Holding interviews in an accessible location
+Enabling closed captioning on video conferencing
+Ensuring all written communication be compatible with screen readers
+Changing the mode or format of interviews
+
+To ensure the integrity of our hiring process and facilitate a more personal connection, we require all candidates keep their cameras on during video interviews. Additionally, if hired you will be required to attend in person onboarding.
+
+By applying for this job, the candidate acknowledges and agrees that any personal data contained in their application or supporting materials will be processed in accordance with Figma's Candidate Privacy Notice.
+
+Application limits: To help candidates focus on the opportunities most relevant to their skills and experience, Figma limits the number and frequency of applications. These limits apply to all roles:
+
+Candidates may submit up to 5 applications during any rolling 30-day period.
+Candidates may not reapply to the same role while an application is active or within 90 days of receiving a rejection.
+
+Once the applicable days has passed, candidates are welcome to apply again."
+REAL_SCAM_03,1,1,US,campus_job_scam,https://www.technology.pitt.edu/20201019phishjob,2026-12-06,"Subject: Personal Assistant Part-Time Job
+
+Position: Personal Assistant Part-Time (Work-Remotely)
+Pay: 350.00 (Weekly)
+Hours: 9 hours Average (Weekly)
+
+Currently searching for an enthusiastic candidate to assist a busy professional who owns and operates multiple businesses in the area (including production and customer service-oriented businesses).
+
+Duties:
+• Produce reports, presentations and briefs
+• Manage diary, schedule meetings and appointments
+• Monitor personal expenses and overseeing monthly/annual budgets for projects
+• Make travel arrangements
+• Act as the point of contact between the manager and internal/external clients
+
+Experience/Qualifications:
+• MS Office and English proficiency
+• Outstanding organizational and time management skills
+• Up to date with latest Google applications and calendar
+• Ability to multitask and prioritize daily reminders
+• Eligible to work in USA
+
+Interested in applying for the above position? Send a copy of your Resume/Cover Letter to <malicious address removed>
+
+Thank you
+
+<name removed>"
+REAL_LEGIT_04,0,1,US,enterprise_legit,https://job-boards.greenhouse.io/gitlab/jobs/8709925002,2026-12-06,"Senior Assigned Support Engineer (AMER)
+Remote, Canada; Remote, United States
+Apply
+GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.
+
+The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. Co-create the future with us as we build technology that transforms how the world develops software.
+
+*Fortune 500® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.
+
+An overview of this role
+
+As an Assigned Support Engineer, you’ll be a trusted technical advisor to GitLab’s largest Self-managed, GitLab Dedicated, and GitLab.com customers, helping them avoid operational disruption and get the most from GitLab. You’ll combine deep Linux systems expertise, GitLab and CI/CD knowledge, and a proactive support mindset to understand each customer’s environment, anticipate and prevent issues, and solve complex technical and business challenges. In a typical week, you might be prioritizing strategic blockers with customer stakeholders, partnering with Product, Development, Infrastructure, Customer Success, and Sales to drive defect resolution and influence the roadmap, or diving into code, logs, and tools like strace to troubleshoot performance issues. Your impact in the first year will be measured by customer trust, reduced critical incidents, and clear, reusable support content that empowers customers and GitLab teams alike.
+
+What you’ll do
+
+Provide technical support to our largest Self-managed, GitLab Dedicated, and GitLab.com customers, ensuring their GitLab environments remain stable and performant.
+Troubleshoot and resolve complex, critical, and sensitive support issues using tools like Zendesk, logs, and Linux utilities such as strace, through email and video conferencing.
+Build strong, proactive relationships with key customer stakeholders, helping them prioritize and address their most important technical blockers.
+Collaborate with Product, Development, Infrastructure, Customer Success, and Sales teams to drive bug fixes, influence feature development, and help shape product goals and roadmap.
+Act as a technical expert on GitLab and CI/CD implementations, advising customers on how incidents and service interruptions impact their workflows and how to mitigate them.
+Create and improve support content, including documentation and knowledge articles, to help customers and GitLab team members resolve issues more efficiently.
+Partner closely with Support Engineering team members through pairing sessions and stable counterpart relationships to share knowledge and solve problems together.
+Contribute to team growth by participating in hiring processes, including reviewing applications and assessments and joining interviews.
+
+What you’ll bring
+
+Background managing complex, customer facing support cases end to end, from initial inquiry and triage through reproduction, escalation, and resolution.
+Advanced troubleshooting skills with the ability to investigate ambiguous, multi-layered technical issues and identify root causes across applications, infrastructure, and integrations.
+Strong Linux systems administration knowledge (LFCE or RHCE equivalent), including performance analysis and low-level debugging tools.
+Practical experience with GitLab and continuous integration / continuous delivery (CI/CD), including how different deployment models and outages affect customers.
+Ability to write and maintain clear, reusable support content such as knowledge articles, runbooks, and troubleshooting guides.
+Proficiency with scripting languages (such as Ruby or Bash) and familiarity with model-view-controller (MVC) frameworks, preferably Ruby on Rails.
+Effective communication skills for explaining complex technical topics to audiences with varying technical backgrounds and for building rapport with customer stakeholders.
+Familiarity with DevOps practices and technologies such as Kubernetes and serverless platforms, with openness to applying transferable skills from related domains.
+
+About the team
+
+The Support team is a fully distributed, global group across the AMER, EMEA, and APAC regions, focused on helping customers get the most from GitLab by troubleshooting complex issues and digging into code and logs to understand why something is not working as expected. As an Assigned Support Engineer, you’ll be part of our broader Support Engineering organization, working closely with other Support Engineers through regular pairing sessions, 1:1s, coffee chats, and Slack conversations to stay connected while collaborating asynchronously across time zones. We balance autonomy with accountability, giving you flexibility to structure your shift in a way that fits your life while ensuring we can reliably address customer issues. Thanks to GitLab’s Transparency value, you can see what we are working on in our Support Team page. Additionally, you can see our company roadmap and meetings to see what we are working on at any time.
+
+The base salary range for this role’s listed level is currently for residents of the United States only. This range is intended to reflect the role's base salary rate in locations throughout the US. Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data, and geographic location. The base salary range does not include any bonuses, equity, or benefits. See more information on our benefits and equity. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.
+United States Salary Range
+$126,400 - $213,600 USD
+How GitLab Supports Full-Time Employees
+
+Benefits to support your health, finances, and well-being
+Flexible Paid Time Off
+Team Member Resource Groups
+Equity Compensation & Employee Stock Purchase Plan
+Growth and Development Fund
+Parental Leave
+
+Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement. Additionally, studies have shown that people from underrepresented groups are less likely to apply to a job unless they meet every single qualification. If you're excited about this role, please apply and allow our recruiters to assess your application.
+
+Country Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process.
+
+Privacy Policy: Please review our Recruitment Privacy Policy. Your privacy is important to us.
+
+GitLab is proud to be an equal opportunity workplace and is an affirmative action employer. GitLab’s policies and practices relating to recruitment, employment, career development and advancement, promotion, and retirement are based solely on merit, regardless of race, color, religion, ancestry, sex (including pregnancy, lactation, sexual orientation, gender identity, or gender expression), national origin, age, citizenship, marital status, mental or physical disability, genetic information (including family medical history), discharge status from the military, protected veteran status (which includes disabled veterans, recently separated veterans, active duty wartime or campaign badge veterans, and Armed Forces service medal veterans), or any other basis protected by law. GitLab will not tolerate discrimination or harassment based on any of these characteristics. See also GitLab’s EEO Policy and EEO is the Law. If you have a disability or special need that requires accommodation, please let us know during the recruiting process."
+REAL_SCAM_04,1,1,US,task_scam,https://www.bbb.org/scamtracker/lookupscam/970812,2026-12-06,"Hello, my name is Lisa and I am a Recruiter at Riot-Blockchain. Your resume has been recommended by several online recruiting companies. Therefore, our company is offering you a remote online job. This is a great remote part-time/full-time online job helping Riot-Blockchain update data and providing free training. The hours are 30 to 60 minutes (depending on your schedule) and you can earn between $200 and $2,000 per day if you want. For every 4 days you work, your base salary is $1200. (Note: You must be at least 22 years old) 4-day paid probationary period. At the end of the probationary period, you will be able to sign an employment contract with the company and receive paid annual leave as well as maternity, paternity and other legal holidays. If you would like to join us, please contact us by adding WhatsApp: +16033490532"
+REAL_LEGIT_05,0,0,UK,enterprise_legit,https://job-boards.greenhouse.io/vercel/jobs/5999792004,2026-12-06,"Account Executive, Majors
+Hybrid - London
+Apply
+About Vercel:
+
+Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience.
+
+Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, Ramp, Supreme, and millions of developers worldwide.
+About the role
+
+As an Enterprise Account Executive, you’ll own a curated book of named enterprise accounts across key EMEA markets and be the primary driver of net-new revenue and platform expansion. You’ll bring Vercel’s platform into some of the region’s most digitally ambitious companies, working alongside Solutions Engineers, a Partner Manager, and cross-functional teams at Vercel. This is a hybrid role with 3 in-office days per week in London.
+
+What you’ll do
+
+Build and execute multi-year account plans across named enterprise accounts, with hyperscalers, systems integrators, and agency partners involved from day one
+Drive net-new revenue through outbound prospecting, rigorous discovery, executive alignment, and multi-threaded deals across engineering, product, procurement, legal, and the C-suite
+Translate Vercel’s platform into board-level business cases built on developer velocity, infrastructure consolidation, and AI-driven transformation, with measurable outcomes
+Own complex commercial negotiations and position Vercel as a long-term strategic infrastructure partner in your accounts’ web and AI roadmaps
+
+What you need
+
+5+ years selling enterprise SaaS, including closing six- and seven-figure deals in major or strategic accounts
+Activated hyperscaler, systems integrator, or independent software vendor (ISV) partners in co-sell motions to open accounts and accelerate deals
+Led technical discovery with CTOs and senior engineering and product leaders, and total cost of ownership discussions with CFOs
+Built multi-year account plans for named accounts and developed executive relationships from scratch
+Forecast deals using MEDDPICC and kept CRM data current
+
+Bonus if you
+
+Have worked in web development, developer tooling, web infrastructure, cloud platforms, or AI/ML
+Hold existing relationships at AWS, GCP, Azure, or systems integrators and ISVs active in the UK and Northern Europe
+Have negotiated enterprise license agreements (ELAs), global framework agreements, or enterprise procurement in regulated industries
+
+Benefits & Compensation:
+
+Competitive compensation package, including equity.
+Inclusive Healthcare Package.
+Learn and Grow - we provide mentorship and send you to events that help you build your network and skills.
+Flexible Time Off.
+We will provide you the gear you need to do your role, and a WFH budget for you to outfit your space as needed.
+
+The London based pay range for this role is 200,000 - 270,000 GBP OTE. Actual salary will be based on job-related skills, experience, and location. Compensation outside of San Francisco may be adjusted based on employee location. The total compensation package may include benefits, equity-based compensation, and eligibility for a company bonus or variable pay program depending on the role. Your recruiter can share more details during the hiring process.
+
+Disclosures:
+
+Privacy: Please review our Job Applicant Privacy Policy for more information on how we handle your data.
+Equal Opportunity: Vercel is committed to fostering and empowering an inclusive community within our organization. We do not discriminate on the basis of race, religion, color, gender expression or identity, sexual orientation, national origin, citizenship, age, marital status, veteran status, disability status, or any other characteristic protected by law. Vercel encourages everyone to apply for our available positions, even if they don't necessarily check every box on the job description."
+REAL_SCAM_05,1,1,US,task_scam,https://www.bbb.org/scamtracker/lookupscam/1057753,2026-12-06,"Hi, I'm Rebecca Harris from Klarna. Your background and resume have been recommended by multiple online recruitment agencies. Therefore, we would like to offer you a great remote online part-time job to help merchants update their data, increase visibility and bookings, and provide you with free training. Flexible part-time and full-time jobs, allowing you to work 60 to 90 minutes a day, 5 days a week, and earn extra income on weekends. You can work anytime, anywhere according to your schedule and earn $200 to $500 a day. The basic salary is $2,000+ per week. Paid annual leave: In addition to maternity leave, paternity leave and other statutory holidays, ordinary employees have 15-20 days of paid annual leave. If you want to join us, please contact us via WhatsApp:+15855059618
+(Note: You must be 25 years old or older)"
+REAL_LEGIT_06,0,1,US,enterprise_legit,https://job-boards.greenhouse.io/reddit/jobs/8433778,2026-12-06,"Machine Learning Engineer
+San Francisco, CA
+Apply
+
+Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com.
+
+Job Duties: Architecting, implementing, and maintaining foundational Machine Learning (ML) infrastructure that powers Feeds Ranking, Content Understanding, Recommendations and much more to fulfill Reddit’s mission of bringing community and belonging to everyone in the world. Build systems and tools that enable machine learning engineers (MLEs) and data scientists (DSs) and continuously improve the ML software development lifecycle. Deliver a self service ML platform that enables the continuous iteration and improvement of systems that use ML techniques including Deep Learning, Natural Language Processing, Recommendation Systems, Representation Learning and Computer Vision. Lead the building, testing, and maintenance of ML infrastructure at Reddit. Propose, design, and implement high-performance ML platform solutions that significantly advance the deployment of models that serve millions of redditors a seamless experience for MLEs. Play a pivotal role in designing, building, and optimizing the infrastructure and tooling required to support large-scale machine learning workflows. Design and implement solutions that significantly advance the architecture of the ML Platform. Analyze bottlenecks in distributed systems and optimize for performance and cost-efficiency. Work with management on team goal setting, planning, and de-risk project execution. Mentor other team members in adopting a rigorous DevOps approach to maintain and/or improve ML platform components and services health and quality. Full-time telecommuting is an option.
+
+Requirements: Master’s degree, or its foreign degree equivalent, in Computer Science, Data Science, Engineering (any field) or related quantitative discipline and (3) three years of experience in the job offered or related occupation.
+
+Special Skill Requirements: Pyspark, Apache Hadoop, Apache Hive, Apache Pig; Bigquery and Data Studio; Spark in large scale ML systems; Training and serving models using xgboost; Feature engineering, model selection, hyperparameter tuning; Deep learning frameworks such as Tensorflow, Pytorch, Keras; Fine tuning and evaluating LLM models; Kubernetes, Docker, Comet ML; Building ML online offline monitoring system; and Creating alerting and monitoring systems with Prometheus. Any suitable combination of education, training and experience is acceptable.
+
+Benefits:
+
+Comprehensive Healthcare Benefits and Income Replacement Programs
+401k with Employer Match
+Global Benefit programs that fit your lifestyle, from workspace to professional development to caregiving support
+Family Planning Support
+Gender-Affirming Care
+Mental Health & Coaching Benefits
+Flexible Vacation & Paid Volunteer Time Off
+Generous Paid Parental Leave
+
+Submit a resume with references using the apply button on this posting or by email at: applicationsreview@reddit.com at Req.# 1016.35.5.
+
+Pay Transparency:
+
+This job posting may span more than one career level.
+
+In addition to base salary, this job is eligible to receive equity in the form of restricted stock units, and depending on the position offered, it may also be eligible to receive a commission. Additionally, Reddit offers a wide range of benefits to U.S.-based employees, including medical, dental, and vision insurance, 401(k) program with employer match, generous time off for vacation, and parental leave. To learn more, please visit https://www.redditinc.com/careers/.
+
+To provide greater transparency to candidates, we share base pay ranges for all US-based job postings regardless of state. We set standard base pay ranges for all roles based on function, level, and country location, benchmarked against similar stage growth companies.
+
+The base pay range for this position is: $216,700.00 - $303,400.00 USD
+
+#LI-DNI
+In select roles and locations, the interviews will be recorded, transcribed and summarized by artificial intelligence (AI). You will have the opportunity to opt out of recording, transcription and summarization prior to any scheduled interviews.
+
+During the interview, we will collect the following categories of personal information: Identifiers, Professional and Employment-Related Information, Sensory Information (audio/video recording), and any other categories of personal information you choose to share with us. We will use this information to evaluate your application for employment or an independent contractor role, as applicable. We will not sell your personal information or disclose it to any third party for their marketing purposes. We will delete any recording of your interview promptly after making a hiring decision. For more information about how we will handle your personal information, including our retention of it, please refer to our Candidate Privacy Policy for Potential Employees and Contractors.
+
+Reddit is proud to be an equal opportunity employer, and is committed to building a workforce representative of the diverse communities we serve. Reddit is committed to providing reasonable accommodations for qualified individuals with disabilities and disabled veterans in our job application procedures. If, due to a disability, you need an accommodation during the interview process, please let your recruiter know."
+REAL_SCAM_06,1,1,US,fake_check,https://www.bbb.org/scamtracker/lookupscam/913704,2026-12-06,"Dear ******,
+The Hiring Board has reviewed your submitted Screening Test/Interview Answers and provided feedback.
+I am pleased to inform you that, based on your level of experience and working skills, the company has decided to offer you the position of IT Support Specialist (Remote). On behalf of EverSpan Life, I congratulate you on this achievement and warmly welcome you to our team.
+We are confident that your knowledge, skills, and experience will make a valuable contribution to our creative team and the overall success of the company.
+Key Details About the Role:
+Work Type: This is a fully remote position with flexible working hours, allowing you to set a schedule that suits you best.
+Compensation: You will start at $56.73 per hour. Payment options include wire transfer, direct deposit, or check, depending on your preference.
+Benefits: Health and Dental Insurance, Employee Wellness, and Paid Time Off will be available from the start. Additional benefits will be provided after three months of employment.
+Daily Tasks: Duties will be communicated via email, and I will be available online to guide you through your assignments.
+Training and Setup:
+You will undergo a 3- to 5-day online training program via RingCentral, which will begin immediately after setting up your mini office. Before starting, you will receive a payment (check) to purchase the required office equipment and software for your training and work.
+After completing the training period, you will receive a user ID, password, and an uplink to the company server. A list of departmental contact numbers and all necessary forms for onboarding will also be provided.
+Next Steps:
+Your Employment Offer Letter will be sent to you via email today. To proceed, please forward the following details so that our secretary can complete your registration and send your offer letter:
+Full Name:
+Full Home Address:
+Phone Number:
+Once we receive this information, we will continue with the onboarding process.
+Congratulations once again! We look forward to having you as a part of the EverSpan Life team.
+Warm regards,
+MaryLee Wilson
+Human Resources
+EverSpan Life"
+REAL_LEGIT_07,0,1,UK,startup_legit,https://news.ycombinator.com/item?id=50743008,2026-12-06,"Literal Labs | Full Stack, FDE, ML Eng, ML Researcher, DevOps | Junior - Principal | REMOTE(UK / EU)
+Build AI that runs on the hardware people already own today.
+We make AI models small and fast enough to run on a phone, a laptop or a microcontroller, instead of in a data centre. In 2027 we’re hiring researchers and engineers across the whole stack, at all levels, from training runs to the chips the models end up on. You could help with things like:
+1: Whittle 9B
+Our first large language model: a ternary vision-language model, with every weight −1, 0 or +1, that runs offline on a phone.
+https://www.literal-labs.ai/benchmarks/whittle-9b-ternary-ll...
+2: Logic-Based Networks
+Models built from AND and OR statements instead of multiplications, small enough to run on microcontrollers.
+3: ModelMill
+Our platform for training, benchmarking and deploying efficient models. Whittle 9B was trained with it. Agentic approaches required.
+Apply via:
+https://www.literal-labs.ai/careers/ or leon@literal-labs.ai (HN as title)"
+REAL_SCAM_07,1,1,US,fake_check,https://www.bbb.org/scamtracker/lookupscam/954355,2026-12-06,"I am glad to inform you that due to your level of experience and your working skills, the company has decided to hire you as one of our ETL Backend Developers(REMOTE).On the behalf of our firm, I congratulate you on your achievement. You are now offered an opportunity to be part of PureCycle Technologies
+We believe that your knowledge, skills and experience would be an ideal fit for our creative team and make a significant contribution to the overall success of the Company. You will receive your duties everyday via email and I will be online to walk you through your tasks. You will be undergoing a 3 to 5 days online training, via Skype, immediately after setting up your mini office.
+We are starting you with $65 per hour and you will receive your pay weekly via wire transfer, direct deposit or check, depending on which you prefer. Benefits include: Health and Dental Insurance, Employee Wellness and Paid Time Off. You will be enrolled for other benefits after a period of 3 months of working with us.
+We are going to be communicating virtually till after 5 days of working with us, subsequently a user and password will be given to you including an up link to the company server and a list of contact phone numbers to various departments will be sent to you including all necessary forms to fill out. Before you start work, you will receive a payment(check) which will be used to set up your mini office by purchasing the office equipment and software needed to start your training and work.
+You will be receiving your Employment Offer Letter from HR via email to sign tomorrow . Our aim is for you to start training as soon as possible.
+You are to immediately forward the following information :
+Your Full Name:
+Full Home Address:
+Phone number:
+Your Email :
+Congratulations!"
+REAL_LEGIT_08,0,0,Global,startup_legit,https://news.ycombinator.com/item?id=50738834,2026-12-06,"Artificial Analysis | https://artificialanalysis.ai | Full Stack Engineer, ML Engineer, Member of Technical Staff | Onsite in San Francisco or Melbourne, Australia | Competitive Salary + Equity
+Artificial Analysis is an independent AI benchmarking and insights provider. Our benchmarks help engineers and companies understand AI and make informed decisions on AI technologies. Strong analytical skills and interest in AI is required.
+We are hiring for multiple roles:
+1. Full Stack Engineer: Full Stack Engineer to support our benchmarking of AI and with communicating these benchmarks to our users. Proficiency in Typescript & Python required. Familiarity with LLM APIs preferred.
+Tech stack: Javascript/Typescript, Node.js, React/Next.js, Python.
+2. ML Engineer: ML Engineer to support our benchmarking and evaluation of AI software stack. You will design and run benchmarks and evaluations of different AI models.
+3. Member of Technical Staff - Language models, robotics, speech, media generation. Focus of the role is AI research (focus on benchmarks).
+4. Forward deployed engineer (FDE) - Language models, speech, media generation
+Apply here:
+https://jobs.ashbyhq.com/artificialanalysis"
+REAL_SCAM_08,1,1,US,upfront_fee,https://www.bbb.org/scamtracker/lookupscam/1112143,2026-12-06,"[First Name Last Name], you’ve been approved for the Data Entry Clerk interview!!
+Dear [my name],
+Thank you for applying for the Data Entry Clerk position through our LinkedIn page.
+We’ve reviewed your application, and we’re pleased to inform you that you’ve been shortlisted for the interview stage.
+---
+Position Details
+Job Title: Data Entry Clerk (Remote)
+Schedule: Flexible — Full-time or Part-time
+Starting Pay: $30/hour
+Earning Potential: Up to $35/hour based on performance
+---
+Why This Verification Is Required
+Because this role involves access to internal systems and confidential data, all remote applicants must complete a quick Secure Identity Verification through TransUnion.
+This step confirms identity, prevents fraudulent applications, and keeps our hiring process compliant with U.S. data-security and work-authorization standards.
+It’s fully FCRA-compliant, and does not impact your credit score in any way (soft inquiry only).
+---
+Quick Note Before You Begin
+Many applicants expect to see a “background check” section on TransUnion.
+That option does not exist — TransUnion verifies identity using its credit-report system.
+So when you open the link, you will see the page for 3-bureau credit scores and reports.
+This is the correct starting page. Simply continue until you reach the secure $29.95 verification screen.
+---
+Step 1 — Start Your Secure Verification
+Please complete your verification using the link below:
+Start Secure Background Verification
+Takes less than 4 minutes — verified applicants are reviewed first.
+TransUnion® is a major U.S. credit bureau. All verifications are processed securely.
+---
+How It Works
+1. Open the TransUnion page and sign up or log in.
+2. Enter your basic information (name, address, DOB, email).
+3. Continue until you reach the secure $29.99 payment page.
+4. Submit payment directly to TransUnion.
+5. Your verification is completed instantly.
+You may see your credit score during the process — this is normal and part of identity confirmation. It does not affect your credit history.
+---
+Fee & Compliance Notice
+Cost: $29.95 (charged by TransUnion — non-refundable)
+Each applicant receives a unique tracking link tied to their application.
+Only TransUnion verification is accepted.
+Applications without verification cannot be reviewed.
+Verified applicants are reviewed daily and prioritized for interviews.
+---
+After Completing Verification
+No files are needed — TransUnion confirms completion automatically.
+Once we confirm your submission, we’ll contact you within 3 business days to schedule the next step of your interview.
+---
+Need Help?
+If the link doesn’t open, try switching devices or clearing your browser cache.
+If you still have issues, reply to this email and our hiring team will assist you.
+Thank you again for your interest in joining our team.
+Best regards,
+Angelica Alexander
+Angelique Horizons"
+REAL_LEGIT_09,0,1,Global,startup_legit,https://news.ycombinator.com/item?id=50779805,2026-12-06,"Akademeia Technologies | Senior Full-Stack Engineer (React, TypeScript, Supabase) | Remote (Americas or Europe) | Part-time contract, 10-15 hrs/week
+We build Akademeia Boardroom, governance software for nonprofit boards and the foundations that fund them. We have a working React/TypeScript prototype and need a senior engineer to own the production foundation: Postgres/Supabase data model, row-level security for multi-tenant isolation, auth with MFA, audit logging, CI and tests, and prep for an independent pen test. Starts January 2027.
+Apply at https://akademeiatech.com (Careers)."
+REAL_SCAM_09,1,0,US,upfront_fee,https://www.bbb.org/scamtracker/lookupscam/1008270,2026-12-06,"Dear ********,
+Thank you for applying to Delta Air Lines. We are impressed with your application and believe your enthusiasm and willingness to learn make you an excellent fit for our Airport Operations Team as we grow at Philadelphia International Airport.
+We are delighted to invite you to our New Hire Orientation on July 29, 2025.
+As a leading global airline, Delta connects over 325 destinations across 52 countries and is a proud founding member of the SkyTeam Alliance. With more than 100,000 employees as of late 2024, we are dedicated to delivering exceptional support for our flight operations. As a member of the Airport Operations Team at Philadelphia International Airport, you will be integral to this mission. We offer both full-time and part-time positions, with indoor and outdoor shifts available.
+We are pleased to offer a $4,000 signing bonus, payable after 30 days of successful employment. The starting hourly rate is $37.94, including during training. After 90 days, you will be eligible for insurance and paid vacation benefits. Available shifts include first (8 AM–4 PM), second (4 PM–12 AM), and third (12 AM–8 AM).
+Employment with Delta requires a limited background check, costing $131, which will be reimbursed after 30 days of successful employment. This fee covers uniforms, testing materials, and other state and federal requirements. If the background check prevents employment, the fee will be refunded within 3 business days. Please note that this check is a mandatory legal requirement, regardless of prior clearances.
+To confirm your orientation attendance, please complete the New Hire Form at https://link.aeomsba.com/6-23 using your employee ID: 2575127. After submitting the form, pay the $131 background check fee (accepted via Visa, Mastercard, or PayPal). The background check process typically takes two weeks. Once TSA approval is received, we will contact you to confirm your orientation reservation.
+Orientation details:
+Date: July 29, 2025
+Time: 9:00 AM–4:00 PM
+Location: To be confirmed"
+REAL_LEGIT_10,0,1,Global,startup_legit,https://news.ycombinator.com/item?id=50717623,2026-12-06,"FUTO | https://futo.tech/ | Austin, TX | REMOTE(Worldwide) or ONSITE | Full Time
+FUTO is an organization dedicated to developing, both through internal engineering and investment, technologies that frustrate centralization and industry consolidation. Our work consists of a combination of in-house engineering projects, targeted investments, generous grants, and multi-media public education efforts.
+Harbor is an open-source, distributed social network built on the Polycentric protocol. Users own their identity and data, publish to multiple independent servers, and stay resilient even if individual servers go offline. We are now building the next major capability: large-file media (videos, music, and other owned content) distributed peer-to-peer as torrents so it remains available without depending on any single host.
+Roles currently available:
+Senior P2P Developer - Harbor: https://careers.futo.tech/jobs/harbor/senior-p2p-media-devel...
+Mobile Developer - Immich: https://careers.futo.tech/jobs/immich/mobile-developer-immic...
+More listings here: https://careers.futo.tech/
+We have now hired seven employees from these HN postings. We highly encourage people to mention that you came from here in your application."
+REAL_SCAM_10,1,1,US,free_email_impersonation,https://www.bbb.org/scamtracker/lookupscam/746175,2026-12-06,"Dear Applicant,
+The hiring team of (TRANSURBAN) have received, reviewed and approved your resume through a CAREERBUILDER and you have been shortlisted for an online interview. We believe you have the required qualification to handle one of the following positions.
+The positions are as follows: ADMINISTRATIVE EXECUTIVE, SENIOR DATA ENTRY CLERK,DATABASE ADMINISTRATOR,PAYROLL ASSISTANT, CUSTOMER SERVICE SUPERVISOR, ADMINISTRATIVE ASSISTANT.
+The start-up pay is $35.00 per hour while training pay is $15.00 per hour. This is strictly an online work from home job. All needed and necessary details will be emailed to you during the interview section.
+Following our newest online screening introduced by the Better Business Bureau, the interview will be conducted online via ZOOM, or SKYPE.
+You are required to set up either a Zoom account or a Skype account if you don't have any and immediately contact one of the Hiring Managers via either Zoom, or Skype in order for you to proceed with the interview and comprehensive job details.
+If you have ZOOM kindly add the hiring manager up with this ZOOM Account : transurban.home99@gmail.com
+If you have SKYPE kindly add the hiring manager up with this Skype Account Address: https://join.skype.com/invite/fa0I1AuTebtY
+If you have Microsoft teams add the hiring manager up with his teams link: https://teams.live.com/l/invite/FBALvzUOXKjKxJfkg8
+Your reference code is (TRANSURBAN):0028) this would serve as your identification number throughout the online hiring process .
+This is your first step, to proceed further we expect to hear back from you as soon as possible.
+NOTE: We offer two weeks paid training task of $15.00 per hour before full work as we are interested in your personal development. We look forward to hearing from you as soon as possible.
+Regards: HR. Department TRANSURBAN, Website @: transurban.com"
+REAL_LEGIT_11,0,0,US,startup_legit,https://www.ycombinator.com/companies/cozmo-ai/jobs/YFtovo3-applied-ml-engineer,2026-12-06,"Cozmo AI
+End-to-end AI agents for property claims, from loss report to estimate
+Applied ML Engineer
+$100K - $240K•0.20% - 1.00%•New York, NY, US / Bengaluru, KA, IN / Bengaluru, Karnataka, IN / Dubai, Dubai, AE
+Job type
+Full-time
+Role
+Engineering, Data science
+Experience
+Any (new grads ok)
+Visa
+US citizen/visa only
+Connect directly with founders of the best YC-funded startups.
+Apply to role ›
+Alok Kumar
+CEO
+About the role
+About Cozmo
+
+Cozmo is the AI operating system for property claims. When a pipe bursts in someone's home at 2am, our agents answer the call, capture the loss, enter the claim into Xactimate and Cotality, dispatch the right contractor against SLA, chase acceptances before breach and draft the carrier-ready estimate from field photos. We run both halves of a claims operation: everything the customer touches and everything that happens behind the desk.
+
+Our customers are restoration franchisors, TPAs and adjusting firms whose boards have told them to become AI-native and who have no way to do it themselves. Our anchor is one of the largest restoration franchisors in the US.
+
+The role
+
+Every claim we process generates hundreds of structured data points: line items, quantities, unit prices, room geometry, equipment counts, what was submitted and what the carrier approved. Years of this history sit in reports and carrier portals that nobody has ever built models on. Your job is to turn that raw sprawl into a data asset and ship the first models on top of it.
+
+The pipeline is the hard part and the moat. Reports are messy, schemas drift across franchise locations, carrier responses arrive in half a dozen formats and the labels are negotiated outcomes rather than ground truth. The engineer who wins this role treats that mess as the job: builds ingestion that survives it, designs the schema the whole company will stand on and then trains the models, starting with gradient-boosted tabular systems predicting line-item approval outcomes and going wherever the data leads. Scope prediction from photos and transcripts, leakage detection and pricing intelligence are all open and unbuilt.
+
+You own the whole path from raw export to a prediction serving a live claim. No handoffs, no research team upstream, no data team downstream. You are both.
+
+You report to the CTO and work directly with both founders.
+
+What you'll do
+
+Build the claims data platform from scratch: ingestion, schema design, feature pipelines, storage and orchestration that a growing team inherits
+Ship the first estimation models to production and iterate against live claim outcomes
+Design the labeling and evaluation strategy for data where the label is a negotiated number, because getting the metric wrong here is worse than getting the model wrong
+Wire model outputs into the agents running live claims, working with our forward deployed team during real go-lives
+Build the tooling that lets a one/two-person ML effort move like ten: training pipelines, experiment tracking, serving, monitoring
+Extend into the industry-first layer as the foundation solidifies: scope prediction from field photos and call transcripts, supplement and leakage detection
+
+What we look for
+
+2 to 6 years shipping ML systems to production, with the pipeline scars to prove it
+Excellent data engineering: Python, SQL, dbt or Spark or the equivalent, pipelines that survive schema drift and malformed real-world exports, comfort owning infrastructure end to end
+Strong applied ML on tabular and structured data. You know when gradient boosting beats a neural network and you reach for the boring model that wins
+Rigor about labels and leakage. You have caught a model that looked great in offline eval and was learning the wrong thing, and you can tell us exactly how
+Bias for production over polish: you would rather have a live model improving weekly than a perfect one in a notebook
+Evidence we can inspect: systems you built, data platforms you owned, open source, a writeup of a hard pipeline problem you solved
+Excited to get close to the domain: reading estimates, sitting with adjusters, learning why a water mitigation claim prices the way it does
+
+Nice to have
+
+Structured extraction from documents, photos or call transcripts
+Insurance, pricing, risk or marketplace data
+LLM engineering for extraction and agent tool use
+
+How we work
+
+We work almost six days a week, in person in New York, and go-live weeks take the seventh day too. We say this plainly because intensity is our structural advantage against incumbents with a hundred times our headcount, and because the engineers we want read this section and relax. This is the environment where nobody tells you to slow down.
+
+Compensation
+
+Competitive salary for your market plus founding-level equity, weighted toward equity because the value of this role compounds with the data asset you build.
+
+How to apply
+
+No cover letter. Send three things to me:
+
+The best data pipeline or ML system you have shipped, with code or a writeup we can inspect
+A first-principles answer, under 60 seconds as a loom/Vimeo video, to: you have five years of claims history where every label is the approved value after negotiation between contractor and carrier. What goes wrong if you train on it directly, and what would you do instead?
+Which city you would work from and your soonest start date
+
+We respond to every real application within 48 hours. An exceptional answer to question 2 gets an interview regardless of resume.
+About Cozmo AI
+Cozmo AI is building the foundational infrastructure for real-time, low-latency voice automation for enterprises.
+
+We enable Fortune 500 and leading insurers to deploy AI Employees that can speak, think, and act across revenue-critical workflows. In one global deployment, our voice-native AI employees managed all inbound and outbound policy calls with zero wait time and full compliance.
+
+The verified AI performance not only improved service speed but also surfaced new, qualified leads creating what we call the “efficiency loop,” where AI handles repeatable tasks while humans capture higher-value opportunities.
+
+Each interaction is governed and auditable through our Agent Protocol Engine (APE™), which provides a transparent trail showing what the AI did, why it did it, and what business outcome it achieved. In industries like insurance, where trust and traceability matter more than speed, verified outcomes have become the new competitive edge. Cozmo AI also supports with foundational voice and agentic infrastructure built for regulated, multilingual markets:
+• Arabic + English first agents with Gulf dialect understanding. 97+ other languages supported
+• Sub-1.5 second latency across telephony.
+• Compliance-ready for local sovereignty laws.
+• APE Memory Engine for contextual, traceable reasoning.
+• Forward-Deployed Implementation Pods that integrate AI employees directly into live operations.
+
+Backed by YCombinator, Dubai Future District Fund and other global VCs we have headquarters in San Francisco and EMEA HQ in Dubai.
+
+Cozmo AI
+Founded:2025
+Batch:W22
+Team Size:5
+Status:
+Active
+Location:San Francisco
+Founders
+Nuha Hashem
+CTO
+Alok Kumar
+CEO"
+REAL_SCAM_11,1,1,US,free_email_impersonation,https://www.bbb.org/scamtracker/lookupscam/943367,2026-12-06,"Subject: Job Opening and Interview with Lumen Technologies.
+Tia Robertson - tia448305@gmail.com
+Dear Applicant.
+The hiring team of (Lumen technologies) have received, reviewed and approved your resume, and you have been shortlisted for an online interview. We believe you have the required qualification to handle one of the following positions. THE POSITIONS AVAILABLE ARE: Graphic Designer, Administrative Assistant, Customer Service, Clerical Admin, Payroll Clerk, Data Entry Clerk, Project Manager, Accounting Manager, DATA analysis, Business analysis, Photographer & Art Designer. Let me know if you are still interested in a more thorough briefing and interview. Interview will be conducted on Microsoft meet.
+The pay is $35 per hour for part-time and full-time positions, with 1-2 weeks of training involved. This is not a commission-based job. We also offer medical and retirement benefits.
+Following our newest online screening introduced by the Better Business Bureau, the interview will be conducted online via (MICROSOFT TEAMS),
+You are required to set up either a MICROSOFT TEAMS account,
+You are required to download and install the MICROSOFT TEAMS app. Set it up with your existing email and contact the hiring manager for your job briefing and interview with this MICROSOFT TEAMS Account. click on the link and contact her https://teams.live.com/l/invite/FDAm1Huv8JWU6s8Tgw
+Your reference code is (GLN:0048) this would serve as your identification number throughout the online hiring process .
+This is your first step, to proceed further we expect to hear back from you as soon as possible.
+NOTE: We offer two weeks paid training of $35.00 per hour before full work as we are interested in your personal development.
+We look forward to hearing from you as soon as possible.
+Regards: HR.Department,
+Lumen technologies Recruitment Team."
+REAL_LEGIT_12,0,1,US,nontech_or_intl_legit,https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168,2026-12-06,"US Remote Patient Care Advocate (Customer Service)
+@VXI Global Solutions
+
+About VXI Global Solutions
+
+VXI Global Solutions is a BPO leader in customer service, customer experience, and digital solutions. Founded in 1998, the company has 40,000 employees in more than 40 locations in North America, Asia, Europe, and the Caribbean. We deliver omnichannel and multilingual support, software development, quality assurance, CX advisory, and automation & process excellence to the world's most [...]
+
+Job Title: Patient Care Advocate
+Job Location: Remote
+
+About Us:
+We are a dedicated team focused on improving access to affordable prescription medications for patients. By partnering with insurance companies, healthcare providers, and pharmacies, we work to reduce the financial burden of medications, ensuring that patients can access the treatments they need without excessive costs.
+
+Role Overview:
+As a key member of our team, you will help patients navigate our Prescription Payment Plan. This involves working closely with patients, insurance providers, healthcare professionals, and pharmacies to ensure seamless enrollment, eligibility verification, cost-sharing, and prescription fulfillment.
+
+What You’ll Do:
+Patient Enrollment & Eligibility: Assist patients with enrolling in the program, ensuring all necessary personal and insurance information is provided and verifying eligibility.
+Prescription Coverage: Help patients confirm that their prescribed medications are covered under the program, and manage the approval process for eligible medications.
+Cost-Sharing & Payment: Reduce patients' out-of-pocket costs by applying the program benefits. Manage copayments, coinsurance, and assist with additional copay assistance when applicable.
+Prescription Fulfillment: Coordinate with participating pharmacies to ensure the correct application of benefits during prescription filling, ensuring patients pay the reduced amount.
+Refills & Continued Use: Support patients by ensuring they continue receiving medications at reduced costs, monitoring adherence to medication regimens, and ensuring continued eligibility.
+Program Renewal & Updates: Guide patients through annual renewals and inform them about any updates to the program or medication formulary.
+
+What We’re Looking For:
+High school diploma or GED required
+Experience in healthcare, insurance or customer service required (experience with prescription assistance programs is a plus)
+Strong attention to detail and ability to navigate complex processes
+Excellent communication skills for working with patients, healthcare providers, and pharmacies
+A genuine passion for helping others and making a positive impact on their healthcare access
+The ability to work efficiently and collaboratively within a team environment
+Success Factors for Working from Home
+Private Workspace: A dedicated, quiet workspace with a door that closes, free from ambient noise.
+Ergonomics: A comfortable desk and chair setup that allows for the proper installation of necessary equipment.
+Reliable Internet Connection: Stable, high-speed internet with a minimum bandwidth of 10 Mbps downstream and 5 Mbps upstream.
+Quiet, Distraction-Free Workspace: A dedicated, quiet area where you can focus on delivering excellent customer service without interruptions.
+Tech-Savvy: Comfort with technology and ability to learn new systems quickly.
+Self-motivation & Independence: Ability to stay productive and manage your time effectively in a remote environment.
+Communication Skills: Strong verbal and written communication skills, especially in a virtual setting.
+Adaptability: Ability to adapt to changing technologies and procedures while working remotely.
+
+Compensation & Perks
+Hourly Pay: $16.50 per hour
+Company-Provided Equipment: All necessary equipment will be provided.
+Comprehensive Benefits: Full health insurance package including medical, dental, and vision coverage.
+Cell Phone Benefits: $25/month per line for unlimited phone, text, and data (restrictions may apply).
+Generous Referral Program: Earn $50 per paycheck for every person you refer—and your referral earns it too! No limits on payouts.
+Comprehensive Training: Paid training to ensure you are fully prepared for success.
+Career Growth: Opportunities for career advancement and professional development within a leading healthcare provider.
+Work-from-Home Convenience: Save time, and money, and reduce your environmental footprint.
+Inclusive Culture: We are an Equal Opportunity Employer, including individuals with disabilities and veterans.
+What Success Looks Like:
+Reduced out-of-pocket costs for patients through effective cost-sharing and copay assistance
+Timely and accurate processing of prescription claims and approvals
+High patient satisfaction with the program’s support and streamlined experience
+Compliance with program requirements and monitoring of patient eligibility for ongoing assistance
+Why Join Us?
+Be part of a team that makes a real difference in patients' lives by reducing the cost of necessary medications
+Opportunity for professional growth in the healthcare and insurance sectors
+Competitive compensation and benefits package
+A collaborative, supportive, and innovative work culture
+Ready to Make an Impact?
+Join us in making prescription medications more affordable and accessible for those who need them most. If you're ready to help make a difference, we'd love to hear from you!
+If you like wild growth and working with happy, enthusiastic over-achievers, you'll enjoy your career with us!"
+REAL_SCAM_12,1,0,US,lookalike_domain,https://www.bbb.org/scamtracker/lookupscam/692279,2026-12-06,"Dear applicant,
+The James City County Government Center reviewed your application for our Administrative Assistant job on LinkedIn.
+Kindly contact the HR department for your job description at
+jamesciitycountyva.com@contractor.net
+Yours Sincerely,
+James City County Government Center"
+REAL_LEGIT_13,0,0,UK,nontech_or_intl_legit,https://www.jobs.ac.uk/job/DTW351/assessments-officer,2026-12-06,"Assessments Officer
+
+City St George’s, University of London
+- School Administration
+
+Location: London
+Salary: £35,302 per annum
+Hours: Full Time
+Contract Type: Permanent
+Placed On: 4th December 2026
+Closes: 3rd January 2027
+Job Ref: 100792
+
+City St George’s, University of London is the University of business, practice and the professions and brings together the expertise and excellence of City, University of London and St George’s, University of London into one institution. The combined university is now one of the largest higher education destinations for London students, combining a breadth of disciplines across health, business, policy, law, creativity, communications, science and technology. Our students are at the heart of everything that we do, and we are committed to supporting them to pursue their career and personal ambitions.
+
+Our research is engaged, at the frontier of practice and has a positive impact on the world around us.
+
+Background
+
+The City Law School is the first in London and University of London to educate students and practitioners at all stages of legal education. The School has made significant advances in both research and education and seeks to build upon that success to become one of the UK’s leading law schools as it takes advantage of the new regulatory landscape for legal education.
+
+An opportunity has arisen for an Assessments Officer to join us.
+
+Responsibilities
+
+The appointed Assessments Officer will be responsible for the day-to-day operations and administration of all assessments for our LLB, GELLB, GDL and LLM programmes. This will include responding to student queries, drafting student communications, maintaining accurate student records, arranging the release of assessment papers and assessment submissions and organising exams.
+
+Person Specification
+
+The successful candidate will be educated to A-Level standard or equivalent and have relevant experience of working in a busy customer focused environment in Higher Education or a similar setting. They should be confident using IT systems, including MS office packages, spreadsheets and databases. Experience of Moodle and student records systems (particularly SITS) is highly desirable. The successful candidate will have well-developed verbal and written communication skills, excellent organisational skills and the ability to work with a high degree of accuracy and attention to detail. They will also be committed to delivering high quality services to students and staff.
+
+Additional Information
+
+Closing date for applications: 3rd January 2027 at 23:59pm
+
+Interviews are scheduled to take place from 25th January 2027
+
+The selection process will involve an interview and a short assessment. Further details will be confirmed at the interview stage.
+
+City St George’s offers a sector-leading salary, pension scheme and benefits including a comprehensive package of staff training and development.
+
+City St George's, University of London is committed to promoting equality, diversity and inclusion in all its activities, processes, and culture for our whole community, including staff, students and visitors.
+
+We welcome applications regardless of age, caring responsibilities, disability, gender identity, gender reassignment, marital status, nationality, pregnancy, race and ethnic origin, religion and belief, sex, sexual orientation and socio-economic background. City St George’s operates a guaranteed interview scheme for disabled applicants.
+
+For additional information on City St George's, our policies, strategy and values; Click here
+
+The University of business, practice and the professions"
+REAL_SCAM_13,1,1,US,lookalike_domain,https://www.bbb.org/scamtracker/lookupscam/1420903,2026-12-06,"Dear xxx,
+We are pleased to formally offer you the position of Video Editor (Remote) with Acadium Inc.. Your experience and technical expertise stood out to our selection team, and we look forward to your contributions.
+Position Details:
+Role: Video Editor (Remote)
+Hours: 9:00 a.m. – 5:00 p.m. EST, Monday through Friday
+Compensation: $60 per hour, paid bi-weekly via direct deposit
+Benefits: Includes flexible scheduling, 401K, HSAs, H1B visa sponsorship, EAP, and comprehensive medical, vision, and health insurance coverage, plus a sign-on bonus
+Onboarding & Training:
+Initial Phase: You will begin with a structured 5-7 day virtual training program via Microsoft Teams.
+Equipment: A reimbursement check for essential office supplies and software will be provided before training and duties commence.
+First Day: Your training will commence with a virtual introduction to the leadership team and your primary collaborators.
+Next Steps:
+To generate your official Letter of Employment for signature, please provide the following details:
+- Legal Name
+- Address
+- Phone Number
+Kindly send these details to HR at hr@careers-acadium.com and cc me.
+We are excited to welcome you to the team. Congratulations on this achievement!"
+REAL_LEGIT_14,0,1,Global,nontech_or_intl_legit,https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212,2026-12-06,"Produktspezialist:in (German-speaking)
+@Creative Force
+
+About Creative Force
+
+Creative Force is the maker of industry-leading cloud software for organisers of awards, grants, scholarships and pitch competitions to manage submission, evaluation and awards, online.
+Since launching in Australia late 2013, we’ve had an outstanding market response and we’re now supporting a growing list of clients across Asia Pacific, Europe, North & South America and the Middle East. [...]
+
+You know SaaS. You like helping people get it right. And you'd rather have a real conversation than a hard sell.
+
+Do you speak German natively and want to help organisations get the most from a world-class SaaS platform? Then this might be the role you're looking for.
+
+Join a lean-by-design, globally recognised B2B SaaS company as the German-speaking specialist for our DACH+ markets. No cold calling, no quotas — just meaningful conversations that help interested people discover how our software makes their work easier, then supporting them brilliantly once they're on board.
+
+You won't be opening the market alone. Our marketing team already brings in German-speaking interest, and our experienced English-speaking sales colleagues handle these leads well. Your edge is simple and valuable: when a German-speaking prospect wants a demo auf Deutsch, or a new client wants onboarding and support in their own language, you're the person who makes that feel effortless — gründlich, verlässlich und auf den Punkt.
+
+Join our Rebel Alliance
+
+We're a diverse, remote crew that takes the work seriously without taking ourselves too seriously. You'll be a valued member of our global Client Success team, well supported with the tools, knowledge and people you need to do excellent work. In time you'll learn to work across teams and draw on our collective expertise — and you'll have real backing at every turn to grow into a confident product expert.
+
+What you'll do
+
+Run German-language demos for warm, interested leads — clearly and confidently
+Become a product expert (with our support) and answer client and prospect questions accurately
+Onboard and support clients in German and/or English, setting them up for success from day one
+Provide responsive, thoughtful support in either German or English
+Test scenarios carefully so your answers are technically correct, not guessed
+Report recurring issues to help us improve the product
+Build trust through honesty, empathy and reliability
+
+What you bring (essentials)
+
+Native-level German (C2) and strong business English
+Minimum 3 years SaaS experience in support, onboarding, implementation or technical pre-sales
+Real technical aptitude. Terms like HTML, CSS, JS, API, integrations, staging vs production, dev console and database queries are familiar — you needn't be a developer, but you should be genuinely comfortable around them and quick to learn the product's technical side
+A confident communicator, written and spoken, who listens well
+Comfortable discussing product value and guiding decisions — without the hard sell
+Highly organised and process-driven; at home in a remote, tool-rich setup
+Based in EMEA, ideally within DACH or close business-hours overlap (UTC+1/+2)
+Reliable internet and a dedicated, distraction-free workspace
+
+Nice to have
+
+Familiarity with awards, grants, recognition or programme-management workflows
+Experience supporting clients across both German and English
+
+The short version
+
+If you're technically sharp, genuinely enjoy helping people, and want to be the German-speaking specialist our DACH+ clients rely on, we'd love to hear from you. Komm an Bord!"
+REAL_SCAM_14,1,1,US,pii_or_text_interview,https://www.bbb.org/scamtracker/lookupscam/905518,2026-12-06,"Dear Applicant,
+We are pleased to inform you that Ovoca Bio Talent Acquisition team has reviewed your resume through our Applicant Tracking System (ATS) and would like to invite you to interview for the Data Entry Representative position.
+Position Overview:
+As a Data Entry Representative, your primary responsibilities will include accurately entering, updating, and maintaining data within our systems. This is a fully remote position, available to candidates located anywhere within the United States and Canada, and no prior experience is required as we offer comprehensive training of two weeks to help you succeed in the role.
+Compensation Details:
+Pay Rate: $35.75 per hour
+Training Rate: $20.75 per hour (for the first two weeks)
+Training: The two-week training program will cover all necessary tools and processes, ensuring you’re fully equipped for the position.
+Interview Process:
+The interview will be conducted online through Telegram Messenger. Please follow these steps to schedule the interview:
+Download Telegram Messenger from your app store or visit www.telegram.org to download the desktop version.
+After setting up your account, connect with the Hiring Manager via any one of the following methods:
+1. Telegram Username: @OvocaBio_HR
+2. Click this link:https://t.me/OvocaBio_HR
+Once connected, you’ll be guided through the next steps of the interview process.
+Please ensure you have downloaded and signed up on Telegram Messenger before reaching out to the Hiring Manager.
+We look forward to speaking with you and hope you will join our team at Ovoca Bio! If you have any questions or need further assistance, feel free to reply to this email."
+REAL_LEGIT_15,0,0,US,nontech_or_intl_legit,https://www.usajobs.gov/job/894389700,2026-12-06,"Administrative Officer
+Department of the Interior
+U.S. Fish and Wildlife Service
+
+Overview
+Accepting applications
+Open 11/30/2026 to 12/09/2026
+Location
+2 vacancies in the following locations:
+Hilo, HI
+Honolulu, HI
+Kihei, HI
+Work site options
+Telework eligible: Yes—This postion is suitable for telework and may be allowed to telework with Supervisor approval.
+Remote job: No
+Relocation expenses reimbursed: No
+Salary: $77,964 - $101,359 per year
+Pay scale & grade: GS 11
+Promotion potential: None
+Work schedule: Full-time
+Travel Required: 25% or less - You may be expected to travel for this position.
+Appointment type: Permanent
+Occupations and job series: 0341 Administrative Officer
+Supervisory status: No
+Federal service type: This job is in the Competitive Service
+Represented by a union: No
+Drug test: No
+Security clearance: Not Required
+Position sensitivity and risk: Moderate Risk (MR)
+Background check type: Suitability/Fitness
+Financial disclosure required: No
+Announcement number: CBYO-27-13124817-MP-DKD
+Control number: 894389700
+
+Summary
+This position is a Administrative Officer with the U.S. Fish and Wildlife Service, Pacific Islands Refuges and Monuments. This position will be located at one of the below duty locations.
+Hilo, Hawaii
+Kihei, Hawaii
+Honolulu, Hawaii
+First time hires to the Federal government normally start at the step 1 rate.
+Cost of Living Allowance (COLA) is authorized. Current rates are 2.91% (Hilo) and 8.64% (Kihei and Honolulu). Rates are subject to change.
+
+This job is open to
+Federal employees - Competitive service: Current federal employees whose agencies follow the U.S. Office of Personnel Management's hiring rules and pay scales.
+Career transition (CTAP, ICTAP, RPL): Federal employees whose job, agency or department was eliminated and are eligible for priority over other applicants.
+Land and base management: Current or former employees of a base management agency.
+Veterans: Veterans of the U.S. Armed Forces or a spouse, widow, widower or parent of a veteran, who may be eligible for derived preference
+Military spouses: Military spouses of active duty service members or whose spouse is 100 percent disabled or died on active duty.
+Individuals with disabilities: Individuals who are eligible under Schedule A.
+Peace Corps & AmeriCorps Vista: Individuals who have served at least 2 years with the Peace Corps or 1 year with AmeriCorps VISTA.
+Special authorities: Individuals eligible under a special authority not listed in another hiring path.
+Clarification from the agency
+This is a Merit Promotion announcement for current and former career and career conditional Federal employees, Career Transition eligibles (CTAP & ICTAP) and those who are eligible under the hiring paths listed above. Refer to Required Documents section for more information.
+
+Duties
+Some of the major duties you will perform include but are not limited to the following:
+- Provides advice and counsel on a range of administrative and operational management support issues (human resources and material needs, human resources availability, administrative support matters, etc.), policies, programs, objectives, and plans. Provides substantive input and analysis for management decisions by articulating administrative management requirements.
+- Plans and conducts analytical studies of organizational elements and work to identify problems and approve resource utilization, administrative support, and management effectiveness.
+- Analyzes administrative operations and resources, including overtime costs, logistical support, automated systems, office and facility space, telecommunications, word processing systems, duplicating equipment, and work distribution.
+- Interprets findings and develops recommendations to improve organizational efficiency, effectiveness, and solve problems.
+- Provides coordination, direction and policy interpretation and guidance for the preparation, revision, monitoring, and evaluation of organization budget estimates and full-time equivalent needs.
+- Evaluates budgetary and fiscal data for consistency with previous estimates; current levels of program operations; and anticipated changes in mission, staffing, and funding levels.
+- Responsible for overall organizational procurement activities. Advises and assists in determining needs and acquiring equipment, supplies, materials, and repair services on the basis of necessity and availability of funds.
+- Provides guidance and/or personally prepares procurement documents, determines appropriate sources, conducts market research, and prepares justifications as necessary.
+
+Requirements
+Conditions of employment
+- Must be a U.S. Citizen or National.
+- Appointment subject to background investigation and favorable adjudication.
+- Males born after 12-31-59 must be registered for Selective Service.
+- Direct Deposit participation required.
+- Successfully pass the E-Verify employment verification check. To learn more, visit https://www.e-verify.gov/.
+- Must possess and maintain a valid driver's license throughout employment.
+- You are required to complete training, obtain and maintain a government credit card with travel and purchase authority.
+As a condition of employment for accepting this position, you may be required to serve a 1-year probationary period to evaluate your fitness and whether your continuation of employment advances the public interest.
+
+Qualifications
+All qualifications must be met by the closing date of this announcement - 12/09/2026-unless otherwise stated in this vacancy announcement. Competitive candidates must also meet Time-in-Grade requirements as defined in 5 CFR 300, Subpart F. Minimum Qualification Requirements: To qualify for this position, you must meet the following minimum qualifications: Specialized Experience : To qualify for this position at the GS-11 grade level: To qualify, you must possess at least one full year of specialized experience equivalent to the GS-09 level in the Federal service (obtained in either the public or private sectors). Specialized experience is defined as demonstrated experience: 1) Provide advice and counsel on a range of administrative and operational management support issues (human resources and material needs, human resources availability, administrative support matters, etc.), policies, programs, objectives, and plans; 2) Provide coordination, direction and policy interpretation and guidance for the preparation, revision, monitoring, and evaluation of organization budgets; 3) Provide guidance and/or personally prepare procurement documents, determines appropriate sources, conducts market research, and prepares justifications as necessary; 4) Performs or direct all tasks and activities associated with end-of-year budget close out. NOTE: One year of this experience is clearly documented in your resume. You must include hours per week worked. -OR- Education : Successful completion of at least a Ph.D. (or have three full years of progressively higher-level graduate education leading to a Ph.D.) in a field that provided the knowledge, skills, and abilities necessary to perform the work of this position. Such fields include finance, business administration, public administration, industrial management or other directly related fields. -OR- Combination of education and experience as listed above.
+
+How to Apply
+Please read the entire announcement and all the instructions before you begin an application. To apply for and be considered for this position, you must complete all required questionnaires, assessments, select appropriate hiring eligibilities, and submit all required documentation as specified in the How to Apply and Required Documents section. The complete application package must be submitted by 11:59 PM (ET) on the 12/09/2026-unless otherwise stated in this vacancy announcement to receive consideration.
+The application process is as follows:
+Click the Apply Online button.
+Answer the questions presented in the application and attach all necessary supporting documentation. To PREVIEW the application questionnaire, select the following link: https://apply.usastaffing.gov/ViewQuestionnaire/13124817
+Click the Submit Application button prior to 11:59 PM (ET) on the announcement closing date.
+
+Agency contact information
+DOI Staffing Team 6 (FWS)
+Email: StaffingTeam6@ios.doi.gov
+Address: Division of Human Resources, Eastside Federal Complex, 911 NE Eleventh Avenue, Portland, OR 97232, US"
+REAL_SCAM_15,1,0,US,pii_or_text_interview,https://www.bbb.org/scamtracker/lookupscam/1128061,2026-12-06,"Dear Applicant,
+Thank you for your interest in the Data Entry Clerk position at Actym Therapeutics Inc. We have reviewed your application and are impressed with your background. We would like to invite you to attend a job briefing and interview.
+To proceed, please send a message to the hiring manager, Mr Manuel Rodriguez, through the Microsoft Teams App. If you don't have an account yet, you'll need to create one and download the Microsoft Teams App from this link(https://www.microsoft.com).
+During the interview, Mr Manuel Rodriguez will provide more information about the Data Entry Clerk position, answer any questions you may have, and provide further details about our company. Your verification ID code for the interview process is: INTERVIEW CODE:(ACT-P90).
+To add Mr Manuel Rodriguez, please click on the following link: https://teams.live.com/l/invite/FAA1opSrhS6POTCiI4?v=g1
+Please note:
+*Company Name: Actym Therapeutics
+*Position: Data Entry Clerk
+*Hourly Salary: $37
+*Comprehensive Online Training Provided
+The interview is scheduled for RIGHT NOW.
+Best of luck,
+Human Resources
+Actym Therapeutics Inc."
+IN_LEGIT_01,0,0,India,india_enterprise_legit,https://www.databricks.com/company/careers/engineering---pipeline/senior-software-engineer---backend-infrastructure-7647294002,2026-12-06,"P-1346
+
+Sr. Software Engineer (L5)
+
+Location: Bangalore, India
+
+At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the world's best data and AI infrastructure platform so our customers can use deep data insights to improve their business. Founded by engineers — and customer obsessed — we leap at every opportunity to tackle technical challenges, from designing next-gen UI/UX for interfacing with data to scaling our services and infrastructure across millions of virtual machines. And we're only getting started.
+
+The Networking Infrastructure team builds the core platform that powers all Databricks data and AI products. The team is responsible for backend connectivity services that enable millions of VMs running on Databricks, as well as enterprise security features that help customers build connectivity solutions to cloud resources and prevent data exfiltration. As a founding member of the Bangalore site, you will help establish and grow this critical team while solving novel multi-cloud and distributed systems challenges.
+
+The Impact You Will Have
+
+- Design and build backend connectivity services that power millions of VMs running on the Databricks platform.
+- Lead the design and development of services that enable connectivity between control plane and compute plane, increasing scalability and efficient use of cloud resources.
+- Own complex technical projects end-to-end, from design through delivery and production operation.
+- Drive technical decisions and contribute to architectural direction for networking infrastructure.
+- Collaborate with cross-functional teams including product management, operations, and other engineering teams to deliver robust, scalable networking systems.
+- Identify and resolve performance bottlenecks and reliability issues in distributed networking systems.
+
+What We Look For
+
+- 5+ years of software engineering experience.
+- Experience with one or more programming languages including Python, Java, Scala, or C++.
+- Experience designing and building large-scale distributed systems in production environments.
+- Understanding of networking fundamentals, distributed computing patterns, and cloud infrastructure platforms.
+- Experience working on a SaaS platform or with Service-Oriented Architectures.
+- Strong problem-solving skills and ability to work effectively in a fast-paced environment.
+- Excellent communication skills and ability to collaborate across teams.
+- B.S. in Computer Science, Engineering, or a related field, or equivalent practical experience.
+About Databricks
+
+Databricks is the Data and AI company. More than 20,000 organizations worldwide — including adidas, AT&T, Bayer, Block, Mastercard, Rivian, Unilever, and 70% of the Fortune 500 — rely on the Databricks Data + AI Platform to build and scale data and AI apps, analytics and agents. Headquartered in San Francisco with 30+ offices around the globe, Databricks offers a unified platform that includes Genie, Lakebase, Agent Bricks, Lakeflow, Lakehouse, and Unity Catalog. To learn more, follow Databricks on LinkedIn, X, YouTube, and Instagram."
+IN_SCAM_01,1,1,India,india_task_scam,https://www.consumercomplaints.in/indeed-mall-amazon-online-money-fraud-c3014364,2026-12-06,"Filpkrat recruiting for part-time jobs, you can earn[protected] Rs every day, add Whatsapp: wa.me/[protected] VNODEK
+
+If you are interested in this one? You can become a regular employee of our platform after you finish the task. The daily salary of regular employees is above 5000Rs.
+
+To make it easier for you to understand how we make money, you need to register your own money making account. I will let you send a link and you will open and register your account
+Please open the link:
+https://y-amazon.com/#/entry/register?reg_invite_code=450023
+
+Please do not worry. Your funds are safe and secure. If we lie to you, the Indian government will not let you open our website
+Now, I have the following three order tasks for you to choose to complete
+You can perform three tasks:
+1. Recharge 200 earn 200 withdraw 400
+2. Recharge 500 earn 150 withdraw 650
+3. Recharge 1000 earn 300 withdraw 1300
+What job do you want to do, please tell me？
+
+Sir! Please add the telegram of our little sister from the personnel department. Miss sister will arrange tasks for you later。 https://t.me/BillieKumar
+
+3. Recharge 3000 to earn 1000 commissions and withdraw 4000
+4. Recharge 5000 to earn 1800 commissions and withdraw 6800."
+IN_LEGIT_02,0,1,India,india_enterprise_legit,https://job-boards.greenhouse.io/gitlab/jobs/8940982002,2026-12-06,"Enterprise Applications Developer, Enterprise AI
+Bangalore, India
+
+GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.
+
+The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. Co-create the future with us as we build technology that transforms how the world develops software.
+
+An overview of this role
+
+As an Enterprise Application Developer at GitLab, you'll build and run the internal applications GitLab teams rely on to do their best work. You'll join Enterprise Application Development within Enterprise AI, reporting to the Senior Manager, Enterprise Application Development Engineering. You'll scope, design, build, and own software used right across the company, from the first conversation about a problem through to a running, well-maintained service.
+
+You'll be the end-to-end owner of the projects you take on, and that starts with understanding the system before reaching for the technology. You won't always have a product manager or designer alongside you, so you'll run discovery, close the gaps in requirements, and design the solution with senior engineers on hand for review and the trickier calls. You'll do it as part of an active, collaborative team that shares its standards, reviews each other's work, and owns the portfolio together.
+
+This is an AI-native, build-fast role: prototype to MVP in days, then the longer tail of work that takes an application from liked to loved. You'll also be Customer Zero for GitLab's own agentic development capabilities, feeding what you learn back to R&D.
+
+What you'll do
+
+Lead discovery for your projects. Work with business owners, functional partners, and other stakeholders to understand the real problem, agree the outcome, and confirm a custom application is the right answer.
+
+Scope it and close the gaps. Turn what you learn into clear requirements, and resolve gaps, contradictions, and unstated assumptions before they turn into rework. Know when a question needs someone else's decision.
+
+Design the solution. Architecture, data model, integrations, security, and how the application will be deployed and supported. Write it down, get it reviewed by senior engineers, and make the trade-offs explicit.
+
+Build fast, with quality. Go from idea to working prototype in days, with AI coding tools at the core of how you work, then iterate on real usage through MVP and beyond.
+
+Build to last. Make applications robust, maintainable, and extensible, with sound security, tested migrations, and a documented recovery path. The test: someone else on the team can support and extend your application while you're away.
+
+Own what you ship. Run your applications once they're live, including reliability, support, and ongoing improvement.
+
+Work within the team's standards, and contribute to them. Add the patterns, documentation, AGENTS.md files, and project Skills that help the whole team build and maintain more with less.
+
+What you'll bring
+
+Solid full-stack engineering. Production-quality software across the front end, back end, and data layer, with clean, well-tested code and good SQL and data modeling.
+
+Project ownership. A track record of taking scoped projects through to shipped, maintained software, and the confidence to define the parts nobody had defined yet.
+
+Growing design judgment. You think about architecture, data, and failure modes before you build, and you can explain your choices to engineers and non-engineers alike.
+
+AI-native development. You already build with AI coding tools, or you're clearly able and eager to get there fast, and you hold a high bar for quality however much of the code AI wrote.
+
+Integration skills. REST APIs, webhooks, and integration patterns that make systems talk to each other reliably.
+
+Clear communication. You can have a sensible conversation with a business partner, ask the questions that uncover what they need, and translate between technical and non-technical perspectives.
+
+Bias for shipping. You trade polish for pace when it's the right call, without letting quality rot.
+
+Preferred qualifications
+
+Experience with the GitLab platform and CI/CD workflows.
+
+Snowflake experience.
+
+Experience with low-code/no-code or orchestration tools alongside custom development.
+
+About the team
+
+Enterprise Application Development sits within Enterprise AI in GitLab's Enterprise Technology & AI organization. Application development and AI engineering work as one team, alongside Data & Insights and partners across the business. We value people who build with conviction, care about the long-term health of what they ship, and never stop learning. We work all-remote and asynchronously, guided by GitLab's operating principles: Speed with Quality, Ownership Mindset, and Customer Outcomes, built on a Culture of Excellence.
+
+Country Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process."
+IN_SCAM_02,1,1,India,india_task_scam,https://timesofindia.indiatimes.com/gadgets-news/check-the-whatsapp-messages-that-made-woman-lose-rs-27-lakh-in-youtube-like-scam/articleshow/99779802.cms,2026-12-06,"Actually I am looking for a part timer who can earn 150-5000 rupees a day.
+
+Let me explain first to you our project. To show you how we work. I will send you two YouTube videos. You don't need to watch the full videos, just click like take a screenshot then send the screenshot to me and you will be paid 150 rs.
+
+Give it a try, you will not lose anything here, feel free to dislike the video once you didnt received your payment."
+IN_LEGIT_03,0,0,India,india_enterprise_legit,https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df,2026-12-06,"fraud analytics engineer
+bengaluru
+data science – lending /
+full time /
+On-site
+
+what is CRED?
+
+CRED is an exclusive community for India’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true.
+
+here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better.
+
+here’s what will be in store for you at CRED once you join as a part of the datascience fraud team:
+
+role overview
+
+as a fraud analyst at CRED, you’ll work at the intersection of data, technology and fraud prevention to identify and prevent emerging fraud patterns across products.
+
+fraud patterns continue to evolve, making it important to identify and address emerging risks and vulnerabilities. you’ll think like an adversary -analyse data and system behaviour, spot unusual patterns and vulnerabilities, and work closely with data science, product and engineering teams to build practical solutions that prevent fraud.
+
+this is a hands-on problem-solving role. you don’t need to be a fraud expert or a deep ml specialist. what matters is strong analytical and coding fundamentals, curiosity, and the ability to approach problems from first principles.
+
+what will you do?
+fraud detection & analysis:
+
+analyse large datasets to identify unusual patterns, behaviours and signals that could indicate emerging fraud.
+
+investigate how fraudsters may be exploiting products, processes or system vulnerabilities.
+
+develop hypotheses, test them through data and translate findings into practical fraud detection approaches.
+
+fraud prevention & problem solving:
+
+work with data science and engineering to identify and close gaps in fraud detection and prevention.
+
+identify new signals and approaches that can improve our ability to detect evolving fraud patterns.
+
+build and iterate on detection logic and solutions as fraud patterns and attack methods change.
+
+cross-functional execution:
+
+partner with product and engineering teams across CRED to understand new product flows and identify potential fraud risks.
+
+work closely with engineering to implement signals, controls and other prevention mechanisms.
+
+operate across different products and problem statements as fraud is a horizontal problem across CRED.
+
+continuous learning:
+
+stay curious about how systems work and how they can be exploited.
+
+learn continuously as new fraud patterns, technologies and vulnerabilities emerge.
+
+bring an adversarial / ""hacker"" mindset to problem solving , think beyond the obvious solution and challenge existing assumptions.
+
+you should apply if you:
+
+have 1–2 years of experience in data science, analytics, engineering or a related technical role.
+
+have strong sql and analytical skills and are comfortable working with large datasets.
+
+have good hands-on python/coding experience.
+
+have a basic understanding of data science /ML concepts such as features, models and how models are deployed. you do not need to be an ml specialist or have built fraud models before.
+
+are highly curious and willing to learn, especially in ambiguous and unfamiliar problem spaces.
+
+have an adversarial / hacker mindset  you naturally think about how a system might be broken, exploited or circumvented.
+
+are comfortable getting hands-on and working closely with engineering and product to take an idea from analysis to implementation.
+
+have strong ownership and grit, and are comfortable operating with urgency when the problem demands it."
+IN_SCAM_03,1,1,India,india_task_scam,https://www.indiatoday.in/technology/news/story/whatsapp-message-offering-wfh-job-with-rs-3000-per-day-salary-is-fake-do-not-fall-for-it-1750488-2020-12-17,2026-12-06,"There is a part-time job, you can use your mobile phone to operate at home, you can earn 200-3000 rupees a day, 10-30 minutes a day, new users join to get you 50 rupees, waiting for you to join. Reply 1 and long click the link to join us asap."
+IN_LEGIT_04,0,0,India,india_enterprise_legit,https://jobs.lever.co/meesho/3a980a2a-6ae4-4738-b06d-9c6483526992,2026-12-06,"Senior Manager - Commerce Platform
+Bangalore, Karnataka
+Commerce Platform – All Teams /
+Full Time Employee /
+On-site
+
+About the Team
+
+The Commerce Platform team at Meesho drives end-to-end growth, strategy, and operational excellence across key verticals:
+
+- User Growth: Scales the full lifecycle funnel—from acquisition and activation to retention—ensuring sustainable user growth and engagement across the platform.
+- Marketplace: Focuses on strengthening the seller ecosystem and improving selection quality to create a robust and reliable marketplace experience.
+- Category: Identifies high-potential segments, launches and scales new categories, and drives assortment expansion to meet evolving customer demand.
+- Mall: Builds a trusted branded destination for quality-conscious users, enhancing the platform’s premium and branded shopping experience.
+- Pricing: Ensures competitiveness and affordability, enabling the platform to deliver strong value for customers while maintaining marketplace health.
+- Content Commerce: Powers content-led discovery through creator ecosystems and inspiration-driven shopping journeys that drive engagement, trust, and conversion.
+
+Together, these verticals identify whitespace opportunities, launch and scale new initiatives, and continuously optimize the user lifecycle through data-backed decisions. Operating in a fast-paced, high-ownership environment, the team combines structured problem-solving with rapid execution to deliver meaningful impact.
+
+If you’re excited about building for Bharat, this role offers both strategic depth and hands-on impact.
+
+About the Role
+
+As a Senior Manager, you will function as a high-impact leader responsible for driving strategic initiatives that contribute directly to our GMV, NMV, and expansion of our user, seller, and creator base. You will own end-to-end problem-solving for critical workstreams, managing both demand and supply-side challenges while ensuring operational excellence. This role requires high fungibility, as you will navigate various sub-organizations to implement programs that make the platform more lucrative for users, partners, and creators alike.
+
+What you will do
+- Strategy & Problem Solving: Identify 10x impact opportunities and build conviction through opportunity sizing and early experiments to scale a charter into an impactful one.
+
+- End-to-End Ownership: Own the ideation, implementation, and delivery of key business metrics (P&L, GMV, or KRs) for your workstream.
+
+- Stakeholder Management: Collaborate with and influence cross-functional teams including Product, Tech, Design, Analytics, Marketing, and Finance to deliver on defined business objectives.
+
+- Program Management: Optimize processes, mitigate risks, and align cross-functional pods to drive efficiency in large-scale programs, crafting KPIs to drive operational excellence.
+
+- Data-Driven Execution: Deep dive into complex program details, track business-critical metrics, and present data-based arguments and solutions to senior leadership.
+
+- Leadership & Coaching: Manage and coach a high-performing team of associates and managers, fostering an environment of fast-track growth and excellence.
+
+- Vision & Roadmap: Understand the market landscape and customer behavior to decide the long-term roadmap for relevant business plans.
+
+What you will need
+- Education: Bachelor’s or Master’s degree from a top-tier institute.
+
+- Experience: At least 6+ years of Growth, Strategy & Ops experience in Management Consulting, or a high-growth startup environment.
+
+- Analytical Aptitude: Strong ""problem-first"" thinking with the ability to break down complex problem statements into actionable components.
+
+- Executional Experience and P&L/KPI Ownership: Demonstrated executional experience in driving initiatives end-to-end, along with ownership of business KPIs and/or P&L metrics, with accountability for measurable outcomes.
+
+- Communication: Excellent negotiation and communication skills to align multiple stakeholders on a long-term vision and generate buy-in.
+
+- People Leadership: Proven ability to motivate and lead teams while advocating for user-driven decisions.
+
+- Adaptability: Ability to figure out areas of improvement for various business categories and Meesho as a whole."
+IN_SCAM_04,1,0,India,india_upfront_fee,https://www.consumercomplaints.in/flamigo-job-consultant-seems-fake-job-offers-c1830544,2026-12-06,"Dear candidate,
+
+Greetings from jitender flamingo job solution!!!
+
+Thanks for providing your resume i am going to forwarded the same to company for the next procedure and reply you with in 24 hrs. If you are selected from the company side then you have to pay 16, 500 registration fees.
+
+Kindly go through below given details to get more information:-
+
+Benefits:
+1. Overtime wages,
+2. Meals, family accommodation,
+3. Transportation.
+4. Medical, dental and vision
+5. 30 paid leaves with return economy airfare tickets in a year
+
+Locality : singapore
+Role : supply chain management
+Min salary : sgd 4500 =inr 2, 17, 000 (Per month) (As per your experience)
+Max salary : sgd 6700= inr 3, 18, 000 (Per month) (As per your experience)
+Min exp. : 0 yr & above
+Passport : required
+Visa type : work visa
+Contract period: 2 years
+Processing time : 3 months
+Processing fee: inr 80, 000 (No any hidden charges) you have to pay in 2 installments, details are given below:
+We will do your visa process and provide air ticket in this amount.
+1st installment - 16, 580 after cv selection for interview.
+2nd installment –15, 000 after clearing your interview for documentation
+Rest rs. 48, 500/- will charge from company side.
+
+Process details: - after cv selection you have to pay 16, 580 registration fee to start the process. After that company will conduct your interview within 2 weeks. After clearing your interview, you have to submit your rest amount of rs. 15, 000/- for your visa process. Remaining amount of rs. 48, 500/- will charge directly from the company side.
+
+Job responsibility: -
+Planning delivery timetables
+Ensuring stores have enough stock
+Making sure suppliers have enough stock to meet demand
+Overseeing the ordering and packaging process
+Monitoring stock levels
+Tracking products through depots to make sure they arrive at their destination
+Overseeing arrival of shipments
+Monitor and motivate staff
+Ensure targets are met
+
+*refund policy - in case of any rejection during process or interview your paid amount would be refundable.*
+
+If you have any further query so contact undersigned
+—
+Thanks & regards
+Miss. Manpreet | hr executive
+Jitender flamingo job solution | www.flamingojobsolution.com
+E-mail ids: hr4. [protected]@gmail.com/[protected]@flamingojobsolution.com
+Contact number: [protected]
+Address: bajrang nagar kota, new gopal vihar, krishna nagar, rajasthan 324001"
+IN_LEGIT_05,0,0,India,india_enterprise_legit,https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4754926005,2026-12-06,"Communication Designer
+Bengaluru
+
+Razorpay is one of India’s leading full-stack financial technology companies, powering the way businesses move, manage, and grow money. Founded in 2014 by Harshil Mathur and Shashank Kumar with a simple vision - to simplify payments for Indian businesses - we’ve since grown into a fintech powerhouse driving India’s digital payment revolution.
+
+Razorpay powers millions of businesses with a smarter, scalable stack that goes beyond transactions to help them truly build and grow.
+
+From building AI-native agentic payments, to AI-assisted fraud detection and real-time risk intelligence to automated reconciliation, smart payouts, and predictive financial insights, we are embedding intelligence across our stack to make money movement faster, safer, and more efficient. In close collaboration with ecosystem partners - including banks, networks, regulators - we are pioneering industry-first solutions that are shaping the next era of fintech
+
+Across India, Singapore and Malaysia, our products span everything from seamless checkouts to payroll automation - powering a fintech ecosystem that’s redefining how money moves across Asia.
+
+Today, that ecosystem supports everyone from early-stage startups to some of India’s largest enterprises, enabling them to accept, process, and disburse payments at scale while expanding into new ways of managing money more efficiently.
+
+Experience: 2+ years in graphic/visual design. A sharp portfolio beats a strict years cutoff — show us the work.
+
+As the Editorial Graphic Designer for Razorpay's editorial department, you'll shape how our stories look, feel, and move. Think of the visual language of Eye on Design, The New Yorker, Its Nice That, Vox, The Swaddle, Ugra, Homegrown, The Ken: conceptual, witty, opinionated editorial art — not literal renderings of what the headline says. A story about payments fraud shouldn't get a stock-style padlock; it should communicate an idea. Day to day, you'll move between illustration and information design, and help shape the publication's visual voice as it grows — working alongside editors and writers who care about how stories look, with real room to experiment.
+
+What we expect from you
+
+A distinct visual point of view, with oodles of personality and wit. Your work should be recognisable as yours.
+
+Conceptual thinking above all: you turn abstract ideas into visual metaphors. Given a draft, you propose the treatment — illustration, collage, infographic, or a smart type-only cover — rather than decorating the obvious.
+
+Adept with AI tools and workflows - with the curiosity to stay on top of the newest ones as the industry moves: you experiment early, form your own view on what's actually useful, and build it into how you work.
+
+Genuine range across mediums: hand-drawn and digital illustration, collage,mixed media, photo manipulation, expressive typography, and AI-assisted graphics/illustration used with taste and craft (curation and finishing, not raw prompt output).
+
+Strong fundamentals - layout, typography, hierarchy, colour, grid systems - with an editorial (not just product) sensibility.
+
+Ability to turn data and complex reporting into clear, engaging infographics and data visualizations: charts, timelines, maps, explainer diagrams.
+
+Comfort designing for long-form digital reading - scrollytelling, interactive charts, embedded visual essays - not just static pages.
+
+Plugged into visual culture: you follow design trends, internet aesthetics, and editorial art globally - and you have opinions about them that show up in your work.
+
+Strong self-direction: you take a piece from concept sketch to shipped visual with minimal hand-holding, and can explain your choices clearly to editors and reporters.
+
+Tools
+
+Figma, Illustrator, Photoshop for graphics, illustration, collage, and layout
+
+AI image tools (Midjourney, Gemini, Firefly, or similar) as one instrument among many - you know when to reach for them and when not to
+
+Hand-drawn illustrations are a plus
+
+What you'll work on
+
+Cover art, hero illustrations, and key visuals for features and essays — conceptual pieces that carry the story's argument, tone, and wit.
+
+Infographics and data visualizations that make complex reporting (data stories, explainers, research pieces) engaging without dumbing it down.
+
+Interactive story formats — scrollytelling pieces, interactive timelines, explorable charts, quizzes and calculators tied to stories.
+
+An evolving illustration and visual style guide for the publication — a system with room for play, not a straitjacket.
+
+A mix of fast-turnaround daily visuals and longer, high-craft feature pieces, in close partnership with editors, reporters, and developers.
+
+Nice to have
+
+Motion and interaction skills for storytelling — After Effects for short animated explainers, Lottie or CSS/SVG animation for lightweight web interactivity, scroll-triggered animation and animated data reveals. A real plus, not a prerequisite.
+
+Experience in a newsroom, magazine, or editorial environment — you understand deadline-driven, story-first design.
+
+Basic front-end literacy (HTML/CSS) — enough to collaborate with or hand off to developers on interactive pieces.
+
+How to apply: Send a portfolio that shows range - illustration, collage or mixed media, an infographic, and an interactive or motion piece if you have one."
+IN_SCAM_05,1,0,India,india_upfront_fee,https://www.consumercomplaints.in/complaints/infocon-c105789.html,2026-12-06,"INFOCON
+(GOVT REGN NO:2007/355/CBE/TN/INDIA)
+NO-527, IIND FLOOR, FATHIMA MANZIL,
+DR.NANAJAPPA ROAD, GANDHIPURAM,
+COIMBATORE-641018.TAMILNADU.INDIA.MAIL ID: [protected]@gmail.com
+PHONE:[protected], 4377197.CELL:[protected],[protected]
+
+SELECTION PROCESS:
+WORKING HOURS: 9.00 AM TO 6.00PM (MONDAY TO SATURDAY)
+FOR ENQUIRIES ANY TIME YOU CONATCT
+NAME TO BE WRITTEN WITH QUALIFICATION:
+SEND THIS FORM WITH THE NECESSARY PARTICULARS WE ASKED OR IF YOU ARE COMING DIRECTLY BRING THIS COPY OF THE SELECTION ORDER.
+SENDING DATE:[protected]
+(IF NOT POSSIBLE ON THIS DATE CONTACT OUR HR MANAGER MOBILE NO[protected]
+
+Dear candidate
+
+With reference to your mail we received here by we are forwarding the detailed process for joining in the company for the posts of
+Production/Qc/Maintanence/Errection/Design/Embedded systems design engr/Electrical and Electronics service engr/VLSI/VLAN/R & D engr/Electrical Maintanence/Electronics servicing/ electrical CAD/ CAM/MECH CI CADDD/CAM in the industry.
+
+SALARY: BEST IN THE INDUSTRY(NOT CONSTRAINT FOR THE RIGHT CANDIDATE).(FOR FRESHERS STIPEND NEGOTIABLE)
+QUALIFICATION:ALL BE’S, B.TECH’S, ME, M.TECH, ANY GRADUATE(UG OR PG)
+DIPLOMA’S(ALL), ITI’S(ALL TRADES) .(WILLING TO WORK IN ENGINEERING FIELD)
+
+FOR JOINING THE FOLLOWING DOCUMENTS ARE TO BE PRODUCED AT OUR OFFICE ON THE SPECIFIED DATE OR OTHERWISE SEND THE FOLLOWING PARTICULARS IMMEDIATELY :
+1. Educational certificates Xerox copies 1 set(MARK SHEETS, TC, CCC ANY ONE)
+2. PASSPORT SIZE PHOTO -1 COPY
+3. ID PROOF XEROX ANY ONE(COLLGE ID/VOTERS ID/PAN CARD/RATION CARD )
+4. REGISTERATION CHARGE RS: 450/- (FOUR HUNDRED AND FIFTY RUPEES ONLY)
+THE AMOUNT WILL BE ACCEPTED THROUGH (DD / MO / CASH )
+
+DD HEADING:INFOCON (PAYABLE AT COIMBATORE)
+MO ADDRESS: NO527, II ND FLOOR, FATHIMA MANZIL, DR.NANAJAPPAROAD, GANDHIPURAM, COIMBATORE-641012.
+
+JOB IS READY CONTACT AND SEND IMMEDIATELY THE PARTICULARS.
+IF YOU ARE UNABLE TO APPEAR ON THE SPECIFIED DATE SEND ALL THE PARTICULARS TO OUR ADDRESS THEN WE WILL SEND THE JOB FORWARDING ORDER TO YOUR DESIRED WORKING PLACE AND THEN YOU CAN JOIN IN THE COMPANY WITHOUT ANY DELAY.ANY MORE ENQUIRI4ES CONATCT HR MANAGER AND GET THE DETAILS.
+
+INFOCON HR MANAGER
+[protected]
+INFOCON
+NO-527, IIND FLOOR, DR.NANJAPPA ROAD, GANDHIPUARM, COIMBATORE-641018.
+MB :,[protected],[protected]PH[protected], 2230784.
+Mail id: [protected]@gmail.com"
+IN_LEGIT_06,0,0,India,india_enterprise_legit,https://job-boards.greenhouse.io/cloudflare/jobs/8436642?gh_jid=8436642,2026-12-06,"Procurement Sourcing Specialist
+In-Office
+
+Available Locations: Bengaluru (2 Days WFO)
+
+Title - Procurement Sourcing Specialist
+
+About the Role:-
+
+What You Will Do
+
+The Procurement Sourcing Specialist builds strong relationships with internal and external partners to develop and execute sourcing plans that deliver value and create measurable, meaningful impact on Cloudflare’s success. Your mission will be to manage engagements across global business functions and procurement spend categories to enable Procurement to continuously improve end to end cycle times, build an AI forward processing flow and deliver business value with scale and agility.
+
+To be successful in this role you will demonstrate strong project management, procurement systems proficiency, contracting, negotiation, AI proficiency, and communication skills. You will need to have a high level of customer focus and business judgment. You will have a demonstrated track record managing indirect procurement, developing optimized process flows, superior data analysis and presentation skills. This role involves visibility and will interact with managers across the company and with strategic suppliers across spend categories, including Technology, Marketing, Professional Services, Facilities, HR, Legal, Finance, Contingent Labor, and Consulting Services. The ideal candidate for this role has a history of solving complex problems, developing and building new solutions, and delivering results. The ability to influence stakeholders and to effectively communicate in order to earn a role as a trusted advisor is essential to the role. The Procurement Sourcing Analyst will :
+
+Own all aspects of strategic sourcing and category management, including stakeholder management, sourcing, contract negotiations, category strategy, spend analysis/market intelligence, and supplier management across assigned spend categories.
+
+Develop and manage stakeholder relationships and influence stakeholders to align with industry best practices in support of applicable Cloudflare strategies.
+
+Build a strong understanding of strategic business direction, requirements, and priorities across suppliers and spend categories. Earn trust as a business advisor.
+
+Develop, document, and execute global category strategies in collaboration with stakeholders to achieve functional and organizational objectives.
+
+Develop AI tools to support day to day processes and improve productivity
+
+Conduct analysis of spend and market data, and conduct benchmarking to understand key drivers, identify top opportunities, and formulate strategies and negotiation plans that deliver value.
+
+Lead sourcing events from start to finish, driving alignment across teams. Formulate and recommend sourcing decisions to leadership.
+
+Craft negotiation strategies and drive the negotiation of agreements in collaboration with Business stakeholders, Legal, Risk Management, Data Privacy, Information Security, and external suppliers/partners.
+
+Initiate and lead projects to improve sourcing and procurement processes and our ability to serve our internal clients.
+
+What Makes You a Qualified Candidate
+
+Bachelor’s Degree and 6+ years of relevant strategic sourcing experience in a procurement function developing category plans and sourcing in one or more of the following categories: Technology (hardware, software, engineering services, data center, infrastructure or other technology experience) and/or Corporate Services (HR, Contingent Labor, Consulting, Facilities, and Marketing)
+
+Track record leading negotiations with strategic suppliers across spend categories, with the ability to lead cross functional negotiation teams and ensure alignment at all levels.
+
+Proven contracting expertise; the ability to dig deep into contract details, collaborate with internal teams to understand business requirements, draft contractual terms, formulate strategy, and execute contract negotiations to achieve best possible outcomes while maintaining successful business relationships.
+
+Ability to identify potential risks and liabilities in contracts as they relate to policies and business objectives, and proactively develop solutions on contractual terms in collaboration with Legal, Risk, Data Privacy, Information Security, and business stakeholders.
+
+Experience drafting, editing, and negotiating all agreement types, including Master Agreements, SOW’s, Addenda, Change Orders, Sales Orders, and Technology agreements (SaaS, End User License, Subscription, Cloud Services, Managed Services, Support Agreements, etc. )
+
+What You'll Bring
+
+Ability to prepare Executive Summaries of agreements which include business context, key terms, benefits, cost analysis, risks, and mitigations.
+
+Expert communicator – ability to present complex topics in an effective and concise manner to influence across all levels internally and externally.
+
+Expert analytical and problem-solving skills – ability to analyze complex issues and industry information, identify risks/opportunities, develop options, and present effective solutions to stakeholders.
+
+Partnering skills – proven ability to build and maintain strong relationships with internal teams and external partners; be viewed as a sourcing expert and trusted business advisor.
+
+Strong understanding of the value drivers and cost levers associated with assigned spend categories.
+
+Project Management skills - a structured and programmatic approach to delivering value to the business. Ability to manage multiple projects at once, while keeping stakeholders informed and aligned through effective communications and formal project updates.
+
+Adaptability – ability to thrive in a high volume, fast paced environment and work on multiple initiatives at the same time, adapting to changing priorities and requirements.
+
+Proficiency in Google Presentations, Sheets, and utilization of internal and external data sources.
+
+Proficiency with Procurement Processes and using AI for process optimization"
+IN_SCAM_06,1,0,India,india_fake_offer_letter,https://www.consumercomplaints.in/tata-consultancy-services-fake-job-offer-c1556514,2026-12-06,"Dear, Applicant
+Your Enrollment number is: - TCS –1486 Your Interview batch is:- 1 st round of 1st batch
+You will be happy to kn ow that after view ing of your resume the recruiting board members are too impressed with your Profile and we are pleasure to info rm you that you are selected according to your profile in which project you have Worked and on the basis Of your educational records. Hence they selected you for this great interview round. Therefore We are referring you your Interview Letter against our Online or Offline A dvertisements. Tata Consultancy Services is The team of more than 50000 TCS-Sites Sprea d across multiple locations around the globe.
+
+Note: - We are Proud to info rm you that you are selected For an Interview in Tata Consultancy Services. Through our Annual Direct online selection. Under these Tata Consultancy Services Rules and Regulations.
+
+Salary and Benefits
+As an Assistant Manager in our India based company, your starting salary will be (Rs. 56, 400/- To Rs. 1, 87000) per month and for Abroad based job and the other positions the salary will be discl osed after completing of your Interview.
+
+Interview Details
+Your interview will be held at company office - 4, Sansad Marg, Hanuman Road Area, Connaught Place, Near RBI Building, New Delhi, Delhi 110001 INDIA Fax: +[protected]
+( DATE ) 10th, 11th & 12th May 2017 ( TIME ) 10:00 AM TO 2:00 PM.
+
+If you are going to get employment in our respective departments then follow the company’s Mandatory rules and Regulations: -You have to Cre dited a refundable interview processing & maintenance & Courier & Accommodation & Assurance charges Rs. Eight Thousand Rupees ( 8, 000/-) only by ( Ca sh ) down Payment on[protected] before 04:00 PM in to ( Canara Bank, Syndicate Bank ) The Authorized Government Nationalized Bank and in the name of account’s manager on behalf Of Tata Consultancy Services And to collect the bank account details just contact to your recruiting manager---- Dr. Sanjeev Khanna.
+
+Note: - The amount paid by the candidate is totally refundable amount and this is compulsory due to company process. Your amount will be refunded to you on the same date of your interview in ca sh mode only and for this you have to show The copy of your bank deposit slip to your Account manager on the date of your interview to take your amount back.
+
+Tata Consultancy Services
+CIN - L22210MH1995PLC084781
+4, Sansad Marg, Hanuman Road Area, Connaught Place
+Near RBI Building, New Delhi, Delhi 110001 Fax: +[protected]
+Recruiting Manager - Dr. Sanjeev Khanna (+[protected]"
+IN_LEGIT_07,0,1,India,india_startup_legit,https://news.ycombinator.com/item?id=50769237,2026-12-06,"DocsDocs Technologies | Software Engineer (AI / Automation) | REMOTE (US or India) | Full-time | US: $20/hr + equity; India: USD 1,500/month | https://docs-docs.com
+We build software that does US dental insurance work: eligibility checks, claims and payment posting. Small US team; you work directly with the founders every day, on calls, and ship across the whole product.
+The work:
+- Build and fix features across the stack (TypeScript, Node, PostgreSQL), using AI coding tools daily.
+- Automate insurance work billers do by hand today, and check the result is right.
+- Talk through problems with the founders and say plainly what is done and what is not.
+What matters most: clear, fluent spoken English for daily calls with a US team, and the habit of explaining your thinking out loud. US dental billing (claims, EOBs, ERAs, payment posting) or RPA/browser automation experience is a plus, not required.
+Apply: email careers@docs-docs.com with your resume and where you're based."
+IN_SCAM_07,1,0,India,india_fake_offer_letter,https://www.consumercomplaints.in/airports-authority-of-india-fraud-airport-jobs-took-money-for-job-c2669347,2026-12-06,"To, [REDACTED]
+
+Training details –
+Batch no. Reference no.
+Trainee name job profile joining date shift timing reporting time trainer location
+Training duration salary package job role company name
+Airport name
+Ind0072020 ind49574513
+[REDACTED] accountant
+27th july 2020 10:00 am - 6:00 pm 09:45 am
+Giridhar krishnan hyderabad
+90 days
+28, 500/- accountant indigo
+Rajiv gandhi international airport
+
+We are glad to inform you that your training batch for accountant is going to be scheduled from 27th july 2020 to 27th october 2020.
+
+Accountant job duties :-
+Accuracy, recording, analysis and presentation of a business, organization or company's financial operations.in a smaller business, an accountant's role may consist of primarily financial data collection, entry and report generation..
+An accountant performs financial functions related to the collection,.
+
+Note – visit for your training with your employee id card which is issued by indigo airlines. Date - 17th july 2020
+General manager - mr. K. Nagaraj
+Employee signature with date"
+IN_LEGIT_08,0,1,India,india_startup_legit,https://news.ycombinator.com/item?id=50723810,2026-12-06,"Microcom | Generative AI Engineer – LLM, RAG, Python | REMOTE (India) | Full-time | ₹12–22 LPA
+MICROCOM Group (Montreal, founded 1992; IT infrastructure, cybersecurity, business applications) is building an AI-driven management system for SMEs. A beta is in production: AI agents write, test and ship much of the code under our team's supervision.
+You'll own a section of the system as its product owner: find out why an AI agent gets stuck and fix it for good (prompts, tools, guardrails, retrieval), grow our knowledge base (embeddings, hybrid search, PostgreSQL + pgvector), build test benches, track AI cost.
+3+ years, strong Python and SQL, LLM integration through APIs, RAG built end to end, fluent English. Full-time, 40 h/week, daytime in India (9 AM–6 PM IST), team rotation including weekends, plus a weekly Tuesday evening shift for our live team meeting with Montreal (30% night premium). Reliable internet with a backup (4G/5G) and a UPS required.
+Apply: send your CV (and GitHub/portfolio) to careers@microcom.ca, quoting A01-IN. Immediate joiners welcome."
+IN_SCAM_08,1,0,India,india_free_email_impersonation,https://www.consumercomplaints.in/complaints/tcs-fake-offer-letter-c310292.html,2026-12-06,"TCS Groups has been selected your Resume. Send new Resume this Email Sand this id: - appointment.[protected]@gmail.com No [protected].
+
+Dear Applicant,
+
+Ref: “TCS Software Services.
+
+It is our good pleasure to inform you that your Resume has been selected for our new plant. The Company selected 32 candidates list for IT, Administration and Production Departments, as well as Company offered you to join as an Executive/Manager post in respective department. You are selected according to your resume in which Project you have worked on according to that you have been selected in Company. The Company is dealing in Electronics manufacturing business in India The Company is recruiting the candidates for new plants in NEW DELHI,PUNE,MUMBAI AND GURGAON.
+
+Your interview will held at Company Corporate office on –10th January 2010 at 11.30 in Gurgaon.
+
+You will be pleased to know that Company has advise you in the selection panel that your Application can be progress to final stage. You will come to Company corporate office in Hyderabad. Your offer latter with Air Ticket will be send to you by courier before date of interview. The Company can be offer you as salary with benefits for this post 28,000/- to 1,20,000/- P.M. + (HRA + D.A + Conveyance and other Company benefits. The designation and Job Location will be fix by Company HRD. At time of final process. You have to come with photo-copies of all required documents.
+
+REQUIRED DOCUMENTS BY THE COMPANY HRD.
+1) Photo-copies of Qualification Documents.
+2) Photo-copies of Experience Certificates (If any)
+3) Photo-copies of Address Proof
+4) Two Passport Size Photograph
+
+You have to deposit the (Cash) as an initial amount in favor of Company HRD. Department. for Rs. 6,800/- through any [HDFC BANK] Branch from your Home City to Company Senior HRD. Account NO [protected] - Name of -. Krishna Kethan. This is refundable interview security. Your offer latter with Air tickets will be send to your Home Address by courier after receiving the confirmation of interview security deposited in HDFC BANK. Company will pay all the expenditure to you at the time of face-to-face meeting with you in Company. The Job profile, salary offer, and date -time of interview will be mention in your offer latter. Your offer latter will dispatch very shortly after receiving your confirmation of cash deposited in HDFC BANK. We wish you the best of luck for the subsequent and remaining stage.
+
+The last date of security deposited in bank - 05/01/2010
+
+You have to give the information after deposited the security money in bank to Company HRD – direct recruitment email ID: -tcs.[protected]@dr.com
+Your Latter with supporting documents will be dispatch same time by courier to your postal address after recd. Your security deposited confirmation in bank. The interview process and arrangement expenditure will be pay by Company. Lodging, traveling and local conveyance actual will be paid by Company as per bills. The candidate has to deposit the initial refundable security as mentioned by HRD. If the candidate wants to come with his parents or friends, the Company will arrange all facilities only for female candidate."
+IN_LEGIT_09,0,1,India,india_startup_legit,https://interviewsparrow.ai/careers/staff-software-engineer?utm_source=hackernews&utm_medium=job,2026-12-06,"InterviewSparrow
+Careers
+Staff Software Engineer (MERN + LangChain)
+Remote, India
+Full-time
+₹45-65 LPA
+We built an AI that runs the first round of a job interview out loud. It asks the questions, listens, follows up on what the candidate actually said, and shows the evidence behind every score.
+InterviewSparrow builds each interview from the candidate's resume and the job description. The candidate speaks, not types, and shares their screen for the part where they show their work. About three minutes after the call ends, the report is ready: a verdict, seven scored dimensions, and under every score the exact sentence the candidate said. Candidates use it to practice. Hiring teams use the same interview as their AI first round.
+The product is live. We're hiring a Staff Software Engineer to lead the engineering team that takes it further.
+What you'll do
+Lead a team of 3 engineers. Set the technical direction, review code, unblock people and help them grow.
+Own the architecture across the stack: React on the front end, Node and Express services, MongoDB.
+Build the LLM layer with LangChain: interview flow, follow-up questions, scoring against rubrics, pulling evidence from transcripts, and the evals that keep all of it honest.
+Keep live voice sessions fast and stable, and get every report out on time.
+Decide what to build next with the product side, and say no when something isn't worth it.
+What you bring
+You have built and run production apps on MongoDB, Express, React and Node.
+You have shipped LLM features to real users with LangChain or LangGraph, and you know where prompts break.
+You have led or mentored engineers, and you still write code most days.
+You make trade-off calls and explain them in plain words.
+Nice to have: real-time audio or WebSockets, evals for LLM output, AWS.
+There's no years-of-experience bar. We care about what you've built and who you've led, not how long it took.
+What you'll get
+₹45-65 LPA.
+Fully remote, anywhere in India.
+A live AI product, and a small team where your decisions ship the same week.
+Real ownership of how the engineering team works.
+How to apply
+Before you apply, get to know InterviewSparrow. It is an AI interviewer: it runs a spoken interview built from a resume and a job description, follows up on what the candidate actually says, and writes a report where every score quotes the sentence behind it. Read the sample report at interviewsparrow.ai/sample-report, or try a practice interview yourself at interviewsparrow.ai. The application asks you to say in one sentence what we do, and our first round is an InterviewSparrow interview.
+Apply with the short form: about five minutes, with your resume as a PDF.
+Shortlisted candidates take a 30-minute InterviewSparrow interview as their first round, at no cost to them.
+Also hiring: Senior Software Engineer (MERN + LangChain), Software Developer (MERN)
+InterviewSparrow is a product of Globebots IT Solutions Private Limited (CIN U62099UP2023PTC179591)."
+IN_SCAM_09,1,0,India,india_free_email_impersonation,https://www.consumercomplaints.in/videocon-industries-b100574/page/211#get-cl408930,2026-12-06,"Dear Applicant,
+
+Ref: “VIDEOCON” Direct Recruitments offer.
+
+It is our good pleasure to inform you that your Resume has been selected for our new plant. The Company selected 62 candidates list for IT, Administration and Production Departments,
+
+as well as Company offered you to join as an Executive/Manager post in respective department. You are selected according to your resume in which Project you have worked on according to that you have been selected in Company. The Company is dealing in Electronics manufacturing business in India The Company is recruiting the candidates for new plants in Delhi, Bangalore and Pune.
+
+Your interview will held at Company Corporate office on – July 13th 2010 at 11.30
+
+You will be pleased to know that Company has advise you in the selection panel that your Application can be progress to final stage. You will come to Company corporate office in Delhi.
+
+Your offer letter with Air Ticket will be send to you by courier before date of interview. The Company can be offer you as salary with benefits for this post 40, 000/- to 2, 00, 000/- P.M. + (HRA + D.A + Conveyance and other Company benefits. The designation and Job Location will be fix by Company HRD. At time of final process. You have to come with photo-copies of all required documents.
+
+REQUIRED DOCUMENTS BY THE COMPANY HRD.
+1) Photo-copies of Qualification Documents.
+2) Photo-copies of Experience Certificates (If any)
+3) Photo-copies of Address Proof
+4) Two Passport Size Photograph
+
+You have to deposit the (Cash) as an initial amount in favor of Company HRD. Department. for Rs. 7,500/- through any [STATE BANK OF INDIA]Branch from your Home City to Company Senior HRD. Account NO, which well be send to you upon your response.
+
+This is refundable interview security deposit. Your offer letter with Air tickets will be send to your Home Address by courier after receiving the confirmation of interview security deposited in STATE BANKOF INDIA . Company will pay all the expenditure to you at the time of face-to-face meeting with you in Company. The Job profile, salary offer, and date -time of interview will be mention in your offer letter. Your offer letter will dispatch very shortly after receiving your confirmation of cash deposited in STATE BANK OF INDIA.
+
+We wish you the best of luck for the subsequent and remaining stage.
+
+The last date of security deposited in bank - 10/07/2010
+
+You have to give the information after deposited the security money in bank to Company HRD – direct recruitment email ID: - [protected]@live.com
+
+Thanks
+MR MD KALAM SARFARAZ(Executive - HRD)
+Videocon Electronics India Ltd.
+H.O. - 174, Vediocon House,
+G.K. Part – 1, Greater Kailash,
+Contact EMAIL  :[protected]@live.com"
+IN_LEGIT_10,0,1,India,india_startup_legit,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer,2026-12-06,"Adalat AI
+AI OS transforming courts, accelerating justice
+Full Stack Engineer
+₹3M - ₹5M INR•IN / Remote (IN)
+Job type
+Full-time
+Role
+Engineering, Full stack
+Experience
+6+ years
+Visa
+US citizen/visa only
+
+About the Company
+
+Adalat AI is building an end-to-end justice tech stack that automates manual and clerical pain points in courtrooms, giving judges back time to focus on what matters most: decision-making and delivering justice. Our solutions — from AI-powered transcription in Indian languages to case-flow management and document navigation — are now deployed across 11 states, covering 23% of India's judiciary. Backed by leading technology companies and funders, incubated at MIT and Oxford, and now part of YCombinator, Adalat AI is working to eliminate judicial delays and expand access to timely justice. Founded by a team with backgrounds in law, technology, and economics from Harvard, Oxford, MIT, and IIIT Hyderabad, we are scaling rapidly across India and the Global South.
+
+Role Overview
+
+We're hiring a Full stack Developer to own and deliver end-to-end features for our courtroom transcription platform. You'll be working across the stack on real-time audio playback, backend services, database design, to deliver beautiful UX for busy judges. You'll also help shape our design system and collaborate with a small team of elite builders shipping impactful features fast.
+
+Key Responsibilities
+
+Build and maintain production-grade frontends using Next.js, TypeScript, and TailwindCSS.
+
+Work with backend services written in Go and databases in Postgres.
+
+Collaborate closely with design and legal teams to ship end-to-end features.
+
+Take ownership of full features — from database schema design to React components.
+
+Uphold high standards with extensive unit tests, linters and end-to-end tests in both frontend and backend.
+
+Proactively suggest and prototype new ideas to improve the product.
+
+Qualifications
+
+Minimum 5 years of experience working on production JavaScript/TypeScript codebases.
+
+Proven experience shipping complex UIs and building reusable React components.
+
+Familiarity with Go backend services and Postgres database design.
+
+Strong focus on reducing user pain and improving speed and accessibility.
+
+Bonus: Experience working with audio APIs and GraphQL.
+
+What You Will Achieve in a Year
+
+Developed expertise in audio processing and playback on the web.
+
+Helped build a design system that's accessible and loved by real-world users.
+
+Contributed meaningfully to improving access to justice at scale.
+
+Join Our Team
+
+If you're driven by meaningful work and want to build technology that changes how justice is delivered — we'd love to hear from you. Apply now and be part of a team that ships fast, thinks deeply, and works on problems that matter.
+
+About the interview
+We keep our process straightforward and transparent. Here's what to expect:
+
+R1 — Founder Chat (30 minutes)
+An introduction to Adalat AI — our mission, the problem we're solving, and an initial conversation around role fit.
+
+R2 — Technical Round (60 minutes)
+A coding session on a pre-shared codebase. You'll have time to review it beforehand so you can hit the ground running.
+
+R3 — Background Deep-Dive (60 minutes)
+A focused discussion on your background — the problems you've worked on, what you've built, and how your experience connects to what we're doing at Adalat AI.
+
+R4 — Offer
+If it's a great match on both sides, we'll move forward with an offer.
+
+About Adalat AI
+Founded:2023
+Batch:F26
+Team Size:80
+Status:Active
+Location:Bengaluru, India
+Founders
+Arghya Bhattacharya (CTO)
+Utkarsh Saxena (CEO)"
+IN_SCAM_10,1,0,India,india_free_email_impersonation,https://www.consumercomplaints.in/hilton-liverpool-city-centre-hotel-job-offer-for-the-post-of-business-manager-c1794369,2026-12-06,"Hilton liverpool city centre hotel
+Address: 3 thomas steers way liverpool,
+L1 8lw united kingdom.
+[protected]@outlook.in
+
+We are pleased to inform you that the owner of (Hilton hotels & resorts u. K) wishes to fill up some of its vacant positions here in u. K. We are urgently employing new workers who will function in our new branch here in liverpool.
+
+Note: eligible applicator must have valid international passport, minimum of high school certificate holder, age limit 19 years and above. Kindly send in your current cv/resume and application letter in micro soft format stating the particular position where you will like to take up in hilton hotels & resorts u. K. Basic monthly salary will start from (5, 000 to 30, 000 pounds) based on degree. You are required to forward your resume to the detail below if you are interested to work here in our hotel.
+
+To apply for any of the job position above, you will be requested to forward us your resume and scan copy of your international passport to the management before we can be able to offer you a suitable post here in uk.
+
+Reply -
+[protected]@outlook.in
+Regards,
+Mr. Stephen james
+Recruitment section, london uk.
+Hilton hotels & resorts u. K.
+
+Dear candidate, ([REDACTED]).
+Your name has been shortlisted/chosen among the lucky candidates who successfully pass hilton hotels & resorts interview, we appreciate your interest and willingness to work in our facility located here in london. We have gone through your profile and qualifications, with reference to online/email interview you had with us, we are pleased to offer you employment in our reputed organization as (Business manager at the salary of 7, 100 pounds per month) based on your educational background and work experience.
+
+In this mail there is an attached document called the membership form which you have to print out fill and return it back to us immediately for other official endorsement. Remember that you have only few weeks of enrollment in (Hilton hotels & resorts u. K) with all the legal formalities being completed including the visa/resident permit and ticket processing period.
+
+However, after receiving this membership form duly fill by you, we shall contact you for appointment/offer letter, added the directions on how to obtain your visa from the united kingdom officer whom will be processing your working visa documents.
+
+With warm regards,
+Mr. Stephen james
+Tel: [protected] [protected]
+Human resources department
+Hilton hotels & resorts u. K."
+IN_LEGIT_11,0,0,India,india_startup_legit,https://www.ycombinator.com/companies/xpay/jobs/B5hAmRi-founding-sales-lead,2026-12-06,"xPay
+International Billing Ops, Sales Tax and Payments for SaaS businesses
+Founding Sales lead
+₹25 - ₹35 INR•Bengaluru, KA, IN / Bengaluru, Karnataka, IN
+Job type
+Full-time
+Role
+Sales
+Experience
+3+ years
+Visa
+US citizenship/visa not required
+Rakshit Bansal
+Founder
+
+About Us
+
+xPay is a Y Combinator backed international payments company building an international payment gateway focused on cross-border payments — making it dramatically easier for businesses to move money across borders. Our customers are B2B SaaS companies who need fast, reliable, and cost-effective payment infrastructure to serve global users.These businesses are increasingly moving their international volumes from billion dollar companies to xPay as we expand our footprint across 180+ countries and support 25+ currencies. Since January 2025, we have grown 73× and now process over 1 million transactions every month.
+
+Cross-border payments is a $200 trillion market. Our top customers — including Publicly Listed, Series D and Series E companies across various sectors like EdTech and Travelling — processing millions through us every month.
+
+The Role
+
+As our Founding Sales Lead, you'll work alongside the founders and the existing sales team to close enterprise and mid-market deals. You'll have meaningful influence over how we go to market, pricing, ICP, playbooks, and the way we sell into complex, technical accounts.
+
+We're an early-stage team, growing quickly, and looking for the person who will own and shape how we sell.
+
+What you'll do
+
+Own the full sales cycle. Enterprise and mid-market B2B SaaS customers. Prospecting to close.
+
+Run discovery like a consultant. Map each customer's cross-border payment flows — costs, failure rates, operational drag — and tie our product to outcomes their leadership cares about.
+
+Lead negotiations and stakeholder management. Own pricing, commercial terms, contracts, procurement, and legal. Close deals customers feel good about.
+
+Be the customer's voice inside the company. Bring structured feedback to product and engineering. Shape what we build next.
+
+What we're looking for
+
+4–6 years in B2B sales. Real enterprise and mid-market closing experience. Not SMB transactional.
+
+Early-stage experience. Founding team, or one of the first ~5 on a sales team. You've sold without a finished playbook.
+
+Strong product and technical instincts. You learn technical products fast. You hold your own with technical buyers.
+
+Bonus: fintech, payments, or infra sales. B2B SaaS network.
+
+Why this role is interesting
+
+One of fintech's largest, most underserved categories. Real, painful problems.
+
+Direct access to founders. Real influence on product. Clear path to build and lead the sales team.
+
+Meaningful equity. Founding team member — we treat the role that way.
+
+About the interview
+https://www.xpaycheckout.com/careers/founding-sales-lead
+About xPay
+xPay (YC W24) is an Indian payment processor that helps internet-based Indian companies accept payments from 110+ countries and 100+ currencies. We power large companies ranging all the way from Series B startups to public companies, having replaced incumbents at each of these. We currently have the highest success rates in international payments among Indian PGs.
+Founded:2024
+Batch:W24
+Team Size:3
+Status:Active
+Location:Bengaluru, India
+Founders
+Rakshit Bansal (Founder)
+Aniket Gupta (CEO)"
+IN_SCAM_11,1,0,India,india_lookalike_domain,https://www.consumercomplaints.in/wipro-fake-offer-letter-c2029017,2026-12-06,"Dear candidate,
+
+Your resume is short-listed according to your qualification in wipro technologies. Company required urgent staff for administration, hr and it (Software & developer) as executives and managers posts. You got the information by e-mail, so you are already eligible candidate in qualification base.
+
+The company is recruiting the candidates in various cities. Your interview process will be held at the company office in 16th to 20th july 2018 at 10.30 am to 5:30 p. M (Any one date company have allot in the gate pass). You have to come for joining with all required documents by company hrd. You can choose any one preferred interview location in the application form according to link.
+
+Note:- company allots your appointment letter after clear the interview rounds. If any case you are not clear the interview rounds, then you can submit the two year bond and join directly, as per fresher employment guarantee program 2018 to 2020.
+
+Fresher employment guarantee program 2018 to 2020
+First six month your training period, company provide your accommodation, conveyance and salary up to rs. 18k / month. After complete the training company offered best salary (Ctc) to the all selected candidates for various different posts – 28, 580/- to 54, 320/- p. M. + (Hra + d. A + conveyance and other company benefits)
+
+Payment process:
+You have to deposit as an initial per person amount in favor of company name to collect your payment department for inr 4500 + inr 225 (5 % gst) inr 4725/- (Four thousand seven hundred twenty five rupees) in wipro technologies limited. Just to prove that you will be coming for the interview because company completed your paper work before date of interview.
+After making the payment please send your snapshot [protected]@wiproltd.in.
+
+Refund condition
+At the time of interview you are selected or not in both of conditions, your amount is refundable.
+
+Account details:-
+Beneficiary name: wipro limited
+Account number: [protected]
+Ifsc code: sbin0051188
+Bank name: state bank of india
+Gst – 5 % | not refundable
+Cash | d. D & check is not accepted in wipro limited
+Only – deposit online (Neft | imps)
+
+The last date for apply in the application form is 14th of july 2018.
+
+After complete the process asap, company dispatch your offer letter & gate pass by mail. Without gate pass you are not participate the interview rounds. One family person is compulsory at the time of interview. The company will reimburse your expenses incurred by you for this meeting. As per our guidelines, you will be entitled to 2nd class a. C. Of train tickets & economy class air tickets. The company is providing you a two way ticket, accommodation and feeding during the period of the interview.
+
+Wish you the best of luck
+For any hr related queries, please contact:
+Wipro limited hrd department
+Mr. Himanshu reddy | recruitment relation
+Number : +91 [protected]
+Monday - saturday timings : 10.30 am – 05.30 pm ist
+203/1, manikonda village, gatchibowli sez hyderabad - 500032"
+IN_LEGIT_12,0,0,India,india_nontech_or_public_legit,https://odaa.iisc.ac.in/jobs-at-odaa/,2026-12-06,"Job Advertisement · Indian Institute of Science, Bengaluru
+
+Office of Development and Alumni Affairs
+
+Officer and Executive positions · Applications close 31 December 2026
+
+development.odaa@iisc.ac.in
++91 80 2293 3590/3591
+
+The Office of Development and Alumni Affairs (ODAA) is the single point of contact at the Indian Institute of Science (IISc) for alumni, corporates and philanthropists seeking to support the Institute's academic, research and institutional priorities. Annual funds inflow in the recent years is around Rs 250 Crores. ODAA is looking for proactive, self-driven professionals who can take end-to-end ownership of their assigned functional areas at the Officer Level (who will be leading at least a vertical) and at the Executive level (who will be supporting at least one of the verticals), in addition to common collaborative tasks applicable to all employees at ODAA.
+
+The expectation is to deliver measurable outcomes, take initiative and ensure accountability for assigned responsibilities across functional areas described below. These roles require individuals who can independently identify opportunities and challenges, develop strategies, design solutions, drive implementation, evaluate outcomes and continuously improve processes.
+
+Key Dates
+
+Application Deadline 31 December 2026
+Interviews January 2027
+Latest Date of Joining 15 April 2027
+
+Apply Now → forms.gle/QJcghLtVcsm9FDhz5
+
+Functional Areas and Responsibilities
+
+1 Data & Analytics
+Take ownership of developing and strengthening ODAA's data management and analytics function.
+Develop strategies and systems for building, maintaining and improving alumni, donor and institutional databases.
+Drive CRM adoption, database management and integration of relevant digital platforms.
+Develop dashboards, analytical reports and insights to support fundraising, donor engagement and institutional decision-making.
+Identify opportunities to leverage AI, automation and emerging technologies to improve ODAA's efficiency and effectiveness within the boundaries of the IISc ecosystem.
+Regularly review data quality, systems and outputs and implement improvements.
+Ensure smooth functioning of ODAA's existing digital infrastructure.
+
+2 Communication & Outreach
+Develop and drive ODAA's overall communication and engagement strategy.
+Identify opportunities to strengthen ODAA's visibility, outreach and engagement with alumni, donors and other stakeholders.
+Conceptualise and develop compelling communication material, fundraising pitches, proposals and impact reports.
+Build and manage effective communication channels across digital, social media and other platforms.
+Develop a regular pipeline of impactful stories highlighting IISc's work and donor contributions.
+Monitor the effectiveness of communication efforts and continuously refine content, channels and engagement strategies.
+Conceptualise, plan and drive end-to-end execution of ODAA events as required.
+
+3 Fundraising & Partnerships
+Develop and drive strategies to identify, engage and cultivate new donors, including philanthropists, CSR organisations, foundations and IISc alumni.
+Proactively identify funding opportunities, build a pipeline of prospective donors and independently pursue leads.
+Develop fundraising proposals and align donor interests with IISc's academic, research and institutional priorities.
+Take end-to-end ownership of converted donor relationships.
+Work towards achieving annual fundraising targets and regularly review progress against defined goals.
+Domestic travel required.
+
+4 Operations & Execution
+Take ownership of overseeing and ensuring ODAA's operational systems, processes and administration are run smoothly and efficiently.
+Design, establish and continuously improve all ODAA workflows and SOPs.
+Track all ODAA projects, ensuring timely execution, fund utilisation, reporting and compliance.
+Proactively identify operational bottlenecks and develop solutions to improve efficiency and accountability.
+Drive coordination across within ODAA and IISc departments, administrative offices, donors and partner organisations to ensure timely delivery of commitments.
+Establish appropriate monitoring and review mechanisms to track progress and outcomes.
+Other tasks at ODAA as assigned by the Chair.
+
+Positions
+
+Officer Level
+Qualifications: Postgraduate degree (including a two-year MBA/PGDM) with an undergraduate degree in Science/Engineering from a reputed institution/university.
+Experience: Minimum 5 years in academic or corporate organisations, preferably in corporate relations, institutional partnerships, fundraising, business development, strategy, planning or marketing.
+Age Limit: 50 years
+Remuneration: ₹80,000 onwards + HRA
+
+Executive Level
+Qualifications: Postgraduate degree (including a two-year MBA/PGDM) with an undergraduate degree in Science/Engineering from a reputed institution/university.
+Experience: Minimum 3 years in academic or corporate organisations, preferably in alumni relations, corporate relations, business development, communications, data management or project administration.
+Age Limit: 40 years
+Remuneration: ₹61,000 + HRA
+
+Additional / Desirable Requirements (All Roles)
+Experience in data management, analytics, CRM administration and database management.
+Experience in CSR, corporate partnerships, fundraising, donor relations or institutional development.
+Proficiency in MS Excel, Power BI/Tableau, CRM and project management tools; Familiarity with digital platforms and AI tools.
+Excellent written and verbal communication, presentation and interpersonal skills.
+Strong organisational, networking and stakeholder management skills and independently drive end-to-end execution.
+Ability to manage multiple priorities, set clear plans, timelines, targets and work independently.
+Experience in proposal development, project management, reporting and event coordination.
+Candidates from industry should preferably have experience engaging with corporate stakeholders, including international clients. Candidates from academia should preferably have experience in alumni relations or institutional partnerships at a reputed university or institute.
+Candidate must take end-to-end ownership of assigned responsibilities and deliverables, and associate with internal and external teams for smooth functioning.
+
+Common Terms and Conditions
+These are full-time, temporary and contractual positions.
+The initial contract period is one year and may be renewed depending on IISc's requirements.
+Either party may terminate the contract with one month's notice.
+Benefits available to permanent employees of the Institute will not be applicable to these contractual positions.
+Candidates will be shortlisted based on qualifications and relevance of experience and interviewed at IISc, Bengaluru.
+Travel expenses for attending the interview will not be reimbursed.
+Some positions may require travel to various locations.
+
+Apply Now → Deadline: 31 December 2026"
+IN_SCAM_12,1,0,India,india_lookalike_domain,https://www.consumercomplaints.in/ashok-leyland-job-offer-scam-c3122691,2026-12-06,"SEND DOCUMENTS:
+INFO.[protected]@GMAIL.COM / [protected]@RECRUITERASHOKLEYLAND.COM
+
+DEAR CANDIDATE,
+SUBMIT YOUR SECURITY IN THE FAVOUR OF ASHOK LEYLAND LIMITED
+LEGAL DEPARTMENT – ASHOK LEYLAND LIMITED
+FINO PAYMENTS BANK – ASHOK LEYLAND LIMITED
+
+ACCOUNT DETAILS [protected]
+IFSC CODE FINO0009001
+
+(16TH FEBRUARY’ 2022, BEFORE 02:30 PM, LAST DATE)
+KINDLY VISIT WITH YOUR ENTRY LETTER AND ID ALSO.
+THANKS AND CHECK YOUR ATTACHMENT.
+ASHOK LEYLAND LIMITED
+(HR DEPARTMENT)
+(*IF ANY QUERY CONTACT TO MS. UMA RAO +91 [protected]*)"
+IN_LEGIT_13,0,0,India,india_nontech_or_public_legit,https://careers.zerodha.com/,2026-12-06,"Zerodha Broking Ltd.
+Department: Legal
+Job Title: Legal Manager - Investments/Transactions
+Job Type: Full-time
+Location: Bengaluru
+Work Mode: WFO
+
+Key Responsibilities:
+
+Transaction documents: Draft, review, and negotiate investment agreements, including Shareholders’ Agreements, Share Subscription Agreements, and Share Purchase Agreements.
+Due Diligence & Closing: Coordinate closely with our due diligence team to determine conditions precedent, subsequent and specific indemnities.
+Post-Closing Compliance: Track credit of shares, statutory filings, and other conditions subsequent, and maintain internal trackers.
+AIF compliance: assist the team on regulatory reviews and periodic filings for our investment vehicles, primarily AIFs.
+
+Required Skills and Qualifications:
+
+2-3 years PQE focused on corporate transactions, and/or Private Equity/Venture Capital.
+Prior experience working in the general corporate/transactions team at a law firm, or as an in-house counsel at a VC fund, is mandatory.
+Expertise in drafting commercial contracts and investment documentation.
+Strong analytical, communication, and negotiation skills.
+Capable of working independently with minimal supervision while managing multiple ongoing deals.
+
+Qualification: has to be a qualified lawyer (LLB).
+
+Salary Range: as per industry standards
+
+If you’re interested, please fill in the attached Google Form on why you’d like to work with us. We’ll review your application and get back to you.
+
+Please don’t use Chat GPT for your answers, we will know :) We value honesty in your answers."
+IN_SCAM_13,1,1,India,india_data_entry_or_pii,https://www.consumercomplaints.in/futuristic-technology-pvt-fake-job-opportunity-c3410257,2026-12-06,"Dear Candidate,
+
+Company Name : FUTURISTIC TECHNOLOGY . Pvt
+
+Carry document: - Resume📄 and Any Gvt. I'd Proof...
+
+:- Direct Joining (Same day offer Letter)
+
+ONLY JOBS in following profiles:-
+Data Entry Operator (Non-voice proces)
+Back Office Executive
+(Non-Voice process).
+
+Salary : Work from JOBS. (14000 to 26000)
+
+INTERVIEW ADDRESS -
+Office no.42 Ground floor, poornima tower, Shankar sheth road, Swargate Pune. - 41.
+
+Interview Day : Tomorrow: Time 10.00 am to 4.00 PM
+
+Reference:- HR Sai..."
+IN_LEGIT_14,0,1,India,india_nontech_or_public_legit,https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495,2026-12-06,"Remote Office Assistant @Coalition Technologies
+Job category: Marketing
+Salary: $35,3k- $52k
+Remote location: Worldwide
+Employment type: Full-time
+Posted: 3wks ago
+
+Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow within a fast-paced remote work environment.
+
+As an Office Assistant, you will help support daily administrative operations, assist with entry-level bookkeeping, organize client documents, support internal reporting, and help maintain accurate company records. This position offers strong growth potential for the right candidate, including opportunities for advancement within the Accounting team or other departments.
+
+We are looking for talented and diligent candidates who perform well on our skills assessments. Strong skills test performance may be considered even if a candidate does not meet every preferred experience or educational background requirement.
+
+Why Join Coalition Technologies?
+
+Coalition Technologies is committed to delivering high-quality work for our clients while providing our team with a fun, thriving, innovative, and growth-focused work environment. We offer:
+
+100% remote work with a company that has supported remote team members for more than a decade
+Competitive profit-sharing bonus plan, with up to 50% of company profits paid to full-time employees each month
+Competitive Paid Time Off plan that supports work-life balance
+Subsidized gym memberships
+Medical, dental, vision, and life insurance packages for eligible US-based team members
+International Health Insurance Reimbursement Program for eligible international team members
+Device upgrade and learning reimbursement programs
+Career development plans with clearly defined goals and rewards
+Additional job-specific incentives and bonuses
+
+Office Assistant Responsibilities
+
+As an Office Assistant, your duties will include:
+
+Answering phones and emails
+Completing entry-level bookkeeping tasks, including recording expenses, organizing receipts, and maintaining transaction records
+Resolving billing issues with clients and internal team members
+Providing account access, usage reports, data analysis, and other ad hoc support for team members
+Supporting quality assurance checks for internal and client-facing reports
+Organizing new client contracts, creating invoices, and processing client payments
+Contributing to internal database maintenance, upkeep, and data entry
+Researching, ordering, and distributing company-wide gifts two to three times per year
+Organizing company events, competitions, and special projects throughout the year
+Facilitating company holiday calendars, time-off calendars, and schedule variation calendars
+
+Required Skills and Qualifications
+
+The ideal candidate will have:
+
+Willingness to learn, grow, and collaborate with the team and company as a whole
+Excellent verbal and written communication skills
+High level of discretion, ethics, and trustworthiness
+Strong attention to detail and organizational skills
+Ability to support administrative, bookkeeping, billing, reporting, and data entry tasks
+Innovative thinking and willingness to challenge existing methods when improvement is possible
+Availability to work 40 hours per week, Monday through Friday, 9:00 a.m. to 6:00 p.m. Pacific Time
+Reliable remote workspace with a fast computer, quality internet, camera, microphone, and speakers
+
+Preferred Skills
+
+The following experience is preferred but not required:
+
+Intermediate spreadsheet skills
+Experience with bookkeeping or financial record keeping
+Experience with Google Sheets, Microsoft Excel, QuickBooks Online, and Google Workspace
+Experience supporting billing, invoicing, reporting, data entry, or administrative operations
+
+Remote Work Environment
+
+Coalition Technologies is a fully remote company. Our team works remotely with the support of time tracking software, structured communication, and a company culture designed to help remote team members succeed. We have supported remote team members for more than a decade and welcome qualified applicants from around the world.
+
+Growth Opportunity
+
+This position offers a strong opportunity for growth. Successful Office Assistants at Coalition Technologies have advanced quickly and earned promotions within the Accounting team and across other departments.
+
+Compensation
+
+For candidates located in California, New York, Washington, and Colorado, the starting base pay for this position ranges from $15 to $25 per hour. Compensation may vary based on factors such as experience, qualifications, skills test performance, geographic location, and seniority of the position offered. For candidates outside of California, New York, Washington, and Colorado, compensation may fall outside the listed range."
+IN_SCAM_14,1,1,India,india_data_entry_or_pii,https://www.consumercomplaints.in/naukri-com-received-an-email-regarding-job-in-naukri-c2959104,2026-12-06,"*Dear Applicant, WELCOME TO NAUKRI COMPANY
+
+CONGRATULATIONS YOU HAVE BEEN SELECTED.
+
+YOUR NAUKRI IDENTITY NO. IS: NAUKRI/WFH/IND-228110
+
+The ID NO. above represents your name and details for payments.
+LISTEN ATTENTIVELY, there are 3 files attached to this email
+A. Your EMPLOYMENT OFFER LETTER.
+B. A sample of an already done FROAST DESIGNED CV/RESUME.
+C. 10 PAGES CV/RESUMES you should convert and design exactly like number B.
+
+YOUR MANAGER will do AUDIO TRAINING MESSAGE for you on how to use only FROAST SOFTWARE to design the 10 pages CV/resume you just received so that each page can look exactly the SAMPLE.
+
+This work once completed you will be receiving a salary payment of 25, 000/- INR. for every work done
+We will also refund you any expenses you did FROAST SOFTWARE.
+
+After a month of working and receiving money weekly. you will be promoted to a MANAGER and you will earn 1.2 lakhs as welfare allowance.
+
+YOUR WORK STARTS NOW, Your REGIONAL MANAGER madam ji whatsapp no. is (+91-[protected]) Message her now for AUDIO TRAINING and direction guidelines to work and get paid
+
+GOODLUCK and REGARDS
+
+Mr. KIRAN SHAH (OVERALL REGIONAL MANAGER WORK FROM HOME NAUKRI COMPANY)
+
+www.naukri.com*"
+IN_LEGIT_15,0,0,India,india_nontech_or_public_legit,https://careers.zohocorp.com/jobs/Careers/193779000024446028/Sales-Executives?source=CareerSite,2026-12-06,"Zoho Corporation | Full time
+Sales Executives
+
+Job Information
+Country: India
+Industry: Technology
+Job Type: Full time
+
+Job Description
+
+Build rapport with contacts and understand where the prospect is in the buying process.
+Identify opportunities that meet a minimum qualification criteria for the sales team.
+Tend incoming sales calls and emails, and assign them to sales reps.
+
+We're looking for someone with:
+Excellent interpersonal, communication, and product presentation skills.
+Attention to detail and a strong desire to learn.
+Ability to work independently and deliver value to the customers and the company.
+Should be willing to work all shifts.
+Please note that we have requirements for this role in Chennai, Salem, Coimbatore, Tirunelveli, and Madurai."
+IN_SCAM_15,1,1,India,india_data_entry_or_pii,https://www.consumercomplaints.in/eloka-solution-job-fraud-data-entry-copy-pastfrom-filup-c3109721,2026-12-06,"Document:-
+""Adharcard, Voter Card, Pasport Size Photo, Blank Peper Signature"".
+
+(1) You must have to fill all the forms within time period which is 07 days.
+(2) From 700 forms your 630 forms must be correct that mean company is allowing mistake up to 70 forms only...
+(3) Unable To Complete And Submit The Work Or Unable To Achieve Accuracy Then Company Will Not Pay Any Amount,
+(4)14000 your weekly salary 5k registration fee deducted from your first salary.
+
+This Intimation LETTER Informs you That ELOKA SOLUTION has filed a case under the SECTION of 73-74-75 of INDIAN contract ACT 1872 for contract breach against you as under law that mention on THE AGREEMENT that if you have not SUCCEEDED ON YOUR JOB or NOT COMPLETED or FAIL IN YOUR WORK Then YOU HAVE TO PAY THE PENALTY AMOUNT.
+
+FIR has been registered FIR NO- [protected] advocate Nehal sharma. Kindly clear your dues otherwise legal action would be taken by court and police, legal arrest warrant is issued against you seres no- UP16827401 and soon it has been forwarded to local police."
