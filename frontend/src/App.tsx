@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ChevronDown, ChevronUp, Info } from "lucide-react";
-import { discoverCompany, fetchDemos, streamAnalysis } from "./api";
+import { AlertTriangle, ChevronDown, ChevronUp, Info, Loader2 } from "lucide-react";
+import { checkHealth, discoverCompany, fetchDemos, streamAnalysis } from "./api";
 import { Header } from "./components/Header";
 import { PostingInput } from "./components/PostingInput";
 import { CompanyConfirmation } from "./components/CompanyConfirmation";
@@ -69,8 +69,13 @@ export default function App() {
   const [demos, setDemos] = useState<DemoCase[]>([]);
   const [demosLoaded, setDemosLoaded] = useState(false);
 
+  // Free-tier cold-start banner state (appears if /api/health takes > 1.5s or fails transiently)
+  const [serverWaking, setServerWaking] = useState(false);
+  const [serverReady, setServerReady] = useState(false);
+
   const timersRef = useRef<number[]>([]);
   const abortRef = useRef<AbortController | null>(null);
+  const devDrawerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -80,6 +85,49 @@ export default function App() {
       // Ignore storage errors
     }
   }, [dark]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let attempt = 0;
+    const maxAttempts = 15;
+    let retryTimer: number | undefined;
+    let slowTimer: number | undefined;
+
+    const probe = async () => {
+      if (cancelled) return;
+      attempt += 1;
+      const controller = new AbortController();
+      if (attempt === 1) {
+        slowTimer = window.setTimeout(() => {
+          if (!cancelled) setServerWaking(true);
+        }, 1500);
+      }
+
+      try {
+        await checkHealth(controller.signal);
+        if (slowTimer !== undefined) window.clearTimeout(slowTimer);
+        if (!cancelled) {
+          setServerWaking(false);
+          setServerReady(true);
+        }
+      } catch {
+        if (slowTimer !== undefined) window.clearTimeout(slowTimer);
+        if (cancelled) return;
+        setServerWaking(true);
+        if (attempt < maxAttempts) {
+          retryTimer = window.setTimeout(probe, 4000);
+        }
+      }
+    };
+
+    void probe();
+
+    return () => {
+      cancelled = true;
+      if (slowTimer !== undefined) window.clearTimeout(slowTimer);
+      if (retryTimer !== undefined) window.clearTimeout(retryTimer);
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -93,16 +141,33 @@ export default function App() {
     timersRef.current = [];
   };
 
+  const ensureDemosLoaded = async (): Promise<DemoCase[]> => {
+    if (demosLoaded) return demos;
+    try {
+      const list = await fetchDemos();
+      setDemos(list);
+      setDemosLoaded(true);
+      return list;
+    } catch {
+      return [];
+    }
+  };
+
   const toggleDevDemos = () => {
     const next = !showDevDemos;
     setShowDevDemos(next);
     if (next && !demosLoaded) {
-      fetchDemos()
-        .then((list) => {
-          setDemos(list);
-          setDemosLoaded(true);
-        })
-        .catch(() => setDemosLoaded(true));
+      void ensureDemosLoaded();
+    }
+  };
+
+  const handleOpenCachedDemoFallback = async () => {
+    setShowDevDemos(true);
+    const list = await ensureDemosLoaded();
+    if (list.length > 0) {
+      handleSelectDemo(list[0]);
+    } else {
+      devDrawerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   };
 
@@ -320,6 +385,30 @@ export default function App() {
       <main className="mx-auto max-w-5xl w-full flex-1">
         <Header dark={dark} onToggleTheme={() => setDark((d) => !d)} />
 
+        {serverWaking && !serverReady && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="card-surface rounded-xl px-4 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs animate-enter"
+            style={{ borderColor: "var(--border-strong)" }}
+          >
+            <div className="flex items-center gap-2">
+              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" style={{ color: "var(--accent)" }} />
+              <span>
+                Waking up server (~30s on free tier)...
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleOpenCachedDemoFallback()}
+              className="font-semibold underline underline-offset-2 cursor-pointer hover:opacity-80"
+              style={{ color: "var(--accent)" }}
+            >
+              Load a cached demo
+            </button>
+          </div>
+        )}
+
         <PostingInput
           postingText={postingText}
           known={known}
@@ -355,6 +444,20 @@ export default function App() {
                 <div className="mt-2 rounded-lg p-2.5 text-xs font-mono-code break-all subtle-surface" style={{ color: "var(--text-muted)" }}>
                   {partialError.message}
                 </div>
+                <div className="mt-3">
+                  <button
+                    type="button"
+                    onClick={() => void handleOpenCachedDemoFallback()}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-opacity hover:opacity-80"
+                    style={{
+                      backgroundColor: "var(--surface-subtle)",
+                      color: "var(--text-primary)",
+                      border: "1px solid var(--border-strong)",
+                    }}
+                  >
+                    Try a cached demo snapshot
+                  </button>
+                </div>
               </div>
             </div>
           </section>
@@ -384,7 +487,7 @@ export default function App() {
       </main>
 
       {/* Low-profile collapsed developer demo drawer, out of sight from the main detector */}
-      <footer className="mx-auto max-w-5xl w-full mt-10 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+      <footer ref={devDrawerRef} className="mx-auto max-w-5xl w-full mt-10 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
         <div className="flex items-center justify-between text-[11px]" style={{ color: "var(--text-muted)" }}>
           <span>JobShield · Deterministic Risk Engine</span>
           <button

@@ -1,85 +1,63 @@
 """
-Runs the full pipeline against tests/eval_sample.csv (30 labeled postings, 15
-fraudulent / 15 real) and reports precision/recall/F1 -- a real accuracy number
-for the pitch instead of relying on the live demo alone.
+Evaluation runner for JobShield verification pipeline.
 
-This burns real Fireworks credits: ~30 postings x a few calls each. Run this
-ONCE you're confident in the pipeline (after test_pipeline_live.py looks good),
-not while still debugging -- re-running repeatedly for no reason wastes budget.
+Runs the full end-to-end pipeline (`agent/pipeline.py:analyze_posting`) against
+a labeled evaluation CSV (default: `tests/eval_real_world.csv`, 60 real-world US
+and Indian postings — 30 fraudulent / 30 legitimate) and records precision,
+recall, F1, accuracy, per-region metrics, and per-case audit records.
 
-Threshold used: risk_label in {"medium", "high"} counts as "flagged as risky."
-"low" counts as "not flagged." This matches how a real user would react --
-medium is already a caution signal, not a clean bill of health.
+Threshold used: `risk_label in {"medium", "high"}` counts as "flagged as risky";
+`"low"` counts as "not flagged."
 
-Usage: python -m scripts.run_eval
+Usage:
+  python -m script.run_eval
+  python -m script.run_eval --csv tests/eval_real_world.csv --out eval_results_real_world.json --workers 3
 """
 
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
+from datetime import datetime, timezone
 import json
+from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-from agent.pipeline import analyze_posting
+from agent.client import get_active_provider_summary  # noqa: E402
+from agent.pipeline import analyze_posting  # noqa: E402
 
-BENCHMARK_EVAL_CSV_PATH = "tests/eval_sample.csv"
-VALIDATION_EVAL_CSV_PATH = "tests/eval_modern.csv"
-BENCHMARK_RESULTS_PATH = "eval_results_benchmark.json"
-VALIDATION_RESULTS_PATH = "eval_results_validation.json"
+DEFAULT_EVAL_CSV_PATH = "tests/eval_real_world.csv"
+DEFAULT_RESULTS_PATH = "eval_results_real_world.json"
 
 
-def run(eval_csv_path, results_path):
-    with open(eval_csv_path) as f:
-        rows = list(csv.DictReader(f))
-
-    results = []
+def _compute_metrics(items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Compute confusion counts and classification metrics for evaluated rows."""
+    evaluated_items = [item for item in items if not item.get("error")]
     tp = fp = tn = fn = 0
-
-    for i, row in enumerate(rows):
-        actual_fraud = row["fraudulent"] == "1"
-        text = row["text"]
-
-        print(f"[{i + 1}/{len(rows)}] source_id={row.get('source_id', '?')} actual_fraud={actual_fraud} ...", end=" ")
-
-        try:
-            result = analyze_posting(text)
-            verdict = result["verdict"]
-            predicted_flagged = verdict["risk_label"] in ("medium", "high")
-        except Exception as e:
-            print(f"ERROR: {e}")
-            results.append({"source_id": row.get("source_id"), "actual_fraud": actual_fraud, "error": str(e)})
-            continue
-
-        print(f"-> predicted={verdict['risk_score']}/{verdict['risk_label']}")
-
-        if actual_fraud and predicted_flagged:
+    for item in evaluated_items:
+        actual = bool(item["actual_fraud"])
+        pred = bool(item["predicted_flagged"])
+        if actual and pred:
             tp += 1
-        elif not actual_fraud and predicted_flagged:
+        elif not actual and pred:
             fp += 1
-        elif not actual_fraud and not predicted_flagged:
+        elif not actual and not pred:
             tn += 1
         else:
             fn += 1
 
-        results.append(
-            {
-                "source_id": row.get("source_id"),
-                "actual_fraud": actual_fraud,
-                "predicted_score": verdict["risk_score"],
-                "predicted_label": verdict["risk_label"],
-                "predicted_flagged": predicted_flagged,
-                "correct": actual_fraud == predicted_flagged,
-            }
-        )
-
+    evaluated = tp + fp + tn + fn
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
-    accuracy = (tp + tn) / (tp + fp + tn + fn) if (tp + fp + tn + fn) else 0.0
+    accuracy = (tp + tn) / evaluated if evaluated else 0.0
 
-    summary = {
-        "n": len(rows),
+    return {
+        "n": len(items),
+        "evaluated": evaluated,
+        "error_count": len(items) - evaluated,
         "true_positives": tp,
         "false_positives": fp,
         "true_negatives": tn,
@@ -90,18 +68,129 @@ def run(eval_csv_path, results_path):
         "accuracy": round(accuracy, 3),
     }
 
-    with open(results_path, "w") as f:
-        json.dump({"summary": summary, "results": results}, f, indent=2)
 
-    print("\n" + "=" * 50)
-    print(f"n={summary['n']}  TP={tp}  FP={fp}  TN={tn}  FN={fn}")
-    print(f"Precision: {summary['precision']}  Recall: {summary['recall']}  F1: {summary['f1']}  Accuracy: {summary['accuracy']}")
-    print(f"\nSaved full results to {results_path}")
-    print("\nFor the pitch: quote precision/recall/accuracy, and be honest about FN/FP")
-    print("counts if judges ask -- 'caught X of Y fraud cases, Z false positives on")
-    print("Y legitimate postings' is a stronger, more credible claim than a bare percentage.")
+def _evaluate_row(index: int, row: Dict[str, str]) -> tuple[int, Dict[str, Any]]:
+    """Evaluate one CSV row end-to-end and return (index, audit_record)."""
+    actual_fraud = str(row.get("fraudulent", "")).strip() == "1"
+    source_id = row.get("source_id") or str(index + 1)
+    region = (row.get("region") or "").strip() or None
+    subcategory = (row.get("subcategory") or "").strip() or None
+    text = row.get("text", "")
+
+    try:
+        result = analyze_posting(text)
+        verdict = result["verdict"]
+        predicted_flagged = verdict["risk_label"] in ("medium", "high")
+        record: Dict[str, Any] = {
+            "source_id": source_id,
+            "region": region,
+            "subcategory": subcategory,
+            "actual_fraud": actual_fraud,
+            "predicted_score": verdict["risk_score"],
+            "predicted_label": verdict["risk_label"],
+            "predicted_flagged": predicted_flagged,
+            "correct": actual_fraud == predicted_flagged,
+            "analysis_mode": result.get("analysis_mode", "full_llm"),
+            "error": None,
+        }
+    except Exception as exc:
+        record = {
+            "source_id": source_id,
+            "region": region,
+            "subcategory": subcategory,
+            "actual_fraud": actual_fraud,
+            "predicted_score": None,
+            "predicted_label": None,
+            "predicted_flagged": None,
+            "correct": False,
+            "analysis_mode": "error",
+            "error": str(exc),
+        }
+    return index, record
+
+
+def run(eval_csv_path: str, results_path: str, workers: int = 3) -> Dict[str, Any]:
+    """Run evaluation across all rows in `eval_csv_path` and save JSON report."""
+    with open(eval_csv_path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    ordered_results: List[Dict[str, Any]] = [{} for _ in range(len(rows))]
+    max_workers = max(1, workers)
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = {pool.submit(_evaluate_row, idx, row): idx for idx, row in enumerate(rows)}
+        completed = 0
+        for future in as_completed(futures):
+            idx, record = future.result()
+            ordered_results[idx] = record
+            completed += 1
+            status = (
+                f"ERROR: {record['error']}"
+                if record.get("error")
+                else f"-> predicted={record['predicted_score']}/{record['predicted_label']}"
+            )
+            print(
+                f"[{completed}/{len(rows)}] source_id={record['source_id']} "
+                f"region={record.get('region') or '-'} actual_fraud={record['actual_fraud']} {status}",
+                flush=True,
+            )
+
+    summary = _compute_metrics(ordered_results)
+
+    by_region: Dict[str, Dict[str, Any]] = {}
+    regions = sorted({r["region"] for r in ordered_results if r.get("region")})
+    for reg in regions:
+        by_region[reg] = _compute_metrics([r for r in ordered_results if r.get("region") == reg])
+
+    provider_info = get_active_provider_summary()
+    report = {
+        "metadata": {
+            "dataset": eval_csv_path,
+            "threshold": "risk_label in {medium, high}",
+            "provider": provider_info.get("provider"),
+            "models": provider_info.get("models"),
+            "workers": max_workers,
+            "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        },
+        "summary": summary,
+        "by_region": by_region,
+        "results": ordered_results,
+    }
+
+    with open(results_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+
+    print("\n" + "=" * 60)
+    print(
+        f"n={summary['n']}  evaluated={summary['evaluated']}  errors={summary['error_count']}  "
+        f"TP={summary['true_positives']}  FP={summary['false_positives']}  "
+        f"TN={summary['true_negatives']}  FN={summary['false_negatives']}"
+    )
+    print(
+        f"Precision: {summary['precision']}  Recall: {summary['recall']}  "
+        f"F1: {summary['f1']}  Accuracy: {summary['accuracy']}"
+    )
+    if by_region:
+        print("By region:")
+        for reg, stats in by_region.items():
+            print(
+                f"  {reg}: n={stats['n']} TP={stats['true_positives']} FP={stats['false_positives']} "
+                f"TN={stats['true_negatives']} FN={stats['false_negatives']} "
+                f"P={stats['precision']} R={stats['recall']} F1={stats['f1']} Acc={stats['accuracy']}"
+            )
+    print(f"Saved full results to {results_path}")
+    return report
+
+
+def main() -> None:
+    """CLI entrypoint for JobShield evaluation."""
+    parser = argparse.ArgumentParser(description="Run JobShield evaluation suite.")
+    parser.add_argument("--csv", default=DEFAULT_EVAL_CSV_PATH, help="Path to evaluation CSV")
+    parser.add_argument("--out", default=DEFAULT_RESULTS_PATH, help="Path to output JSON file")
+    parser.add_argument("--workers", type=int, default=3, help="Concurrent worker count")
+    args = parser.parse_args()
+    run(args.csv, args.out, workers=args.workers)
 
 
 if __name__ == "__main__":
-    run(BENCHMARK_EVAL_CSV_PATH, BENCHMARK_RESULTS_PATH)
-    run(VALIDATION_EVAL_CSV_PATH, VALIDATION_RESULTS_PATH)
+    main()

@@ -32,6 +32,22 @@ export interface StreamAnalyzePayload extends UserKnownInputs {
   extracted?: ExtractedPosting;
 }
 
+export interface HealthStatus {
+  status: string;
+  demo_cache_loaded?: boolean;
+  demo_count?: number;
+  llm_configured?: boolean;
+  llm_provider?: string;
+}
+
+export async function checkHealth(signal?: AbortSignal): Promise<HealthStatus> {
+  const res = await fetch("/api/health", { signal });
+  if (!res.ok) {
+    throw new Error(`Health check failed (${res.status})`);
+  }
+  return res.json();
+}
+
 export async function fetchDemos(): Promise<DemoCase[]> {
   const res = await fetch("/api/demos");
   if (!res.ok) {

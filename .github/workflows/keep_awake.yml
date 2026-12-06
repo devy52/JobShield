@@ -1,21 +1,16 @@
-name: Keep Streamlit App Awake
+name: Keep Render App Warm
 
 on:
   schedule:
-    # Runs precisely every 10 hours (0, 10, 20 UTC daily)
-    - cron: '0 */10 * * *'
-  workflow_dispatch: # Allows you to test it manually anytime
+    # Ping /api/health every 10 minutes (note: Render free tier sleeps after 15m idle;
+    # GitHub Actions cron can jitter under load, so pair with UptimeRobot for strict 5m pings)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
 
 jobs:
-  auto-commit:
+  ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - name: Ping JobShield health endpoint
+        run: curl -fsS --max-time 60 https://jobshield-nbd8.onrender.com/api/health
 
-      - name: Push Empty Commit
-        run: |
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Actions"
-          git commit --allow-empty -m "Chore: Keepalive ping for Streamlit Cloud"
-          git push
