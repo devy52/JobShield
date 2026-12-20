@@ -6,6 +6,8 @@ JobShield analyzes pasted job postings, recruiter emails, and off-platform messa
 
 > **Live App:** https://jobshield-nbd8.onrender.com/ *(Render Free Tier Docker — wakes automatically on first load; the UI displays a waking notice with instant cached demos if cold.)*
 
+![JobShield animated walkthrough — posting input, 100/100 High Risk verdict, grounded evidence, live footprint, Deterministic Score Ledger, and agent trace](docs/assets/jobshield-demo.gif)
+
 ![JobShield live verdict showing 100/100 High Risk gauge and pure-Python Deterministic Score Ledger](docs/assets/jobshield-ledger.png)
 
 ---
